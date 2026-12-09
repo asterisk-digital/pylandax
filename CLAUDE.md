@@ -60,6 +60,6 @@ This writes `docs/rest_vNN/`; start from `index.md`. About 40 return types per v
 
 - **Model fields use the API's PascalCase names exactly** (`Id`, `Subject`, `IncidentDateTime`). When a field is named like its type (`DocumentType: DocumentType`), the generator annotates it with a private alias (`_DocumentType`) so the field keeps its API name.
 - **Resource attributes are snake_case** of the API path (`client.absence_injuries` for `AbsenceInjuries`); methods are snake_case.
-- **Never shadow Python built-ins** in parameter names (`entity_id`, not `id`). Exception: keyword-only query arguments mirror Landax's own names, so `filter=` stays.
+- **Never shadow Python built-ins** in parameter names: `where` instead of `filter`, `entity_id` instead of `id`.
 - **Updates use HTTP PUT** (the only update verb in the v32 spec) and send only the fields set on the model or present in the dict.
 - **Read models (`XWithRelations`) have `Id: int`**: every read adds `Id` to `select`, and `create`/`update` return the read model.

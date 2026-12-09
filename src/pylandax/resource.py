@@ -22,7 +22,7 @@ def _join(value: Fields | None) -> str | None:
 
 def query(
     *,
-    filter: str | None = None,
+    where: str | None = None,
     select: Fields | None = None,
     expand: Fields | None = None,
     order_by: str | None = None,
@@ -34,7 +34,7 @@ def query(
     if with_id and select is not None:
         select = _with_id(select)
     params = {
-        "filter": filter,
+        "filter": where,
         "select": _join(select),
         "expand": _join(expand),
         "orderBy": order_by,
@@ -88,7 +88,7 @@ class Resource[M: LandaxModel, R: LandaxModel]:
     def iter(
         self,
         *,
-        filter: str | None = None,
+        where: str | None = None,
         select: Fields | None = None,
         expand: Fields | None = None,
         order_by: str | None = None,
@@ -97,7 +97,7 @@ class Resource[M: LandaxModel, R: LandaxModel]:
     ) -> Iterator[R]:
         """Yield matching records, fetching pages as needed. Stops after `top` records."""
         params = query(
-            filter=filter,
+            where=where,
             select=select,
             expand=expand,
             order_by=order_by,
@@ -111,17 +111,17 @@ class Resource[M: LandaxModel, R: LandaxModel]:
     def list(
         self,
         *,
-        filter: str | None = None,
+        where: str | None = None,
         select: Fields | None = None,
         expand: Fields | None = None,
         order_by: str | None = None,
         top: int | None = None,
         skip: int | None = None,
     ) -> builtins.list[R]:
-        """All matching records, e.g. `client.incidents.list(filter="IsClosed eq false", select=["Id", "Subject"])`."""
+        """All matching records, e.g. `client.incidents.list(where="IsClosed eq false", select=["Id", "Subject"])`."""
         return list(
             self.iter(
-                filter=filter,
+                where=where,
                 select=select,
                 expand=expand,
                 order_by=order_by,
@@ -133,20 +133,20 @@ class Resource[M: LandaxModel, R: LandaxModel]:
     def first(
         self,
         *,
-        filter: str | None = None,
+        where: str | None = None,
         select: Fields | None = None,
         expand: Fields | None = None,
         order_by: str | None = None,
     ) -> R | None:
         return next(
             self.iter(
-                filter=filter, select=select, expand=expand, order_by=order_by, top=1
+                where=where, select=select, expand=expand, order_by=order_by, top=1
             ),
             None,
         )
 
-    def count(self, *, filter: str | None = None) -> int:
-        params = query(filter=filter, select="Id", top=1, inlineCount="allpages")
+    def count(self, *, where: str | None = None) -> int:
+        params = query(where=where, select="Id", top=1, inlineCount="allpages")
         return self.client.request("GET", self.path, params=params).json()["count"]
 
     def get(
@@ -192,7 +192,7 @@ class Resource[M: LandaxModel, R: LandaxModel]:
         entity_id: int,
         relation: str,
         *,
-        filter: str | None = None,
+        where: str | None = None,
         of: type[T],
         select: Fields | None = None,
         expand: Fields | None = None,
@@ -206,7 +206,7 @@ class Resource[M: LandaxModel, R: LandaxModel]:
         entity_id: int,
         relation: str,
         *,
-        filter: str | None = None,
+        where: str | None = None,
         of: None = None,
         select: Fields | None = None,
         expand: Fields | None = None,
@@ -219,7 +219,7 @@ class Resource[M: LandaxModel, R: LandaxModel]:
         entity_id: int,
         relation: str,
         *,
-        filter: str | None = None,
+        where: str | None = None,
         of: type[LandaxModel] | None = None,
         select: Fields | None = None,
         expand: Fields | None = None,
@@ -231,7 +231,7 @@ class Resource[M: LandaxModel, R: LandaxModel]:
         Without `of`, records are typed from the model name Landax reports.
         """
         params = query(
-            filter=filter,
+            where=where,
             select=select,
             expand=expand,
             order_by=order_by,

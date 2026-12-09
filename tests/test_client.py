@@ -76,7 +76,7 @@ def test_errors_carry_landax_code_and_request_id(mocked, client):
     }
     mocked.get(f"{API}/Incidents", status=400, json=error)
     with pytest.raises(pylandax.LandaxError) as info:
-        client.incidents.list(filter="Subject eqq 'x'")
+        client.incidents.list(where="Subject eqq 'x'")
     assert (info.value.status_code, info.value.code, info.value.request_id) == (
         400,
         "PARSE_ERR",
@@ -98,7 +98,7 @@ def test_list_sends_query_and_returns_typed_records(mocked, client):
         },
     )
     rows = client.incidents.list(
-        filter="IsClosed eq false",
+        where="IsClosed eq false",
         select=["Id", "Status"],
         expand="Status",
         order_by="Id desc",
@@ -137,10 +137,10 @@ def test_list_reads_every_page(mocked, client):
 
 def test_count_and_first(mocked, client):
     mocked.get(f"{API}/Incidents", json={"count": 42, "value": [{"Id": 1}]})
-    assert client.incidents.count(filter="IsClosed eq false") == 42
+    assert client.incidents.count(where="IsClosed eq false") == 42
     assert params(mocked.calls[1])["inlineCount"] == "allpages"
     mocked.get(f"{API}/Incidents", json={"value": []})
-    assert client.incidents.first(filter="Id eq 0") is None
+    assert client.incidents.first(where="Id eq 0") is None
 
 
 def test_create_sends_only_set_fields(mocked, client):
