@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.13"
-# dependencies = ["requests==2.33.1", "python-dotenv==1.2.2"]
+# dependencies = ["requests==2.33.1"]
 # ///
 """Download the Landax REST and OData API docs for the given versions into docs/."""
 
@@ -9,7 +9,6 @@ import os
 import sys
 from pathlib import Path
 
-import dotenv
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,17 +32,25 @@ def token(base: str) -> str:
 
 def fetch_structure(base: str, version: str) -> bytes:
     url = f"{base}/odata/{version}"
+    # Without an HTML Accept header Landax returns the OData service document instead.
+    accept = {"Accept": "text/html"}
     response = requests.get(
-        url, headers={"Authorization": f"Bearer {token(base)}"}, timeout=300
+        url,
+        headers={"Authorization": f"Bearer {token(base)}", **accept},
+        timeout=600,
     )
     # The page advertises Basic auth, so fall back to it if the token is refused.
     if response.status_code == 401:
         response = requests.get(
             url,
+            headers=accept,
             auth=(os.environ["LANDAX_USERNAME"], os.environ["LANDAX_PASSWORD"]),
-            timeout=300,
+            timeout=600,
         )
     response.raise_for_status()
+    content_type = response.headers.get("Content-Type", "")
+    if "html" not in content_type:
+        raise requests.HTTPError(f"expected HTML from {url}, got {content_type}")
     return response.content
 
 
@@ -55,10 +62,8 @@ def save(path: Path, content: bytes) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("versions", nargs="*", default=["v32"])
-    parser.add_argument("--env-file", type=Path, default=ROOT / ".env-dev")
     args = parser.parse_args()
 
-    dotenv.load_dotenv(args.env_file)
     base = os.getenv("LANDAX_URL", DEFAULT_URL).rstrip("/")
     out = ROOT / "docs"
     failed = False

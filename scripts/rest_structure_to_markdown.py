@@ -2,7 +2,7 @@
 # requires-python = ">=3.13"
 # dependencies = ["beautifulsoup4==4.13.4", "html5lib==1.1"]
 # ///
-"""Convert the Landax REST API structure page (served at /odata/vNN, saved as view-source) into per-entity Markdown."""
+"""Convert the Landax REST API structure page (served at /odata/vNN, fetched by fetch_api_docs.py) into per-entity Markdown."""
 
 import argparse
 import json
@@ -321,7 +321,8 @@ def write(path: Path, lines: list[str]) -> None:
 
 def load_source(path: Path) -> tuple[str, str]:
     raw = path.read_text(encoding="utf-8")
-    version = re.search(r"/odata/(v\d+)", raw[:500]).group(1)
+    match = re.search(r"/odata/(v\d+)|Landax API (v\d+)", raw[:500])
+    version = match.group(1) or match.group(2)
     if 'class="line-content"' in raw:
         lines = BeautifulSoup(raw, "html.parser").select("td.line-content")
         raw = "\n".join(td.get_text() for td in lines)

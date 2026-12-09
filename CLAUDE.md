@@ -42,11 +42,11 @@ Landax exposes two different APIs. Files for each are prefixed `odata_` or `rest
 
 The structure page `odata/vNN` (requires login) documents the **REST** API despite its URL: every endpoint on it is under `/api/vNN`.
 
-Fetch all of it with the euroskilt `LANDAX_*` credentials (from the environment or `.env-dev`), then convert the structure page to markdown:
+Fetch all of it (`env.tpl` injects the euroskilt credentials from 1Password into the process only), then convert the structure page to markdown:
 
 ```
-uv run scripts/fetch_api_docs.py v32 v20
-uv run scripts/rest_structure_to_markdown.py docs/rest_structure_v*.html --openapi docs/rest_openapi_v32.json
+op run --env-file=env.tpl -- uv run scripts/fetch_api_docs.py v32 v20
+uv run scripts/rest_structure_to_markdown.py docs/rest_structure_v32.html docs/rest_structure_v20.html --openapi docs/rest_openapi_v32.json
 ```
 
 This writes `docs/rest_vNN/`; start from `index.md`. About 40 return types per version are already truncated in Landax's own page; they're marked "truncated by Landax", with the OpenAPI type alongside when it adds information.
