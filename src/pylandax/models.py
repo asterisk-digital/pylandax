@@ -18802,6 +18802,10 @@ class iCalDataWithRelations(iCalData):
     """Permission"""
 
 
+class LinkedDocument(GetLinkedDocumentsResponse):
+    """A document linked to a record."""
+
+
 _Absense = Absense
 _Audit = Audit
 _AuditObject = AuditObject

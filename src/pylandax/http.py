@@ -8,6 +8,7 @@ import requests
 from .exceptions import LandaxAuthError, LandaxError
 
 API_VERSION = "v32"
+IDEMPOTENT_METHODS = frozenset({"GET", "HEAD", "OPTIONS", "PUT", "DELETE"})
 
 
 class Http:
@@ -75,12 +76,24 @@ class Http:
             **kwargs.get("headers", {}),
             "Authorization": f"Bearer {self._token}",
         }
+        # A POST that failed server-side may still have created the record.
+        idempotent = method.upper() in IDEMPOTENT_METHODS
         attempt = 0
         while True:
-            response = self.session.request(
-                method, url, **{**kwargs, "headers": headers}
+            try:
+                response = self.session.request(
+                    method, url, **{**kwargs, "headers": headers}
+                )
+            except requests.ConnectionError, requests.Timeout:
+                if not idempotent or attempt >= self.max_retries:
+                    raise
+                time.sleep(2**attempt)
+                attempt += 1
+                continue
+            retry = response.status_code == 429 or (
+                idempotent and response.status_code >= 500
             )
-            if response.status_code != 429 or attempt >= self.max_retries:
+            if not retry or attempt >= self.max_retries:
                 return response
             time.sleep(float(response.headers.get("Retry-After") or 2**attempt))
             attempt += 1

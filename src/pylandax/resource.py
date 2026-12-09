@@ -301,11 +301,9 @@ class Resource[M: LandaxModel, R: LandaxModel]:
 class LinkedDocumentsResource[M: LandaxModel, R: LandaxModel](Resource[M, R]):
     """A resource whose records can have documents linked to them."""
 
-    def linked_documents(
-        self, entity_id: int
-    ) -> builtins.list[models.GetLinkedDocumentsResponse]:
+    def linked_documents(self, entity_id: int) -> builtins.list[models.LinkedDocument]:
         """Documents linked to a record, e.g. `client.incidents.linked_documents(42)`."""
         return [
-            models.GetLinkedDocumentsResponse.model_validate(row)
+            models.LinkedDocument.model_validate(row)
             for row in self._rows(f"{self.path}({entity_id})/Documents", {})
         ]

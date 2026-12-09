@@ -2,6 +2,7 @@ import json
 from urllib.parse import parse_qs, urlparse
 
 import pytest
+import requests
 import responses
 
 import pylandax
@@ -178,7 +179,9 @@ def test_linked_documents_page_by_offset(mocked, client):
     url = f"{API}/Incidents(1)/Documents"
     mocked.get(url, json={"value": [{"Id": 1}], "skip": 0, "top": 1, "hasMore": True})
     mocked.get(url, json={"value": [{"Id": 2}], "skip": 1, "top": 1, "hasMore": False})
-    assert [d.Id for d in client.incidents.linked_documents(1)] == [1, 2]
+    docs = client.incidents.linked_documents(1)
+    assert [d.Id for d in docs] == [1, 2]
+    assert type(docs[0]).__name__ == "LinkedDocument"
     assert params(mocked.calls[2])["skip"] == "1"
 
 
@@ -295,9 +298,9 @@ def test_forbidden_is_an_auth_error(mocked, client):
 
 
 def test_non_json_errors_keep_the_body(mocked, client):
-    mocked.get(f"{API}/Incidents(1)", status=502, body="Bad gateway")
+    mocked.post(f"{API}/Incidents", status=502, body="Bad gateway")
     with pytest.raises(pylandax.LandaxError, match="Bad gateway") as info:
-        client.incidents.get(1)
+        client.incidents.create({"Subject": "x"})
     assert info.value.code is None
 
 
@@ -359,3 +362,49 @@ def test_push_content_posts_raw_bytes(mocked, client):
     client.documents.push_content(4, b"new")
     assert mocked.calls[1].request.body == b"new"
     assert params(mocked.calls[1]) == {"documentid": "4", "encode": "raw"}
+
+
+@pytest.fixture
+def no_sleep(monkeypatch):
+    sleeps = []
+    monkeypatch.setattr("pylandax.http.time.sleep", sleeps.append)
+    return sleeps
+
+
+def test_retries_server_errors_on_reads(mocked, client, no_sleep):
+    mocked.get(f"{API}/Incidents(1)", status=500)
+    mocked.get(f"{API}/Incidents(1)", status=503)
+    mocked.get(f"{API}/Incidents(1)", json={"Id": 1})
+    assert client.incidents.get(1).Id == 1
+    assert no_sleep == [1, 2]
+
+
+def test_retries_server_errors_on_updates_and_deletes(mocked, client, no_sleep):
+    mocked.put(f"{API}/Incidents(1)", status=502)
+    mocked.put(f"{API}/Incidents(1)", status=204)
+    mocked.delete(f"{API}/Incidents(1)", status=500)
+    mocked.delete(f"{API}/Incidents(1)", status=204)
+    client.incidents.update(1, {"IsClosed": True})
+    client.incidents.delete(1)
+    assert len(no_sleep) == 2
+
+
+def test_does_not_retry_server_errors_on_create(mocked, client, no_sleep):
+    mocked.post(f"{API}/Incidents", status=500)
+    with pytest.raises(pylandax.LandaxError):
+        client.incidents.create({"Subject": "x"})
+    assert no_sleep == []
+
+
+def test_retries_dropped_connections_on_reads(mocked, client, no_sleep):
+    mocked.get(f"{API}/Incidents(1)", body=requests.ConnectionError("reset"))
+    mocked.get(f"{API}/Incidents(1)", json={"Id": 1})
+    assert client.incidents.get(1).Id == 1
+    assert no_sleep == [1]
+
+
+def test_dropped_connection_on_create_is_raised(mocked, client, no_sleep):
+    mocked.post(f"{API}/Incidents", body=requests.ConnectionError("reset"))
+    with pytest.raises(requests.ConnectionError):
+        client.incidents.create({"Subject": "x"})
+    assert no_sleep == []

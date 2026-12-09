@@ -16,6 +16,10 @@ CUSTOM_RESOURCES = {"Documents": "DocumentsResource"}
 TYPE_OVERRIDES = {
     ("NotificationRuleConfigDto_Filter", "ScheduledDateFilters"): "list[_Any]"
 }
+# Readable names for awkward spec schemas: new name -> (schema, docstring).
+FRIENDLY_NAMES = {
+    "LinkedDocument": ("GetLinkedDocumentsResponse", "A document linked to a record.")
+}
 
 
 def doc(text: str | None, indent: str) -> str:
@@ -165,6 +169,9 @@ class Generator:
                 out.append(f"    {field}: {ann} | None = None\n")
             if not props and not extra.get(name):
                 out.append("    pass\n")
+
+        for friendly, (schema_name, docstring) in FRIENDLY_NAMES.items():
+            out.append(f'\n\nclass {friendly}({schema_name}):\n    """{docstring}"""\n')
 
         aliases = sorted(n for n in self.schemas if n in self.field_names)
         out.append("\n\n")
