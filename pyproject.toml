@@ -15,11 +15,11 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "python-dotenv==1.2.2",
     "ruff==0.15.7",
     "tox==4.50.3",
     "tox-uv==1.33.4",
-    "pytest==9.0.3"
+    "pytest==9.0.3",
+    "responses==0.26.3",
 ]
 
 [build-system]
@@ -49,4 +49,4 @@ where = ["src"]
 include = ["pylandax*"]
 
 [tool.setuptools.package-data]
-pylandax = ["*.json"]
+pylandax = ["py.typed"]

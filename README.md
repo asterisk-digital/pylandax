@@ -1,62 +1,39 @@
 # pylandax
 
-A Python client library for the Landax API. Under active development.
+Typed Python client for the [Landax REST API](https://euroskilt.landax.no/api/v32/swagger) (v32), with Pydantic models generated from Landax's OpenAPI spec.
 
-## Setup
-
-```
-uv sync --group dev
-```
-
-## Installation
-
-Add to your project's `pyproject.toml` dependencies:
+## Usage
 
 ```
 "pylandax @ git+ssh://git@github.com/asterisk-digital/pylandax.git@main"
 ```
 
-## Usage (v32 typed API)
-
 ```python
+from pathlib import Path
+
 import pylandax
-from pylandax.v32.models import Incident, CreateDocumentWithLinkDto
+from pylandax.models import Incident
 
-client = pylandax.Client(
-    url='https://eksempel.landax.no',
-    version='v32',
-    username='my_user',
-    password='my_password',
-    client_id='my_client_id',
-    client_secret='my_client_secret',
-)
+client = pylandax.Client.from_env()  # LANDAX_URL, _USERNAME, _PASSWORD, _CLIENT_ID, _CLIENT_SECRET
 
-# Incidents
-incidents = client.api.incidents.get_all()
-incident = client.api.incidents.get(42)
-new_incident = client.api.incidents.create(Incident(Subject='Equipment failure'))
-client.api.incidents.update(42, Incident(Subject='Updated subject', IsClosed=True))
-client.api.incidents.delete(42)
+open_incidents = client.incidents.list("IsClosed eq false", select=["Id", "Subject"], top=50)
+incident = client.incidents.get(42, expand="Status")  # IncidentWithRelations | None
+total = client.incidents.count("IsClosed eq false")
 
-# Documents
-documents = client.api.documents.get_by_folder(100)
-linked_docs = client.api.documents.get_linked('Incidents', 42)
-content = client.api.documents.get_content(document_id=10, as_pdf=True)
+created = client.incidents.create(Incident(Subject="Equipment failure"))
+client.incidents.update(created.Id, {"IsClosed": True})
 
-# Upload a document linked to an incident
-from io import BytesIO
-filedata = BytesIO(open('report.pdf', 'rb').read())
-result = client.api.documents.create_with_link(
-    filedata=filedata,
-    filename='report.pdf',
-    document=CreateDocumentWithLinkDto(ModelName='Incidents', RecordId=42),
-)
+client.documents.upload_linked(Path("photo.jpg"), model="Incident", record_id=created.Id)
+pdf = client.documents.content(10, as_pdf=True)  # None while Landax renders it
 ```
+
+Every resource is an attribute (`client.coworkers`, `client.projects`, ...). Filters use Landax's OData-style syntax. Failed requests raise `LandaxError` (or `LandaxAuthError`, `LandaxNotFoundError`); tokens refresh and rate limits retry automatically.
 
 ## Development
 
 ```
-uv run ruff check .    # lint
-uv run ruff format .   # format
-uv run tox             # run tests (py313, py314)
+uv run tox
+op run --env-file=env.tpl -- uv run scripts/fetch_api_docs.py v32 && uv run scripts/generate_models.py
 ```
+
+The second line refreshes the spec and regenerates `models.py` and `_resources.py`; `scripts/smoke_test.py` then validates them against live data (read-only).

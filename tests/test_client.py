@@ -1,0 +1,211 @@
+import json
+from urllib.parse import parse_qs, urlparse
+
+import pytest
+import responses
+
+import pylandax
+from pylandax.models import Incident, IncidentWithRelations
+
+BASE = "https://test.landax.no"
+API = f"{BASE}/api/v32"
+TOKEN_URL = f"{BASE}/authenticate/token?grant_type=password"
+
+
+@pytest.fixture
+def mocked():
+    with responses.RequestsMock() as rsps:
+        rsps.post(TOKEN_URL, json={"access_token": "t1", "expires_in": 86400})
+        yield rsps
+
+
+@pytest.fixture
+def client():
+    return pylandax.Client(BASE, "user", "pass", "id", "secret")
+
+
+def params(call) -> dict[str, str]:
+    return {k: v[0] for k, v in parse_qs(urlparse(call.request.url).query).items()}
+
+
+def test_from_env_reports_missing_variables(monkeypatch):
+    monkeypatch.setenv("LANDAX_URL", BASE)
+    for name in ["USERNAME", "PASSWORD", "CLIENT_ID", "CLIENT_SECRET"]:
+        monkeypatch.delenv(f"LANDAX_{name}", raising=False)
+    with pytest.raises(pylandax.LandaxError, match="LANDAX_USERNAME"):
+        pylandax.Client.from_env()
+
+
+def test_authenticates_lazily_and_sends_bearer_token(mocked, client):
+    assert len(mocked.calls) == 0
+    mocked.get(f"{API}/Incidents(1)", json={"Id": 1})
+    client.incidents.get(1)
+    assert mocked.calls[1].request.headers["Authorization"] == "Bearer t1"
+
+
+def test_reauthenticates_once_on_401(mocked, client):
+    mocked.get(f"{API}/Incidents(1)", status=401)
+    mocked.get(f"{API}/Incidents(1)", json={"Id": 1})
+    assert client.incidents.get(1).Id == 1
+    assert sum(c.request.url == TOKEN_URL for c in mocked.calls) == 2
+
+
+def test_failed_login_raises_auth_error(client):
+    with responses.RequestsMock() as rsps:
+        rsps.post(TOKEN_URL, status=400, json={"error": "invalid_grant"})
+        with pytest.raises(pylandax.LandaxAuthError):
+            client.incidents.get(1)
+
+
+def test_retries_rate_limited_requests(mocked, client, monkeypatch):
+    sleeps = []
+    monkeypatch.setattr("pylandax.client.time.sleep", sleeps.append)
+    mocked.get(f"{API}/Incidents(1)", status=429, headers={"Retry-After": "3"})
+    mocked.get(f"{API}/Incidents(1)", json={"Id": 1})
+    assert client.incidents.get(1).Id == 1
+    assert sleeps == [3.0]
+
+
+def test_errors_carry_landax_code_and_request_id(mocked, client):
+    error = {
+        "error": {
+            "code": "PARSE_ERR",
+            "message": "bad filter",
+            "innererror": {"context": {"requestId": "r1"}},
+        }
+    }
+    mocked.get(f"{API}/Incidents", status=400, json=error)
+    with pytest.raises(pylandax.LandaxError) as info:
+        client.incidents.list("Subject eqq 'x'")
+    assert (info.value.status_code, info.value.code, info.value.request_id) == (
+        400,
+        "PARSE_ERR",
+        "r1",
+    )
+
+
+def test_get_returns_none_when_missing(mocked, client):
+    mocked.get(f"{API}/Incidents(9)", status=404, json={"error": {"code": "NOT_FOUND"}})
+    assert client.incidents.get(9) is None
+
+
+def test_list_sends_query_and_returns_typed_records(mocked, client):
+    mocked.get(
+        f"{API}/Incidents",
+        json={
+            "dataModel": "Incident",
+            "value": [{"Id": 1, "Status": {"Id": 2, "Text": "Open"}}],
+        },
+    )
+    rows = client.incidents.list(
+        "IsClosed eq false",
+        select=["Id", "Status"],
+        expand="Status",
+        order_by="Id desc",
+    )
+    assert params(mocked.calls[1]) == {
+        "filter": "IsClosed eq false",
+        "select": "Id,Status",
+        "expand": "Status",
+        "orderBy": "Id desc",
+    }
+    assert isinstance(rows[0], IncidentWithRelations)
+    assert rows[0].Status.Text == "Open"
+
+
+def test_list_follows_next_link_and_stops_at_top(mocked, client):
+    mocked.get(
+        f"{API}/Incidents",
+        json={"value": [{"Id": 1}, {"Id": 2}], "nextLink": f"{API}/Incidents?$skip=2"},
+    )
+    mocked.get(
+        f"{API}/Incidents",
+        json={"value": [{"Id": 3}, {"Id": 4}], "nextLink": f"{API}/Incidents?$skip=4"},
+    )
+    assert [r.Id for r in client.incidents.list(top=3)] == [1, 2, 3]
+    assert len(mocked.calls) == 3
+
+
+def test_list_reads_every_page(mocked, client):
+    mocked.get(
+        f"{API}/Incidents",
+        json={"value": [{"Id": 1}], "nextLink": f"{API}/Incidents?$skip=1"},
+    )
+    mocked.get(f"{API}/Incidents", json={"value": [{"Id": 2}]})
+    assert [r.Id for r in client.incidents.list()] == [1, 2]
+
+
+def test_count_and_first(mocked, client):
+    mocked.get(f"{API}/Incidents", json={"count": 42, "value": [{"Id": 1}]})
+    assert client.incidents.count("IsClosed eq false") == 42
+    assert params(mocked.calls[1])["inlineCount"] == "allpages"
+    mocked.get(f"{API}/Incidents", json={"value": []})
+    assert client.incidents.first("Id eq 0") is None
+
+
+def test_create_sends_only_set_fields(mocked, client):
+    mocked.post(f"{API}/Incidents", status=201, json={"Id": 7, "Subject": "Leak"})
+    created = client.incidents.create(Incident(Subject="Leak", Description=None))
+    assert json.loads(mocked.calls[1].request.body) == {
+        "Subject": "Leak",
+        "Description": None,
+    }
+    assert isinstance(created, Incident) and created.Id == 7
+
+
+def test_update_accepts_a_dict_of_changes(mocked, client):
+    mocked.put(f"{API}/Incidents(7)", status=204)
+    assert client.incidents.update(7, {"IsClosed": True}) is None
+    assert json.loads(mocked.calls[1].request.body) == {"IsClosed": True}
+
+
+def test_delete(mocked, client):
+    mocked.delete(f"{API}/Incidents(7)", status=204)
+    client.incidents.delete(7)
+    assert mocked.calls[1].request.method == "DELETE"
+
+
+def test_related_records_are_typed_from_data_model(mocked, client):
+    mocked.get(
+        f"{API}/Customers(1)/ContactPersons",
+        json={"dataModel": "ContactPerson", "value": [{"Id": 5}]},
+    )
+    (person,) = client.customers.related(1, "ContactPersons")
+    assert type(person).__name__ == "ContactPersonWithRelations"
+
+
+def test_linked_documents_page_by_offset(mocked, client):
+    url = f"{API}/Incidents(1)/Documents"
+    mocked.get(url, json={"value": [{"Id": 1}], "skip": 0, "top": 1, "hasMore": True})
+    mocked.get(url, json={"value": [{"Id": 2}], "skip": 1, "top": 1, "hasMore": False})
+    assert [d.Id for d in client.incidents.linked_documents(1)] == [1, 2]
+    assert params(mocked.calls[2])["skip"] == "1"
+
+
+def test_document_content_is_none_while_processing(mocked, client):
+    mocked.get(f"{API}/Documents/GetContent", status=202)
+    assert client.documents.content(3, as_pdf=True) is None
+    mocked.get(f"{API}/Documents/GetContent", body=b"%PDF")
+    assert client.documents.content(3) == b"%PDF"
+
+
+def test_upload_linked_sends_multipart_document(mocked, client):
+    mocked.post(
+        f"{API}/Documents/CreateDocumentWithLink",
+        json={"value": {"DocumentId": 9, "DocumentLinkId": 10}},
+    )
+    result = client.documents.upload_linked(
+        b"img", "a.jpg", model="Incident", record_id=42
+    )
+    body = mocked.calls[1].request.body
+    assert (
+        b'"ModelName": "Incident"' in body
+        and b'"RecordId": 42' in body
+        and b'filename="a.jpg"' in body
+    )
+    assert result.DocumentLinkId == 10
+
+
+def test_upload_requires_filename_for_raw_bytes(client):
+    with pytest.raises(ValueError, match="filename"):
+        client.documents.upload(b"data")

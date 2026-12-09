@@ -6,24 +6,21 @@ pylandax is a Python client library for the Landax API. Multiple internal projec
 
 ## Project direction
 
-The current codebase targets API v20 with untyped dict-based responses. The goal is a full rewrite targeting the **v32 spec** with Pydantic models for strong typing. The v32 work lives under `src/pylandax/v32/`. During the transition, the existing v20 interface must remain the default and stay backwards-compatible: nothing that imports pylandax today should break.
+v1 is a typed client for the **v32 REST API** only. Dependent projects will be ported to it; the old v20 dict client is gone (see git history before v1). Ergonomics and accurate types come first.
 
 ## Package layout
 
 ```
 src/pylandax/
-  client.py         # Core Client class (auth, base HTTP, version registry)
-  versioned.py      # Protocols (CrudAPI, VersionedClient) for versioned API contract
-  exceptions.py     # LandaxAuthException, LandaxDataException
-  v32/
-    models.py       # Pydantic models (Incident, Document, DTOs, enums)
-    incidents.py    # Typed IncidentsAPI
-    documents.py    # Typed DocumentsAPI (CRUD + content + linked uploads)
-    client.py       # ClientV32, aggregates typed endpoint classes
-  _deprecated/
-    client_v20.py   # Old v20 client with untyped document helpers (not importable)
-    modules.json    # Legacy module name -> ID mapping
+  client.py      # Client: auth, token refresh, 429 retries, resources as attributes
+  resource.py    # Resource[Model, ReadModel]: list/iter/first/count/get/create/update/delete/related/action
+  documents.py   # DocumentsResource: content download/upload, linked uploads
+  _base.py       # LandaxModel: extra fields kept, coerces shapes where the API contradicts the spec
+  models.py      # generated
+  _resources.py  # generated
 ```
+
+`models.py` and `_resources.py` come from `scripts/generate_models.py` (OpenAPI spec plus relations missing from it, taken from OData `$metadata`). Never edit them by hand; fix the generator or `TYPE_OVERRIDES` in it.
 
 ## Commands
 
@@ -32,6 +29,8 @@ src/pylandax/
 - `uv run ruff check .`: lint
 - `uv run ruff format .`: format
 - `uv run python <script>`: run any script
+- `uv run scripts/generate_models.py`: regenerate models from `docs/`
+- `op run --env-file=env.tpl -- uv run scripts/smoke_test.py`: validate models against live data
 
 ## API documentation
 
@@ -55,12 +54,11 @@ This writes `docs/rest_vNN/`; start from `index.md`. About 40 return types per v
 
 - Uses **uv** for package management. Never use pip.
 - Python >=3.13.
+- **euroskilt.landax.no is production: read-only.** Only GETs (and the token POST). Write behaviour must be tested elsewhere.
 
 ## Naming conventions
 
-- **Pydantic model fields use PascalCase**, matching the Landax API spec exactly (e.g. `Id`, `Subject`, `IncidentDateTime`). No snake_case conversion. This keeps a 1:1 mapping with the API and avoids translation errors.
-- **When a field name shadows its own type** (e.g. a field `DocumentType` of type `DocumentType`), suffix the Python field with `_` and use `Field(alias="DocumentType", serialization_alias="DocumentType")`. Access via `model.DocumentType_`, but serialization uses the API name. Set `model_config = {"populate_by_name": True}` on those models.
-- **Never shadow Python built-ins** (`id`, `type`, `list`, etc.) in parameter names. Use descriptive names like `entity_id`, `type_id` instead.
-- **Class and module names** follow the API spec: `Incident`, `IncidentsAPI`, `ClientV32`.
-- **Method names** use snake_case per Python convention: `get_all`, `get`, `create`, `update`, `delete`.
-- **Updates use HTTP PUT** (full replace), matching the v32 OpenAPI spec. The base Client provides both `put_data` and `patch_data`; v32 typed APIs use `put_data`.
+- **Model fields use the API's PascalCase names exactly** (`Id`, `Subject`, `IncidentDateTime`). When a field is named like its type (`DocumentType: DocumentType`), the generator annotates it with a private alias (`_DocumentType`) so the field keeps its API name.
+- **Resource attributes are snake_case** of the API path (`client.absence_injuries` for `AbsenceInjuries`); methods are snake_case.
+- **Never shadow Python built-ins** in parameter names: `where` instead of `filter`, `entity_id` instead of `id`.
+- **Updates use HTTP PUT** (the only update verb in the v32 spec) and send only the fields set on the model or present in the dict.
