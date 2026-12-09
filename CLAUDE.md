@@ -14,7 +14,8 @@ v1 is a typed client for the **v32 REST API** only. Dependent projects will be p
 src/pylandax/
   client.py      # Client: resources as attributes, from_env
   http.py        # Http (client.http): auth, token refresh, 429 retries, raw requests
-  resource.py    # Resource[Model, ReadModel]: list/iter/first/count/get/create/update/delete/related/action
+  resource.py    # Resource[Model, ReadModel, Relation]: list/iter/first/count/get/create/update/delete/related/action
+  _projection.py # compiles a Projection (select=) into Landax select/expand paths
   documents.py   # DocumentsResource: content download/upload, linked uploads
   _filters.py    # t-string where= filters rendered with quoted Landax literals
   _base.py       # LandaxModel: extra fields kept, coerces shapes where the API contradicts the spec
@@ -64,4 +65,4 @@ This writes `docs/rest_vNN/`; start from `index.md`. About 40 return types per v
 - **Resource attributes are snake_case** of the API path (`client.absence_injuries` for `AbsenceInjuries`); methods are snake_case.
 - **Never shadow Python built-ins** in parameter names: `where` instead of `filter`, `entity_id` instead of `id`.
 - **Updates use HTTP PUT** and send only the fields set on the model or present in the dict. Landax merges (verified on Allergens 2026-12-09: omitted fields are kept, response is 204 with no body; PATCH behaves the same but isn't in the spec).
-- **Read models (`XWithRelations`) have `Id: int`**: every read adds `Id` to `select`, and `create` returns the read model.
+- **Reads without `select=` return the read model (`XWithRelations`, `Id: int`)**; with `select=Projection` they return exactly that projection. `select` takes only projection classes, never field-name strings, and there is no separate `expand=`.

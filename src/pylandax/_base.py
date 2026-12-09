@@ -76,3 +76,9 @@ def _kind(annotation: Any) -> str | None:
     if isinstance(origin, type) and issubclass(origin, LandaxModel):
         return "model"
     return None
+
+
+class Projection(LandaxModel):
+    """Base for the shape you want back from a query; pass the class as `select=`."""
+
+    model_config = ConfigDict(extra="ignore")

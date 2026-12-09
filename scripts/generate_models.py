@@ -61,6 +61,10 @@ class Generator:
                 return part["$ref"].rsplit("/", 1)[-1]
         return None
 
+    @staticmethod
+    def relation_type(read_model: str) -> str:
+        return read_model.removesuffix("WithRelations") + "Relation"
+
     def guarantees_id(self, name: str) -> bool:
         base = name.removesuffix("WithRelations")
         return (
@@ -146,7 +150,7 @@ class Generator:
             HEADER.format(version=f"v{self.spec['info']['version']}"),
             "from __future__ import annotations\n\n",
             "import datetime as _dt\n",
-            "from typing import Any as _Any\n",
+            "from typing import Any as _Any, Literal as _Literal, Never as _Never\n",
             "from uuid import UUID as _UUID\n\n",
             "from ._base import LandaxModel\n",
         ]
@@ -157,7 +161,7 @@ class Generator:
             out.append(doc(schema.get("description") or schema.get("title"), "    "))
             props = self.own_props(schema)
             if self.guarantees_id(name):
-                # Resource always selects Id, so records read from Landax have it.
+                # Full records read from Landax always include Id.
                 out.append(
                     "    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]\n"
                 )
@@ -172,6 +176,15 @@ class Generator:
 
         for friendly, (schema_name, docstring) in FRIENDLY_NAMES.items():
             out.append(f'\n\nclass {friendly}({schema_name}):\n    """{docstring}"""\n')
+
+        out.append("\n\n")
+        for name in ordered:
+            if name.endswith("WithRelations"):
+                names = [*self.own_props(self.schemas[name]), *extra.get(name, {})]
+                literal = (
+                    f"_Literal[{', '.join(map(repr, names))}]" if names else "_Never"
+                )
+                out.append(f"type {self.relation_type(name)} = {literal}\n")
 
         aliases = sorted(n for n in self.schemas if n in self.field_names)
         out.append("\n\n")
@@ -216,8 +229,13 @@ class Generator:
             cls = CUSTOM_RESOURCES.get(root) or (
                 "LinkedDocumentsResource" if root in linked else "Resource"
             )
+            annotation = (
+                cls
+                if root in CUSTOM_RESOURCES
+                else f"{cls}[m.{model}, m.{read}, m.{self.relation_type(read)}]"
+            )
             out.append(
-                f'        self.{attr} = {cls}(client, "{root}", m.{model}, m.{read})\n'
+                f'        self.{attr}: {annotation} = {cls}(client, "{root}", m.{model}, m.{read})\n'
             )
             out.append(doc(self.schemas[model].get("description"), "        "))
         return "".join(out)

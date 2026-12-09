@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import datetime as _dt
-from typing import Any as _Any
+from typing import Any as _Any, Literal as _Literal, Never as _Never
 from uuid import UUID as _UUID
 
 from ._base import LandaxModel
@@ -18804,6 +18804,2127 @@ class iCalDataWithRelations(iCalData):
 
 class LinkedDocument(GetLinkedDocumentsResponse):
     """A document linked to a record."""
+
+
+type AbsenceInjuryRelation = _Literal["Permission"]
+type AbsenceTypeRelation = _Literal["Absenses", "Permission"]
+type AbsenseRelation = _Literal[
+    "Coworker",
+    "Department",
+    "Type",
+    "Injury",
+    "Responsible",
+    "Project",
+    "Incidents",
+    "Documents",
+    "Surveys",
+    "SurveyLinks",
+    "Permission",
+]
+type AllergenRelation = _Literal["Permission"]
+type AuditCategoryRelation = _Literal["AuditType", "Permission"]
+type AuditGroupingRelation = _Literal["AuditType", "Permission"]
+type AuditObjectAnswerRelation = _Literal["AuditType", "Permission"]
+type AuditObjectRelation = _Literal[
+    "ClosedByCoworker",
+    "Responsible",
+    "RegisteredBy",
+    "Audit",
+    "Category",
+    "Grouping",
+    "Answer",
+    "Documents",
+    "Tasks",
+    "Incidents",
+    "SurveyLinks",
+    "SurveyResults",
+    "Locations",
+    "Departments",
+    "Participants",
+    "Tags",
+    "EmailLogs",
+    "ChangedBy",
+    "Permission",
+]
+type AuditStatusRelation = _Literal["AuditTypes", "Permission"]
+type AuditTagReference1Relation = _Literal["Parent", "Permission"]
+type AuditTagReference2Relation = _Literal["Parent", "Permission"]
+type AuditTagReference3Relation = _Literal["Parent", "Permission"]
+type AuditTagReference4Relation = _Literal["Parent", "Permission"]
+type AuditTagReference5Relation = _Literal["Parent", "Permission"]
+type AuditTypeRelation = _Literal[
+    "Parent", "Audits", "AuditObjectAnswers", "AuditStatuses", "Permission"
+]
+type AuditRelation = _Literal[
+    "Type",
+    "Responsible",
+    "Project",
+    "Supplier",
+    "Department",
+    "RegisteredBy",
+    "ChangedBy",
+    "AuditObjects",
+    "Locations",
+    "Products",
+    "HaccpTeam",
+    "ExtraNotes",
+    "Incidents",
+    "Participants",
+    "Documents",
+    "Tags",
+    "EmailLogs",
+    "Tasks",
+    "Processes",
+    "Auditor",
+    "Status",
+    "TagReference1s",
+    "TagReference2s",
+    "TagReference3s",
+    "TagReference4s",
+    "TagReference5s",
+    "Permission",
+    "DocumentationResponse",
+]
+type BorrowTagReference1Relation = _Literal["Parent", "Permission"]
+type BorrowTagReference2Relation = _Literal["Parent", "Permission"]
+type BorrowTagReference3Relation = _Literal["Parent", "Permission"]
+type BorrowTagReference4Relation = _Literal["Parent", "Permission"]
+type BorrowTagReference5Relation = _Literal["Parent", "Permission"]
+type BrandRelation = _Literal["Equipment", "Permission"]
+type CellConfigurationRelation = _Never
+type ChainRelation = _Literal["Permission"]
+type ClassificationRelation = _Literal[
+    "ChangedByCoworker", "RegisteredByCoworker", "Permission"
+]
+type CompetenceTypeRelation = _Literal["FlowchartObject", "Surveys", "Permission"]
+type CompetencySetRelation = _Literal[
+    "CompetenceTypes", "Competencies", "Coworkers", "Permission"
+]
+type CompetencyRelation = _Literal[
+    "Responsible",
+    "CompetenceType",
+    "Coworker",
+    "Supplier",
+    "Customer",
+    "ContactPerson",
+    "Provider",
+    "Process",
+    "Equipment",
+    "ExtraNotes",
+    "Documents",
+    "Surveys",
+    "EmailLogs",
+    "Tags",
+    "Tasks",
+    "PreviousCompetency",
+    "NextCompetency",
+    "Permission",
+    "CellConfiguration",
+]
+type ComplianceEvaluationLinkRelation = _Literal[
+    "Evaluation", "RequirementLink", "Permission"
+]
+type ComplianceEvaluationTypeRelation = _Literal["Permission"]
+type ComplianceEvaluationRelation = _Literal[
+    "Requirement",
+    "Type",
+    "CreatedByCoworker",
+    "ChangedByCoworker",
+    "Supplier",
+    "ResponsibleCoworker",
+    "Participants",
+    "Documents",
+    "Permission",
+]
+type ComplianceRequirementGroupRelation = _Literal["Permission"]
+type ComplianceRequirementLinkRelation = _Literal[
+    "Requirement",
+    "Project",
+    "Department",
+    "Process",
+    "Location",
+    "Equipment",
+    "Product",
+    "InheritedFromLink",
+    "ResponsibleCoworker",
+    "Permission",
+]
+type ComplianceRequirementPointRelation = _Literal[
+    "OriginalPoint",
+    "ResponsibleCoworker",
+    "Requirement",
+    "FlowchartObjects",
+    "Processes",
+    "ReferencePoints",
+    "LinkedPoints",
+    "Documents",
+    "Permission",
+]
+type ComplianceRequirementTextRelation = _Literal["Permission"]
+type ComplianceRequirementRelation = _Literal[
+    "MainRequirement",
+    "RequirementText",
+    "ResponsibleCoworker",
+    "Function",
+    "Group",
+    "CreatedByCoworker",
+    "ChangedByCoworker",
+    "Points",
+    "Participants",
+    "ExtraNotes",
+    "Tags",
+    "Permission",
+]
+type ComplianceResponseTagReference1Relation = _Literal["Parent", "Permission"]
+type ComplianceResponseTagReference2Relation = _Literal["Parent", "Permission"]
+type ComplianceResponseTagReference3Relation = _Literal["Parent", "Permission"]
+type ComplianceResponseTagReference4Relation = _Literal["Parent", "Permission"]
+type ComplianceResponseTagReference5Relation = _Literal["Parent", "Permission"]
+type ComplianceResponseRelation = _Literal[
+    "Point",
+    "Evaluation",
+    "ResponsibleCoworker",
+    "ResponsibleFunction",
+    "VerifiedByCoworker",
+    "Processes",
+    "Equipment",
+    "SupportedByPoints",
+    "RequirementLink",
+    "ExtraNotes",
+    "Documents",
+    "TagReference1s",
+    "TagReference2s",
+    "TagReference3s",
+    "TagReference4s",
+    "TagReference5s",
+    "Tags",
+    "Risks",
+    "Permission",
+]
+type ContactPersonRelation = _Literal[
+    "Department",
+    "Functions",
+    "Groups",
+    "Participants",
+    "Category",
+    "PersonTitle",
+    "Specifications",
+    "EmailLogs",
+    "Competences",
+    "Documents",
+    "Incidents",
+    "Projects",
+    "SurveyLinks",
+    "SurveyResults",
+    "Tasks",
+    "ExtraNotes",
+    "Tags",
+    "TagReference6s",
+    "TagReference7s",
+    "TagReference8s",
+    "TagReference9s",
+    "TagReference10s",
+    "Permission",
+    "TagReference1",
+    "TagReference2",
+    "TagReference3",
+    "TagReference4",
+    "TagReference5",
+]
+type ContractPriceGroupRelation = _Literal[
+    "CreatedByCoworker", "ChangedByCoworker", "Permission"
+]
+type ContractStatusRelation = _Literal[
+    "CreatedByCoworker", "ChangedByCoworker", "Permission"
+]
+type ContractTagReference1Relation = _Literal["Parent", "Permission"]
+type ContractTagReference2Relation = _Literal["Parent", "Permission"]
+type ContractTagReference3Relation = _Literal["Parent", "Permission"]
+type ContractTagReference4Relation = _Literal["Parent", "Permission"]
+type ContractTagReference5Relation = _Literal["Parent", "Permission"]
+type ContractTypeRelation = _Literal[
+    "Surveys", "CreatedByCoworker", "ChangedByCoworker", "Permission"
+]
+type ContractRelation = _Literal[
+    "Type",
+    "Status",
+    "InternalContactCoworker",
+    "ResponsibleCoworker",
+    "Supplier",
+    "Customer",
+    "OtherContractingPartyContactPerson",
+    "OtherContractingPartyExternalCoworker",
+    "InternalSignatureCoworker",
+    "Locations",
+    "Projects",
+    "Departments",
+    "Equipment",
+    "Tags",
+    "PriceGroup",
+    "Participants",
+    "DocumentLinks",
+    "Specifications",
+    "SurveyResults",
+    "Incidents",
+    "Risks",
+    "Tasks",
+    "ProductLinks",
+    "ExtraNotes",
+    "CreatedByCoworker",
+    "ChangedByCoworker",
+    "TagReference1s",
+    "TagReference2s",
+    "TagReference3s",
+    "TagReference4s",
+    "TagReference5s",
+    "Permission",
+]
+type CoworkerFunctionRelation = _Literal["Groups", "Permission"]
+type CoworkerRelation = _Literal[
+    "HourType",
+    "PaymentType",
+    "WorkPosition",
+    "PreferenceSet",
+    "StartDashboard",
+    "Department",
+    "Groups",
+    "Participants",
+    "Departments",
+    "Customers",
+    "Suppliers",
+    "OutOfOfficeAssistant",
+    "ExtraNotes",
+    "RegisteredByCoworker",
+    "ChangedByCoworker",
+    "VerifiedByCoworker",
+    "PersonTitle",
+    "ContactPersons",
+    "Documents",
+    "Equipment",
+    "EquipmentBorrows",
+    "Projects",
+    "ProjectParticipant",
+    "SurveyLinks",
+    "SurveyResults",
+    "EmailLogs",
+    "Tasks",
+    "Tags",
+    "TagReference6s",
+    "TagReference7s",
+    "TagReference8s",
+    "TagReference9s",
+    "TagReference10s",
+    "Specifications",
+    "Risks",
+    "Locations",
+    "FunctionLinks",
+    "Functions",
+    "Leader",
+    "Incidents",
+    "Permission",
+    "Competences",
+    "TagReference1",
+    "TagReference2",
+    "TagReference3",
+    "TagReference4",
+    "TagReference5",
+]
+type CustomDataConfigRelation = _Literal[
+    "ResponsibleCoworker",
+    "Department",
+    "RegisteredByCoworker",
+    "ChangedByCoworker",
+    "Permission",
+]
+type CustomFieldRelation = _Literal["Permission"]
+type CustomerCategoryRelation = _Literal["Permission"]
+type CustomerRelation = _Literal[
+    "ResponsibleCoworker",
+    "Functions",
+    "ContactPersons",
+    "Coworkers",
+    "Departments",
+    "Groups",
+    "Participants",
+    "ExtraNotes",
+    "Category",
+    "Chain",
+    "Trade",
+    "Trades",
+    "Documents",
+    "Equipment",
+    "EquipmentBorrows",
+    "Products",
+    "ProductLinks",
+    "Contracts",
+    "Incidents",
+    "Projects",
+    "ProjectParticipant",
+    "SurveyLinks",
+    "SurveyResults",
+    "Tasks",
+    "EmailLogs",
+    "ChangedByCoworker",
+    "Competences",
+    "Specifications",
+    "Tags",
+    "TagTypes",
+    "TagReference6s",
+    "TagReference7s",
+    "TagReference8s",
+    "TagReference9s",
+    "TagReference10s",
+    "Risks",
+    "Permission",
+    "TagReference1",
+    "TagReference2",
+    "TagReference3",
+    "TagReference4",
+    "TagReference5",
+]
+type DashboardContentRelation = _Literal["Dashboard", "Permission"]
+type DashboardRelation = _Literal[
+    "ResponsibleCoworker",
+    "CreatedByCoworker",
+    "Content",
+    "Coworkers",
+    "Participants",
+    "Tags",
+    "Permission",
+]
+type DataFilterRelation = _Literal["Owner", "Tags", "Permission"]
+type DataLogCategoryRelation = _Literal["Permission"]
+type DataLogLineTypeRelation = _Literal["Permission"]
+type DataLogLineRelation = _Literal[
+    "LineType", "RegisteredByCoworker", "ChangedByCoworker", "DataLog", "Permission"
+]
+type DataLogTypeLineRelation = _Literal["Type", "LineType", "Permission"]
+type DataLogTypeLinkRelation = _Literal[
+    "Type", "Equipment", "Location", "EquipmentGroup", "InspectionPoint", "Permission"
+]
+type DataLogTypeRelation = _Literal["Links", "Lines", "Permission"]
+type DataLogRelation = _Literal[
+    "Equipment",
+    "Location",
+    "InspectionPoint",
+    "Task",
+    "InspectionResponse",
+    "LogType",
+    "LogCategory",
+    "RegisteredByCoworker",
+    "ChangedByCoworker",
+    "Lines",
+    "Tags",
+    "Documents",
+    "Permission",
+]
+type DepartmentTagReference1Relation = _Literal["Parent", "Permission"]
+type DepartmentTagReference2Relation = _Literal["Parent", "Permission"]
+type DepartmentTagReference3Relation = _Literal["Parent", "Permission"]
+type DepartmentTagReference4Relation = _Literal["Parent", "Permission"]
+type DepartmentTagReference5Relation = _Literal["Parent", "Permission"]
+type DepartmentRelation = _Literal[
+    "ResponsibleCoworker",
+    "DefaultIncidentInspectorCoworker",
+    "DefaultIncidentHandledByCoworker",
+    "DefaultTaskResponsibleCoworker",
+    "Parent",
+    "Children",
+    "Coworkers",
+    "EquipmentBorrows",
+    "Documents",
+    "TagReference1s",
+    "TagReference2s",
+    "TagReference3s",
+    "TagReference4s",
+    "TagReference5s",
+    "Locations",
+    "Participants",
+    "CompanyDepartment",
+    "Specifications",
+    "Permission",
+]
+type DocumentCategoryRelation = _Literal["DocumentTypes", "Permission"]
+type DocumentFolderRelation = _Literal[
+    "RegisteredBy",
+    "ChangedBy",
+    "ResponsibleCoworker",
+    "ApprovedByCoworker",
+    "Department",
+    "Documents",
+    "ParentFolder",
+    "ChildFolder",
+    "Permission",
+]
+type DocumentLinkRelation = _Literal[
+    "AuditObject",
+    "Competence",
+    "Coworker",
+    "OperationLogEntry",
+    "LinkedBy",
+    "Document",
+    "DocumentVersion",
+    "ParentDocument",
+    "Task",
+    "Project",
+    "Incident",
+    "Equipment",
+    "Contract",
+    "Note",
+    "Location",
+    "DocumentationRequest",
+    "DocumentationResponse",
+    "Folder",
+    "SurveyAnswer",
+    "SurveyQuestion",
+    "SurveyResult",
+    "Template",
+    "Permission",
+]
+type DocumentTypeRelation = _Literal["Permission"]
+type DocumentVersionTagReference10Relation = _Literal["Permission"]
+type DocumentVersionTagReference1Relation = _Literal["Permission"]
+type DocumentVersionTagReference2Relation = _Literal["Permission"]
+type DocumentVersionTagReference3Relation = _Literal["Permission"]
+type DocumentVersionTagReference4Relation = _Literal["Permission"]
+type DocumentVersionTagReference5Relation = _Literal["Permission"]
+type DocumentVersionTagReference6Relation = _Literal["Permission"]
+type DocumentVersionTagReference7Relation = _Literal["Permission"]
+type DocumentVersionTagReference8Relation = _Literal["Permission"]
+type DocumentVersionTagReference9Relation = _Literal["Permission"]
+type DocumentVersionRelation = _Literal[
+    "Document",
+    "ApprovedBy",
+    "Controller",
+    "ApprovalResponsible",
+    "Responsible",
+    "PublishedByCoworker",
+    "ApprovalStartedByCoworker",
+    "DraftByCoworker",
+    "DeactivatedByCoworker",
+    "ReviewDoneByCoworker",
+    "ReviewStartedByCoworker",
+    "RegisteredByCoworker",
+    "ChangedByCoworker",
+    "File",
+    "ExtraNotes",
+    "Tags",
+    "Locations",
+    "Processes",
+    "Products",
+    "Equipment",
+    "Departments",
+    "Suppliers",
+    "Customers",
+    "ReviewCoworkers",
+    "CoAuthorCoworkers",
+    "Participants",
+    "Folder",
+    "EmailLogs",
+    "Type",
+    "Category",
+    "TagReference1s",
+    "TagReference2s",
+    "TagReference3s",
+    "TagReference4s",
+    "TagReference5s",
+    "TagReference6s",
+    "TagReference7s",
+    "TagReference8s",
+    "TagReference9s",
+    "TagReference10s",
+    "ExportFile",
+    "Classification",
+    "Permission",
+]
+type DocumentRelation = _Literal[
+    "PublishedByCoworker",
+    "Versions",
+    "Coworkers",
+    "ReviewCoworkers",
+    "CoAuthorCoworkers",
+    "Customers",
+    "Suppliers",
+    "ContactPersons",
+    "Participants",
+    "ApprovedBy",
+    "Controller",
+    "ApprovalResponsible",
+    "Responsible",
+    "ApprovalStartedByCoworker",
+    "DraftByCoworker",
+    "DeactivatedByCoworker",
+    "ReviewDoneByCoworker",
+    "ReviewStartedByCoworker",
+    "RegisteredByCoworker",
+    "ChangedByCoworker",
+    "SourceVersion",
+    "File",
+    "Locations",
+    "Processes",
+    "Products",
+    "Equipment",
+    "Departments",
+    "ExtraNotes",
+    "Tags",
+    "Folder",
+    "Specifications",
+    "Tasks",
+    "EmailLogs",
+    "Surveys",
+    "Type",
+    "Category",
+    "TagReference1s",
+    "TagReference2s",
+    "TagReference3s",
+    "TagReference4s",
+    "TagReference5s",
+    "TagReference6s",
+    "TagReference7s",
+    "TagReference8s",
+    "TagReference9s",
+    "TagReference10s",
+    "MainVersion",
+    "Permission",
+    "CellConfiguration",
+]
+type DocumentationRequestRelation = _Literal[
+    "TargetProjectType",
+    "TargetTaskType",
+    "TargetTask",
+    "TargetProject",
+    "TargetEquipmentGroups",
+    "TargetEquipment",
+    "TargetProducts",
+    "TargetProductTypes",
+    "TargetDocumentFolder",
+    "RequestDocument",
+    "RequestSurvey",
+    "RequestDocumentType",
+    "RequestDocumentCategory",
+    "RequestTags",
+    "Permission",
+]
+type DocumentationResponseRelation = _Literal[
+    "Task",
+    "Project",
+    "Equipment",
+    "Product",
+    "Request",
+    "DocumentLinks",
+    "SurveyResults",
+    "Audits",
+    "ShowOnOtherTasks",
+    "Permission",
+]
+type EconomyAccountRelation = _Literal["EconomyLines", "Permission"]
+type EconomyLineRelation = _Literal[
+    "Equipment",
+    "Account",
+    "Responsible",
+    "Supplier",
+    "ContactPerson",
+    "Customer",
+    "Project",
+    "Contract",
+    "Task",
+    "Incident",
+    "RegisteredByCoworker",
+    "ChangedByCoworker",
+    "TagTypes",
+    "Tags",
+    "Permission",
+]
+type EditFormFieldRelation = _Literal["Permission"]
+type EditFormSectionRelation = _Literal["Fields", "Permission"]
+type EditFormRelation = _Literal[
+    "ChangedByCoworker", "RegisteredByCoworker", "Sections", "Permission"
+]
+type EmailLogBindingRelation = _Literal["EmailLog", "ToCoworker", "Permission"]
+type EmailLogRelation = _Literal["Permission", "ChangedByCoworker"]
+type EmergencyAlarmPersonRelation = _Literal[
+    "StatusSetByCoworker",
+    "RegisteredByCoworker",
+    "ChangedByCoworker",
+    "Alarm",
+    "Status",
+    "Coworker",
+    "Customer",
+    "Supplier",
+    "ContactPerson",
+    "Permission",
+]
+type EmergencyAlarmRelation = _Literal[
+    "ActivatorCoworker",
+    "DeactivatorCoworker",
+    "RegisteredByCoworker",
+    "ChangedByCoworker",
+    "Group",
+    "Persons",
+    "Documents",
+    "DocumentLinks",
+    "EmergencyStatuses",
+    "Permission",
+    "CellConfiguration",
+]
+type EmergencyStatusRelation = _Literal[
+    "EmergencyGroups", "RegisteredByCoworker", "ChangedByCoworker", "Permission"
+]
+type EquipmentBorrowRelation = _Literal[
+    "Task",
+    "ChangedByCoworker",
+    "Equipment",
+    "Responsible",
+    "Tags",
+    "Documents",
+    "Surveys",
+    "Incidents",
+    "Risks",
+    "ExtraNotes",
+    "EmailLogs",
+    "Coworker",
+    "Customer",
+    "Supplier",
+    "LocationBorrower",
+    "BorrowedLocations",
+    "Department",
+    "Project",
+    "TagReference1",
+    "TagReference2",
+    "TagReference3",
+    "TagReference4",
+    "TagReference5",
+    "Permission",
+]
+type EquipmentGroupRelation = _Literal["DefaultHourType", "Permission"]
+type EquipmentStatusRelation = _Literal[
+    "CreatedByCoworker", "ChangedByCoworker", "Permission"
+]
+type EquipmentTagReference10Relation = _Literal["Permission"]
+type EquipmentTagReference1Relation = _Literal["Permission"]
+type EquipmentTagReference2Relation = _Literal["Permission"]
+type EquipmentTagReference3Relation = _Literal["Permission"]
+type EquipmentTagReference4Relation = _Literal["Permission"]
+type EquipmentTagReference5Relation = _Literal["Permission"]
+type EquipmentTagReference6Relation = _Literal["Permission"]
+type EquipmentTagReference7Relation = _Literal["Permission"]
+type EquipmentTagReference8Relation = _Literal["Permission"]
+type EquipmentTagReference9Relation = _Literal["Permission"]
+type EquipmentRelation = _Literal[
+    "Status",
+    "Product",
+    "ProductComponents",
+    "ApprovedBy",
+    "ChangedByCoworker",
+    "Tags",
+    "Location",
+    "Project",
+    "Group",
+    "Department",
+    "Responsible",
+    "Inventory",
+    "EconomyLines",
+    "Supplier",
+    "ServicePartner",
+    "Customer",
+    "Tasks",
+    "Documents",
+    "ParentEquipment",
+    "ChildrenEquipment",
+    "BorrowRecords",
+    "CurrentBorrow",
+    "ExtraNotes",
+    "Brand",
+    "Risks",
+    "ComplianceResponses",
+    "Specifications",
+    "Incidents",
+    "SurveyResults",
+    "TagReference1",
+    "TagReference2",
+    "TagReference3",
+    "TagReference4",
+    "TagReference5",
+    "VisualMap",
+    "InspectionPlans",
+    "Contracts",
+    "Competencies",
+    "TagReference6s",
+    "TagReference7s",
+    "TagReference8s",
+    "TagReference9s",
+    "TagReference10s",
+    "DocumentationResponses",
+    "Participants",
+    "Processes",
+    "Permission",
+    "CellConfiguration",
+    "DocumentationRequests",
+]
+type ExternalApplicationRelation = _Literal[
+    "ResponsibleCoworker",
+    "OwnerCoworker",
+    "RegisteredByCoworker",
+    "ChangedByCoworker",
+    "Permission",
+]
+type FieldRelation = _Literal["Form", "Section", "Permission"]
+type FileRelation = _Literal["CreatedBy", "ChangedBy", "Permission"]
+type FlowchartConnectorRelation = _Literal[
+    "RegisteredByCoworker", "FromObject", "ToObject", "Permission"
+]
+type FlowchartObjectRelation = _Literal[
+    "ApprovedByCoworker",
+    "Coworker",
+    "ParentEntry",
+    "ChildObjects",
+    "Process",
+    "ConnectorsFrom",
+    "ConnectorsTo",
+    "RealLinkToFlowchart",
+    "IncomingLinksToFlowhcart",
+    "Permission",
+]
+type FollowupCategoryRelation = _Literal["Permission"]
+type FormSectionRelation = _Literal["Fields", "Permission"]
+type FormRelation = _Literal["Sections", "Fields", "Children", "Parent", "Permission"]
+type FunctionLinkRelation = _Literal["Coworker", "Permission"]
+type HaccpActionRelation = _Literal[
+    "RegisteredByCoworker", "ChangedByCoworker", "Permission"
+]
+type HaccpCCPRelation = _Literal["HazardStep", "ChangedByCoworker", "Permission"]
+type HaccpConsequenceRelation = _Literal["Permission"]
+type HaccpHazardCategoryRelation = _Literal["Type", "Permission"]
+type HaccpHazardStepRelation = _Literal[
+    "Step",
+    "Hazard",
+    "HazardType",
+    "HazardCategories",
+    "Consequences",
+    "Actions",
+    "Monitorings",
+    "ReporterCoworker",
+    "Probability",
+    "Severity",
+    "Documents",
+    "Incidents",
+    "Tasks",
+    "Prerequisities",
+    "ChangedByCoworker",
+    "Permission",
+]
+type HaccpHazardTypeRelation = _Literal["Permission"]
+type HaccpHazardRelation = _Literal["Permission"]
+type HaccpMonitoringRelation = _Literal["Permission"]
+type HaccpOPRPRelation = _Literal["HazardStep", "ChangedByCoworker", "Permission"]
+type HaccpPlanProductDetailRelation = _Literal["Permission"]
+type HaccpPlanProductRelation = _Literal[
+    "Plan", "Product", "Package", "Durability", "Target", "Permission"
+]
+type HaccpPlanRelation = _Literal[
+    "Team",
+    "ResponsibleCoworker",
+    "Location",
+    "Department",
+    "ExtraNotes",
+    "Documents",
+    "Incidents",
+    "Products",
+    "ChangedByCoworker",
+    "Permission",
+]
+type HaccpProbabilityRelation = _Literal["Permission"]
+type HaccpProcessStepRelation = _Literal["Permission"]
+type HaccpRiskColorRelation = _Literal["Probability", "Severity", "Permission"]
+type HaccpSeverityRelation = _Literal["Permission"]
+type HaccpStepRelation = _Literal[
+    "Location",
+    "Equipment",
+    "ProcessStep",
+    "Plan",
+    "HaccpHazardSteps",
+    "Documents",
+    "Incidents",
+    "Prerequisities",
+    "ReportedByCoworker",
+    "ChangedByCoworker",
+    "Permission",
+]
+type HaccpTeamRelation = _Literal[
+    "TeamLeader",
+    "Department",
+    "Participants",
+    "Plans",
+    "Documents",
+    "Audits",
+    "Permission",
+]
+type HolidayRelation = _Literal["Permission"]
+type HourReportDataTypeRelation = _Literal["Permission"]
+type HourTypeRelation = _Literal["Hours", "Permission"]
+type HourRelation = _Literal[
+    "ApprovedByCoworker",
+    "ParticipantDepartment",
+    "Participant",
+    "ParticipantCoworker",
+    "RegisteredByCoworker",
+    "ChangedByCoworker",
+    "Order",
+    "HourType",
+    "WorkActivity",
+    "Project",
+    "Task",
+    "Customer",
+    "ContactPerson",
+    "Equipment",
+    "Tags",
+    "Permission",
+    "CellConfiguration",
+]
+type ImportRowRelation = _Literal["Import", "Permission"]
+type ImportRelation = _Literal[
+    "Coworker", "RegisteredByCoworker", "ChangedByCoworker", "Permission"
+]
+type IncidentCategoryRelation = _Literal[
+    "DefaultIncidentInspectorCoworker",
+    "DefaultIncidentHandledByCoworker",
+    "Parent",
+    "Children",
+    "Incidents",
+    "IncidentTypes",
+    "IncidentFocusAreas",
+    "Groups",
+    "Surveys",
+    "Permission",
+]
+type IncidentCauseRelation = _Literal[
+    "IncidentTypes", "IncidentCategories", "Permission"
+]
+type IncidentFocusAreaRelation = _Literal[
+    "Parent", "IncidentTypes", "IncidentCategories", "Permission"
+]
+type IncidentPriorityRelation = _Literal["Permission"]
+type IncidentStatusRelation = _Literal["IncidentTypes", "Permission"]
+type IncidentTagReference10Relation = _Literal["Parent", "Permission"]
+type IncidentTagReference11Relation = _Literal["Parent", "Permission"]
+type IncidentTagReference12Relation = _Literal["Parent", "Permission"]
+type IncidentTagReference13Relation = _Literal["Parent", "Permission"]
+type IncidentTagReference14Relation = _Literal["Parent", "Permission"]
+type IncidentTagReference15Relation = _Literal["Parent", "Permission"]
+type IncidentTagReference1Relation = _Literal["Permission"]
+type IncidentTagReference2Relation = _Literal["Permission"]
+type IncidentTagReference3Relation = _Literal["Permission"]
+type IncidentTagReference4Relation = _Literal["Permission"]
+type IncidentTagReference5Relation = _Literal["Permission"]
+type IncidentTagReference6Relation = _Literal["Parent", "Permission"]
+type IncidentTagReference7Relation = _Literal["Parent", "Permission"]
+type IncidentTagReference8Relation = _Literal["Parent", "Permission"]
+type IncidentTagReference9Relation = _Literal["Parent", "Permission"]
+type IncidentTypeRelation = _Literal[
+    "DefaultIncidentInspectorCoworker",
+    "DefaultIncidentHandledByCoworker",
+    "Incidents",
+    "Surveys",
+    "RiskConsequenceSets",
+    "RiskPotentialConsequenceSets",
+    "IncidentCategories",
+    "IncidentCauses",
+    "Groups",
+    "IncidentStatuses",
+    "Permission",
+]
+type IncidentRelation = _Literal[
+    "ReportedBySupplier",
+    "TargetCoworker",
+    "ReportedByCustomer",
+    "Contract",
+    "Project",
+    "Process",
+    "ObservedInProcess",
+    "SurveyAnswer",
+    "ChangedByCoworker",
+    "OperationLogEntry",
+    "Absense",
+    "HaccpPlan",
+    "HaccpStep",
+    "HaccpHazardStep",
+    "Prerequisity",
+    "ComplianceResponse",
+    "ChangedCoordinatesBy",
+    "Reporter",
+    "RegisteredBy",
+    "Inspector",
+    "ResponsibleFunction",
+    "VerifiedBy",
+    "ClosedBy",
+    "HandledBy",
+    "HandledByFunction",
+    "Supplier",
+    "ContactPerson",
+    "Customer",
+    "OccurenceDepartment",
+    "Department",
+    "Type",
+    "Status",
+    "Category",
+    "FocusArea",
+    "FocusAreas",
+    "Product",
+    "Products",
+    "OccurenceLocation",
+    "Location",
+    "Task",
+    "ProductLinks",
+    "Tasks",
+    "Documents",
+    "TagReference1",
+    "TagReference2",
+    "TagReference3",
+    "TagReference4",
+    "TagReference5",
+    "TagReference6s",
+    "TagReference7s",
+    "TagReference8s",
+    "TagReference9s",
+    "TagReference10s",
+    "TagReference11s",
+    "TagReference12s",
+    "TagReference13s",
+    "TagReference14s",
+    "TagReference15s",
+    "Causes",
+    "Groups",
+    "Priority",
+    "AuditObject",
+    "Risks",
+    "FlowchartObject",
+    "Equipment",
+    "EquipmentGroup",
+    "EquipmentBorrow",
+    "AuditType",
+    "Audit",
+    "WorkPosition",
+    "InvolvedWorkPositions",
+    "SurveyResults",
+    "SurveyLinks",
+    "ExtraNotes",
+    "EconomyLines",
+    "Tags",
+    "TagTypes",
+    "Participants",
+    "RiskClassification",
+    "RiskClassificationPotential",
+    "Relations",
+    "Objects",
+    "Permission",
+    "CellConfiguration",
+]
+type InspectionEnvironmentCheckTypeRelation = _Literal["Permission"]
+type InspectionFocusRelation = _Literal["Permission"]
+type InspectionPlanLinkRelation = _Literal["CreatedByCoworker", "Permission"]
+type InspectionPlanRelation = _Literal[
+    "CreatedByCoworker",
+    "OwnerCoworker",
+    "Locations",
+    "Equipment",
+    "Departments",
+    "Points",
+    "ExtraNotes",
+    "Participants",
+    "DoneTasks",
+    "PlannedTasks",
+    "LastCompletedTask",
+    "CurrentTask",
+    "Permission",
+]
+type InspectionPointRelation = _Literal[
+    "Plan",
+    "Equipment",
+    "Location",
+    "VisualMapObject",
+    "EnvironmentCheckType",
+    "Focuses",
+    "Surveys",
+    "Responses",
+    "CreatedByCoworker",
+    "ChangedByCoworker",
+    "Permission",
+]
+type InspectionResponseLevelRelation = _Literal["Plan", "Permission"]
+type InspectionResponseRelation = _Literal[
+    "Plan",
+    "Point",
+    "Task",
+    "Equipment",
+    "Location",
+    "VisualMapObject",
+    "EnvironmentCheckType",
+    "CheckedByCoworker",
+    "Status",
+    "ClosedByCoworker",
+    "ChangedByCoworker",
+    "ExtraNotes",
+    "Tags",
+    "Incidents",
+    "Documents",
+    "SurveyResults",
+    "Permission",
+]
+type InspectionStatusRelation = _Literal["Permission"]
+type InstanceRelation = _Literal["Permission"]
+type InventoryRecordTypeRelation = _Literal["Permission"]
+type InventoryRelation = _Literal[
+    "ChangedByCoworker",
+    "Equipment",
+    "Product",
+    "Responsible",
+    "Coworker",
+    "Customer",
+    "Supplier",
+    "EquipmentBorrow",
+    "Location",
+    "Department",
+    "RecordType",
+    "Permission",
+]
+type JsaRiskAspectRelation = _Literal["Parent", "Permission"]
+type JsaTypeRelation = _Literal["Threats", "AutoSendEmailToPersonGroups", "Permission"]
+type JsaRelation = _Literal[
+    "Location",
+    "Department",
+    "Process",
+    "Supplier",
+    "ChangedByCoworker",
+    "Task",
+    "Participants",
+    "Type",
+    "Project",
+    "ResponsibleCoworker",
+    "RegisteredByCoworker",
+    "ReporterCoworker",
+    "ClosedByCoworker",
+    "Documents",
+    "Threats",
+    "RiskAspects",
+    "Tags",
+    "Permission",
+    "CellConfiguration",
+]
+type ListColumnRelation = _Literal["List", "Permission"]
+type ListConfigurationRelation = _Literal["Columns", "Permission"]
+type LocationTagReference10Relation = _Literal["Permission"]
+type LocationTagReference11Relation = _Literal["Permission"]
+type LocationTagReference12Relation = _Literal["Permission"]
+type LocationTagReference13Relation = _Literal["Permission"]
+type LocationTagReference14Relation = _Literal["Permission"]
+type LocationTagReference15Relation = _Literal["Permission"]
+type LocationTagReference1Relation = _Literal["Permission"]
+type LocationTagReference2Relation = _Literal["Permission"]
+type LocationTagReference3Relation = _Literal["Permission"]
+type LocationTagReference4Relation = _Literal["Permission"]
+type LocationTagReference5Relation = _Literal["Permission"]
+type LocationTagReference6Relation = _Literal["Permission"]
+type LocationTagReference7Relation = _Literal["Permission"]
+type LocationTagReference8Relation = _Literal["Permission"]
+type LocationTagReference9Relation = _Literal["Permission"]
+type LocationTypeRelation = _Literal[
+    "RegisteredByCoworker", "ChangedByCoworker", "Locations", "Permission"
+]
+type LocationRelation = _Literal[
+    "ChangedByCoworker",
+    "Departments",
+    "Audits",
+    "EquipmentBorrows",
+    "Borrows",
+    "Participants",
+    "ParentLocation",
+    "ChildLocations",
+    "Responsible",
+    "Risks",
+    "Documents",
+    "Contracts",
+    "DefaultIncidentInspectorCoworker",
+    "DefaultIncidentHandledByCoworker",
+    "ComplianceRequirements",
+    "Processes",
+    "Projects",
+    "Surveys",
+    "SurveyLinks",
+    "Tasks",
+    "DataLogs",
+    "Equipments",
+    "ProductInventories",
+    "VisualMap",
+    "InspectionPlans",
+    "Incidents",
+    "Type",
+    "Specifications",
+    "Tags",
+    "TagReference1s",
+    "TagReference2s",
+    "TagReference3s",
+    "TagReference4s",
+    "TagReference5s",
+    "TagReference6s",
+    "TagReference7s",
+    "TagReference8s",
+    "TagReference9s",
+    "TagReference10s",
+    "TagReference11s",
+    "TagReference12s",
+    "TagReference13s",
+    "TagReference14s",
+    "TagReference15s",
+    "Permission",
+    "CellConfiguration",
+]
+type MemberRequestRelation = _Literal["Permission"]
+type MenuTabRelation = _Literal["Permission"]
+type ModuleSectionMetaRelation = _Literal[
+    "ProjectType",
+    "ContractType",
+    "TaskType",
+    "IncidentType",
+    "JsaType",
+    "LocationType",
+    "EquipmentGroup",
+    "Permission",
+]
+type ModuleSectionRelation = _Literal["Dashboard", "Metadata", "Permission"]
+type ModuleRelation = _Literal["Permission"]
+type NewsArticleRelation = _Literal[
+    "ResponsibleCoworker",
+    "Category",
+    "Type",
+    "Documents",
+    "DocumentLinks",
+    "Locations",
+    "Departments",
+    "Projects",
+    "Permission",
+    "CellConfiguration",
+]
+type NewsCategoryRelation = _Literal["NewsArticles", "Permission"]
+type NewsTypeRelation = _Literal["NewsArticles", "Permission"]
+type NoteRelation = _Literal[
+    "ParentNote",
+    "ContactPerson",
+    "EquipmentBorrow",
+    "Documents",
+    "DocumentLinks",
+    "Coworker",
+    "RegisteredByCoworker",
+    "RegisteredByContactPerson",
+    "Task",
+    "Incident",
+    "Project",
+    "Product",
+    "Process",
+    "Competence",
+    "Equipment",
+    "Document",
+    "DocumentVersion",
+    "Customer",
+    "Supplier",
+    "FollowupCategory",
+    "FollowupContactPerson",
+    "DoneByCoworker",
+    "ParticipantCoworkers",
+    "ResponsibleCoworker",
+    "Tags",
+    "ComplianceRequirement",
+    "ComplianceResponse",
+    "InspectionPlan",
+    "InspectionResponse",
+    "HaccpPlan",
+    "Departments",
+    "Audit",
+    "Contract",
+    "Permission",
+    "CellConfiguration",
+]
+type NotificationRuleRelation = _Literal[
+    "Coworkers",
+    "CoworkersCc",
+    "CoworkersBcc",
+    "Groups",
+    "DocumentationRequests",
+    "Scheme",
+    "Template",
+    "DataFilter",
+    "Permission",
+]
+type NotificationSchemeRelation = _Literal["Rules", "Permission"]
+type OperationLogEntryTypeRelation = _Literal["Surveys", "Permission"]
+type OperationLogEntryRelation = _Literal[
+    "Operation",
+    "Type",
+    "FromCoworker",
+    "ToCoworker",
+    "ResponsibleCoworker",
+    "TargetCoworker",
+    "Group",
+    "AddedByCoworker",
+    "Documents",
+    "Friends",
+    "Permission",
+]
+type OperationTypeRelation = _Literal["Permission"]
+type OperationRelation = _Literal[
+    "Type",
+    "ResponsibleCoworker",
+    "AddedByCoworker",
+    "LogEntries",
+    "Participants",
+    "Permission",
+]
+type OrderRelation = _Literal[
+    "Task",
+    "Project",
+    "ResponsibleCoworker",
+    "Customer",
+    "ContactPerson",
+    "Department",
+    "RegisteredByCoworker",
+    "ChangedByCoworker",
+    "Hours",
+    "Permission",
+]
+type OwnerRelation = _Literal["Permission"]
+type ParticipantRelation = _Literal[
+    "Coworker",
+    "Customer",
+    "Supplier",
+    "ContactPerson",
+    "Contract",
+    "PersonGroup",
+    "TargetCoworker",
+    "TargetCustomer",
+    "TargetSupplier",
+    "Location",
+    "Department",
+    "Incident",
+    "Dashboard",
+    "Jsa",
+    "Operation",
+    "Product",
+    "ComplianceRequirement",
+    "HaccpTeam",
+    "InspectionPlan",
+    "RegisteredByCoworker",
+    "Function",
+    "Audit",
+    "AuditObject",
+    "Risk",
+    "RiskAssessment",
+    "Survey",
+    "SurveyResult",
+    "CompetenceType",
+    "Hour",
+    "ApprovedByCoworker",
+    "SignatureFile",
+    "SignatureCreatedByCoworker",
+    "SignatureChangedByCoworker",
+    "Project",
+    "Task",
+    "Document",
+    "Process",
+    "Equipment",
+    "Permission",
+]
+type PaymentTypeRelation = _Literal["Permission"]
+type PermissionRelation = _Never
+type PersonGroupMemberRelation = _Literal[
+    "PersonGroup",
+    "Coworker",
+    "Customer",
+    "Supplier",
+    "ContactPerson",
+    "MemberGroup",
+    "Function",
+    "CreatedByCoworker",
+    "CoworkerFunction",
+    "CoworkerFunctions",
+    "Permission",
+]
+type PersonGroupTypeRelation = _Literal["Parent", "Permission"]
+type PersonGroupRelation = _Literal[
+    "CreatedBy",
+    "ChangedByCoworker",
+    "ResponsibleCoworker",
+    "PreferenceSet",
+    "StartDashboard",
+    "Coworkers",
+    "Customers",
+    "Suppliers",
+    "ContactPersons",
+    "PersonGroups",
+    "Functions",
+    "Type",
+    "Documents",
+    "DocumentLinks",
+    "EmergencyAlarms",
+    "EmergencyStatuses",
+    "Permission",
+]
+type PersonTagReference10Relation = _Literal["Parent", "Permission"]
+type PersonTagReference1Relation = _Literal["Permission"]
+type PersonTagReference2Relation = _Literal["Permission"]
+type PersonTagReference3Relation = _Literal["Permission"]
+type PersonTagReference4Relation = _Literal["Permission"]
+type PersonTagReference5Relation = _Literal["Permission"]
+type PersonTagReference6Relation = _Literal["Parent", "Permission"]
+type PersonTagReference7Relation = _Literal["Parent", "Permission"]
+type PersonTagReference8Relation = _Literal["Parent", "Permission"]
+type PersonTagReference9Relation = _Literal["Parent", "Permission"]
+type PersonTitleRelation = _Literal["Permission"]
+type PluginWarningMessageRelation = _Literal["Permission"]
+type PreferenceSetRelation = _Literal["Permission"]
+type PrerequisityDefinitionRelation = _Literal[
+    "Prerequisity",
+    "Hazard",
+    "HazardType",
+    "Consequences",
+    "Actions",
+    "Monitorings",
+    "MonitoringResponsible",
+    "VerificationResponsible",
+    "RegisteredByCoworker",
+    "ChangedByCoworker",
+    "Permission",
+]
+type PrerequisityRelation = _Literal[
+    "Department",
+    "Location",
+    "RegisteredByCoworker",
+    "ChangedByCoworker",
+    "Documents",
+    "Incidents",
+    "Definitions",
+    "Tasks",
+    "Permission",
+]
+type ProcessCategoryRelation = _Literal["Processes", "Permission"]
+type ProcessRelation = _Literal[
+    "ParentProcess",
+    "Children",
+    "Flowchart",
+    "ExternalApplications",
+    "ChangedByCoworker",
+    "Relations",
+    "Tags",
+    "Supplier",
+    "Responsible",
+    "ResponsibleFunction",
+    "Owner",
+    "OwnerFunction",
+    "ApprovedBy",
+    "Category",
+    "Tasks",
+    "Incidents",
+    "Documents",
+    "Department",
+    "ExtraNotes",
+    "Competencies",
+    "Surveys",
+    "Equipment",
+    "Risks",
+    "Compliances",
+    "Projects",
+    "Locations",
+    "Audits",
+    "Participants",
+    "Permission",
+]
+type ProductAdditiveRelation = _Literal["Permission"]
+type ProductCategoryRelation = _Literal["Permission"]
+type ProductComponentRelation = _Literal[
+    "RegisteredByCoworker",
+    "ChangedByCoworker",
+    "ParentProduct",
+    "ParentEquipment",
+    "Children",
+    "Product",
+    "Permission",
+]
+type ProductLinkTypeRelation = _Literal[
+    "Links", "RegisteredByCoworker", "ChangedByCoworker", "Permission"
+]
+type ProductLinkRelation = _Literal[
+    "Supplier",
+    "ResponsibleCoworker",
+    "ChangedByCoworker",
+    "Product",
+    "Customer",
+    "Contract",
+    "Incident",
+    "Project",
+    "LineType",
+    "Tags",
+    "Type",
+    "Permission",
+]
+type ProductNutrientRelation = _Literal["Product", "ChangedByCoworker", "Permission"]
+type ProductStatusRelation = _Literal[
+    "RegisteredByCoworker", "ChangedByCoworker", "Permission"
+]
+type ProductSupplierRelation = _Literal[
+    "Product", "Supplier", "RegisteredByCoworker", "ChangedByCoworker", "Permission"
+]
+type ProductSupplyChainRelation = _Literal[
+    "Product",
+    "Producer",
+    "Supplier",
+    "ProductProducer",
+    "ProductSupplier",
+    "RegisteredByCoworker",
+    "ChangedByCoworker",
+    "Permission",
+]
+type ProductTagReference10Relation = _Literal["Parent", "Permission"]
+type ProductTagReference1Relation = _Literal["Parent", "Permission"]
+type ProductTagReference2Relation = _Literal["Parent", "Permission"]
+type ProductTagReference3Relation = _Literal["Parent", "Permission"]
+type ProductTagReference4Relation = _Literal["Parent", "Permission"]
+type ProductTagReference5Relation = _Literal["Parent", "Permission"]
+type ProductTagReference6Relation = _Literal["Parent", "Permission"]
+type ProductTagReference7Relation = _Literal["Parent", "Permission"]
+type ProductTagReference8Relation = _Literal["Parent", "Permission"]
+type ProductTagReference9Relation = _Literal["Parent", "Permission"]
+type ProductTypeRelation = _Literal["Permission"]
+type ProductRelation = _Literal[
+    "Locations",
+    "Equipment",
+    "EquipmentGroup",
+    "EquipmentLocation",
+    "EquipmentTagReference1",
+    "EquipmentTagReference2",
+    "EquipmentTagReference3",
+    "EquipmentTagReference4",
+    "EquipmentTagReference5",
+    "Brand",
+    "Type",
+    "Status",
+    "ChangedBy",
+    "Category",
+    "Inventories",
+    "Responsible",
+    "Department",
+    "Supplier",
+    "ProductNutrient",
+    "Suppliers",
+    "Documents",
+    "Participants",
+    "Specifications",
+    "Risks",
+    "Incidents",
+    "Components",
+    "Surveys",
+    "SurveysLinks",
+    "Alternatives",
+    "Allergens",
+    "AllAllergens",
+    "TracesOfAllergens",
+    "AllTracesOfAllergens",
+    "Additives",
+    "AllAdditives",
+    "Audits",
+    "HaccpPlans",
+    "ExtraNotes",
+    "EmailLogs",
+    "Links",
+    "Tags",
+    "RegionOnShore",
+    "RegionOffShore",
+    "DocumentationResponses",
+    "TagReference1s",
+    "TagReference2s",
+    "TagReference3s",
+    "TagReference4s",
+    "TagReference5s",
+    "TagReference6s",
+    "TagReference7s",
+    "TagReference8s",
+    "TagReference9s",
+    "TagReference10s",
+    "Relations",
+    "Permission",
+    "DocumentationRequests",
+]
+type ProjectCategoryRelation = _Literal["Permission"]
+type ProjectDependencyRelation = _Literal[
+    "FromProject", "ToProject", "FromTask", "ToTask", "Permission"
+]
+type ProjectStatusRelation = _Literal["Permission"]
+type ProjectTagReference10Relation = _Literal["Permission"]
+type ProjectTagReference11Relation = _Literal["Permission"]
+type ProjectTagReference12Relation = _Literal["Permission"]
+type ProjectTagReference13Relation = _Literal["Permission"]
+type ProjectTagReference14Relation = _Literal["Permission"]
+type ProjectTagReference15Relation = _Literal["Permission"]
+type ProjectTagReference1Relation = _Literal["Permission"]
+type ProjectTagReference2Relation = _Literal["Permission"]
+type ProjectTagReference3Relation = _Literal["Permission"]
+type ProjectTagReference4Relation = _Literal["Permission"]
+type ProjectTagReference5Relation = _Literal["Permission"]
+type ProjectTagReference6Relation = _Literal["Permission"]
+type ProjectTagReference7Relation = _Literal["Permission"]
+type ProjectTagReference8Relation = _Literal["Permission"]
+type ProjectTagReference9Relation = _Literal["Permission"]
+type ProjectTypeRelation = _Literal["ParentType", "Permission"]
+type ProjectRelation = _Literal[
+    "Locations",
+    "ContactPerson",
+    "TagReference1",
+    "TagReference2",
+    "TagReference3",
+    "TagReference4",
+    "TagReference5",
+    "TagReference6s",
+    "TagReference7s",
+    "TagReference8s",
+    "TagReference9s",
+    "TagReference10s",
+    "TagReference11s",
+    "TagReference12s",
+    "TagReference13s",
+    "TagReference14s",
+    "TagReference15s",
+    "ChangedByCoworker",
+    "HmsLeader",
+    "Type",
+    "Category",
+    "Status",
+    "Responsible",
+    "Tasks",
+    "Documents",
+    "DocumentationRequests",
+    "DocumentationResponses",
+    "Orders",
+    "ExtraNotes",
+    "Department",
+    "Products",
+    "Incidents",
+    "EconomyLines",
+    "Specifications",
+    "EquipmentBorrows",
+    "EmailLogs",
+    "Audits",
+    "Risks",
+    "Surveys",
+    "SurveyResults",
+    "SurveyLinks",
+    "Customer",
+    "Location",
+    "Process",
+    "Flowchart",
+    "Parent",
+    "MainProject",
+    "Children",
+    "Tags",
+    "Participants",
+    "Jsas",
+    "Contracts",
+    "Permission",
+    "CellConfiguration",
+]
+type RegionRelation = _Literal["Permission"]
+type RelationTypeRelation = _Literal["Permission"]
+type RelationRelation = _Literal["LinkedBy", "Type", "Permission"]
+type ReportInstanceRelation = _Literal["Report", "DataFilter", "Permission"]
+type ReportViewRelation = _Literal["Instances", "Permission"]
+type ReportRelation = _Literal[
+    "DataFilters", "Instances", "ResponsibleCoworker", "Tags", "Permission"
+]
+type RiskAssessmentRelation = _Literal[
+    "Project",
+    "Task",
+    "Location",
+    "Equipment",
+    "Supplier",
+    "Process",
+    "Product",
+    "Tags",
+    "Type",
+    "Risks",
+    "Parent",
+    "ChildAssessments",
+    "Coworkers",
+    "Customers",
+    "Suppliers",
+    "ContactPersons",
+    "Department",
+    "Locations",
+    "Responsible",
+    "Documents",
+    "Permission",
+]
+type RiskConsequenceLinkRelation = _Literal["ConsequenceSet", "Permission"]
+type RiskConsequenceSetRelation = _Literal["Permission"]
+type RiskConsequenceRelation = _Literal["ConsequenceSet", "Risk", "Permission"]
+type RiskLinkRelation = _Literal[
+    "Project",
+    "Location",
+    "Equipment",
+    "Process",
+    "Department",
+    "Risk",
+    "RiskResponse",
+    "Permission",
+]
+type RiskMultiplicationRangeRelation = _Literal["Type", "Permission"]
+type RiskPlaceRelation = _Literal["Parent", "Permission"]
+type RiskProbabilitySetRelation = _Literal["Permission"]
+type RiskResponseRelation = _Literal[
+    "Risk", "Consequences", "ResponsibleCoworker", "Permission"
+]
+type RiskTagReference10Relation = _Literal["Permission"]
+type RiskTagReference1Relation = _Literal["Permission"]
+type RiskTagReference2Relation = _Literal["Permission"]
+type RiskTagReference3Relation = _Literal["Permission"]
+type RiskTagReference4Relation = _Literal["Permission"]
+type RiskTagReference5Relation = _Literal["Permission"]
+type RiskTagReference6Relation = _Literal["Permission"]
+type RiskTagReference7Relation = _Literal["Permission"]
+type RiskTagReference8Relation = _Literal["Permission"]
+type RiskTagReference9Relation = _Literal["Permission"]
+type RiskThreatRelation = _Literal["JsaTypes", "Permission"]
+type RiskTypeRelation = _Literal[
+    "TaskType",
+    "ProbabilitySet",
+    "ConsequenceSets",
+    "ValueSet",
+    "Assessments",
+    "Permission",
+]
+type RiskValueSetRelation = _Literal["Values", "Permission"]
+type RiskValueRelation = _Literal["ValueSet", "Permission"]
+type RiskRelation = _Literal[
+    "Type",
+    "ChangedByCoworker",
+    "CreatedBy",
+    "Tags",
+    "Assessment",
+    "Place",
+    "Threat",
+    "Locations",
+    "Equipment",
+    "SupplierLinks",
+    "CustomerLinks",
+    "Consequences",
+    "Coworkers",
+    "Customers",
+    "Suppliers",
+    "ContactPersons",
+    "Tasks",
+    "Documents",
+    "Responsible",
+    "Activity",
+    "Causes",
+    "TagReference1",
+    "TagReference2",
+    "TagReference3",
+    "TagReference4",
+    "TagReference5",
+    "Departments",
+    "Prerequisities",
+    "Links",
+    "Responses",
+    "Processes",
+    "ComplianceResponses",
+    "TagReference6s",
+    "TagReference7s",
+    "TagReference8s",
+    "TagReference9s",
+    "TagReference10s",
+    "Permission",
+]
+type SigningRequestRelation = _Literal[
+    "Document",
+    "DocumentVersion",
+    "Process",
+    "FlowchartObject",
+    "Jsa",
+    "SurveyDefinition",
+    "CreatedByCoworker",
+    "ChangedByCoworker",
+    "Rows",
+    "Departments",
+    "Locations",
+    "Coworkers",
+    "Groups",
+    "Functions",
+    "Permission",
+]
+type SigningRowRelation = _Literal[
+    "SigningRequest",
+    "Coworker",
+    "Customer",
+    "Supplier",
+    "ContactPerson",
+    "Participant",
+    "CreatedByCoworker",
+    "ChangedByCoworker",
+    "Permission",
+]
+type SpecificationTypeRelation = _Literal["Permission"]
+type SpecificationRelation = _Literal["Type", "Permission"]
+type SupplierCategoryRelation = _Literal["Permission"]
+type SupplierRelation = _Literal[
+    "Functions",
+    "ResponsibleCoworker",
+    "Category",
+    "Chain",
+    "Producers",
+    "Suppliers",
+    "Competences",
+    "Departments",
+    "ParticipantDepartments",
+    "Groups",
+    "Trade",
+    "Trades",
+    "Participants",
+    "Projects",
+    "Audits",
+    "Products",
+    "Contracts",
+    "ExtraNotes",
+    "ApprovedBy",
+    "ApprovedAsProducerBy",
+    "PersonTitle",
+    "ContactPersons",
+    "Coworkers",
+    "EmailLogs",
+    "Equipment",
+    "EquipmentBorrows",
+    "Tasks",
+    "Incidents",
+    "Documents",
+    "Specifications",
+    "SurveyLinks",
+    "SurveyResults",
+    "Tags",
+    "TagReference6s",
+    "TagReference7s",
+    "TagReference8s",
+    "TagReference9s",
+    "TagReference10s",
+    "Risks",
+    "ChangedByCoworker",
+    "Permission",
+    "TagReference1",
+    "TagReference2",
+    "TagReference3",
+    "TagReference4",
+    "TagReference5",
+]
+type SurveyAlternativeRelation = _Literal["Question", "Permission"]
+type SurveyAnswerAlternativeRelation = _Literal["Alternative", "Answer", "Permission"]
+type SurveyAnswerRelation = _Literal[
+    "SignatureFile",
+    "RegisteredByCoworker",
+    "ChangedByCoworker",
+    "Alternatives",
+    "CheckedAlternatives",
+    "Coworker",
+    "Incidents",
+    "Tasks",
+    "Question",
+    "Result",
+    "Documents",
+    "DocumentLinks",
+    "Permission",
+]
+type SurveyCategoryRelation = _Literal["Surveys", "Permission"]
+type SurveyDefinitionRelation = _Literal[
+    "ResponsibleCoworker",
+    "RegisteredByCoworker",
+    "ChangedByCoworker",
+    "Category",
+    "Questions",
+    "Results",
+    "Survey",
+    "Tags",
+    "Permission",
+    "CellConfiguration",
+]
+type SurveyLinkRelation = _Literal[
+    "Absense",
+    "AuditObject",
+    "Supplier",
+    "ContactPerson",
+    "Coworker",
+    "Customer",
+    "Document",
+    "Equipment",
+    "EquipmentBorrow",
+    "Incident",
+    "IncidentType",
+    "IncidentCategory",
+    "Jsa",
+    "Competence",
+    "CompetenceType",
+    "Contract",
+    "ContractType",
+    "Location",
+    "OperationLogEntry",
+    "OperationLogEntryType",
+    "Process",
+    "Project",
+    "ProjectType",
+    "Risk",
+    "RiskAssessment",
+    "Task",
+    "Product",
+    "Prerequisity",
+    "HaccpPlan",
+    "HaccpCCP",
+    "HaccpOPRP",
+    "Survey",
+    "Permission",
+]
+type SurveyQuestionRelation = _Literal[
+    "RegisteredByCoworker",
+    "ChangedByCoworker",
+    "Definition",
+    "Alternatives",
+    "Answers",
+    "Documents",
+    "ChildQuestions",
+    "Permission",
+]
+type SurveyResultGroupRelation = _Literal[
+    "ResponsibleCoworker", "Coworker", "ChangedByCoworker", "Survey", "Permission"
+]
+type SurveyResultRelation = _Literal[
+    "SigningRow",
+    "Jsa",
+    "Process",
+    "Risk",
+    "OperationLogEntry",
+    "RiskAssessment",
+    "Objects",
+    "Equipment",
+    "EquipmentBorrow",
+    "Prerequisity",
+    "InspectionResponse",
+    "HaccpPlan",
+    "HaccpCCP",
+    "HaccpOPRP",
+    "DoneByCoworker",
+    "RegisteredByCoworker",
+    "Survey",
+    "Definition",
+    "Answers",
+    "Group",
+    "Department",
+    "ResponsibleCoworker",
+    "ChangedByCoworker",
+    "ReportedBySupplier",
+    "ReportedByCustomer",
+    "Documents",
+    "Incidents",
+    "Tasks",
+    "Absense",
+    "AuditObject",
+    "Document",
+    "Competence",
+    "Contract",
+    "Location",
+    "Product",
+    "Coworker",
+    "Supplier",
+    "Customer",
+    "ContactPerson",
+    "Task",
+    "Project",
+    "Incident",
+    "Tags",
+    "Participants",
+    "DocumentationResponses",
+    "Permission",
+    "CellConfiguration",
+]
+type SurveyRelation = _Literal[
+    "MainDefinition",
+    "Category",
+    "ResponsibleCoworker",
+    "Departments",
+    "Incidents",
+    "Results",
+    "Tags",
+    "RegisteredByCoworker",
+    "ChangedByCoworker",
+    "Permission",
+]
+type TagTypeGroupRelation = _Literal["Permission"]
+type TagTypeRelation = _Literal[
+    "Group",
+    "IncidentTypes",
+    "IncidentCategories",
+    "TaskTypes",
+    "TaskCategories",
+    "ProjectTypes",
+    "ProjectCategories",
+    "SurveyCategories",
+    "Surveys",
+    "DocumentTypes",
+    "DocumentCategories",
+    "EquipmentGroups",
+    "Permission",
+]
+type TagRelation = _Literal[
+    "Type",
+    "Coworker",
+    "Customer",
+    "Supplier",
+    "ContactPerson",
+    "Contract",
+    "Equipment",
+    "Process",
+    "Location",
+    "Incident",
+    "Task",
+    "Jsa",
+    "DataLog",
+    "InspectionResponse",
+    "Note",
+    "Product",
+    "ProductLink",
+    "Audit",
+    "AuditObject",
+    "Dashboard",
+    "ComplianceRequirement",
+    "ComplianceResponse",
+    "Risk",
+    "RiskAssessment",
+    "SurveyResult",
+    "EconomyLine",
+    "Hour",
+    "Competence",
+    "DataFilter",
+    "Report",
+    "Permission",
+]
+type TaskCategoryRelation = _Literal["Parent", "Tasks", "TaskTypes", "Permission"]
+type TaskPriorityRelation = _Literal["Permission"]
+type TaskStatusRelation = _Literal["TaskTypes", "Tasks", "Permission"]
+type TaskTagReference10Relation = _Literal["Permission"]
+type TaskTagReference1Relation = _Literal["Permission"]
+type TaskTagReference2Relation = _Literal["Permission"]
+type TaskTagReference3Relation = _Literal["Permission"]
+type TaskTagReference4Relation = _Literal["Permission"]
+type TaskTagReference5Relation = _Literal["Permission"]
+type TaskTagReference6Relation = _Literal["Permission"]
+type TaskTagReference7Relation = _Literal["Permission"]
+type TaskTagReference8Relation = _Literal["Permission"]
+type TaskTagReference9Relation = _Literal["Permission"]
+type TaskTypeRelation = _Literal[
+    "DefaultStatus", "TaskStatuses", "TaskCategories", "Surveys", "Tasks", "Permission"
+]
+type TaskRelation = _Literal[
+    "ClosedByCoworker",
+    "ChangedByCoworker",
+    "Priority",
+    "Contract",
+    "Competency",
+    "SurveyAnswer",
+    "TagReference1",
+    "TagReference2",
+    "TagReference3",
+    "TagReference4",
+    "TagReference5",
+    "TagReference6s",
+    "TagReference7s",
+    "TagReference8s",
+    "TagReference9s",
+    "TagReference10s",
+    "MustBeVerifiedByCoworker",
+    "VerifiedByCoworker",
+    "Responsible",
+    "HandledByCoworker",
+    "ResponsibleFunction",
+    "HandledByFunction",
+    "RegisteredBy",
+    "FlowchartObject",
+    "Parent",
+    "Children",
+    "Incident",
+    "Project",
+    "ClosestProject",
+    "MainProject",
+    "Document",
+    "Process",
+    "Status",
+    "Customer",
+    "Supplier",
+    "ContactPerson",
+    "Department",
+    "Category",
+    "Participants",
+    "Risk",
+    "AuditObject",
+    "Type",
+    "Location",
+    "Documents",
+    "ExtraNotes",
+    "Tags",
+    "TagTypes",
+    "RelatedIncidents",
+    "Equipment",
+    "EquipmentBorrows",
+    "EconomyLines",
+    "SurveyResults",
+    "SurveyLinks",
+    "ProductLinks",
+    "RiskLinks",
+    "EmailLog",
+    "InspectionPlan",
+    "OperationLogEntry",
+    "SignatureFile",
+    "DocumentationRequests",
+    "DocumentationResponses",
+    "Jsas",
+    "Permission",
+    "CellConfiguration",
+    "Orders",
+]
+type TemplateRelation = _Literal[
+    "RegisteredByCoworker",
+    "ChangedByCoworker",
+    "Document",
+    "Documents",
+    "DocumentLinks",
+    "NotificationRules",
+    "Permission",
+]
+type TradeRelation = _Literal["Permission"]
+type VacationPersonDataRelation = _Literal[
+    "Coworker", "TransferApprovedByCoworker", "NextYear", "LastYear", "Permission"
+]
+type VacationRelation = _Literal[
+    "Coworker", "ApproverCoworker", "Permission", "CellConfiguration"
+]
+type VisualMapObjectRelation = _Literal[
+    "ForObject",
+    "Map",
+    "Location",
+    "Equipment",
+    "RegisteredByCoworker",
+    "ChangedByCoworker",
+    "Permission",
+]
+type VisualMapRelation = _Literal[
+    "OriginalMap",
+    "Location",
+    "OwnerCoworker",
+    "RegisteredByCoworker",
+    "Objects",
+    "Permission",
+]
+type WorkActivityRelation = _Literal["Permission"]
+type WorkPositionRelation = _Literal["Permission"]
+type iCalDataRelation = _Literal["Permission"]
 
 
 _Absense = Absense

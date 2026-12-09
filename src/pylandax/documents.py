@@ -30,7 +30,9 @@ def _fields(item: LandaxModel | Mapping[str, Any] | None, **overrides: Any) -> s
     return json.dumps(data)
 
 
-class DocumentsResource(Resource[models.Document, models.DocumentWithRelations]):
+class DocumentsResource(
+    Resource[models.Document, models.DocumentWithRelations, models.DocumentRelation]
+):
     def content(self, document_id: int, *, as_pdf: bool = False) -> bytes | None:
         """File content of a document. Returns None while Landax is still rendering the PDF (HTTP 202)."""
         response = self.client.http.request(

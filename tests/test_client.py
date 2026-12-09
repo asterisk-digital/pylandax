@@ -6,7 +6,10 @@ import requests
 import responses
 
 import pylandax
-from pylandax.models import Incident, IncidentWithRelations
+from datetime import datetime
+
+from pylandax import Projection
+from pylandax.models import Incident, IncidentStatus, IncidentWithRelations
 
 BASE = "https://test.landax.no"
 API = f"{BASE}/api/v32"
@@ -90,30 +93,6 @@ def test_get_returns_none_when_missing(mocked, client):
     assert client.incidents.get(9) is None
 
 
-def test_list_sends_query_and_returns_typed_records(mocked, client):
-    mocked.get(
-        f"{API}/Incidents",
-        json={
-            "dataModel": "Incident",
-            "value": [{"Id": 1, "Status": {"Id": 2, "Text": "Open"}}],
-        },
-    )
-    rows = client.incidents.list(
-        where="IsClosed eq false",
-        select=["Id", "Status"],
-        expand="Status",
-        order_by="Id desc",
-    )
-    assert params(mocked.calls[1]) == {
-        "filter": "IsClosed eq false",
-        "select": "Id,Status",
-        "expand": "Status",
-        "orderBy": "Id desc",
-    }
-    assert isinstance(rows[0], IncidentWithRelations)
-    assert rows[0].Status.Text == "Open"
-
-
 def test_list_follows_next_link_and_stops_at_top(mocked, client):
     mocked.get(
         f"{API}/Incidents",
@@ -177,10 +156,14 @@ def test_related_records_are_typed_from_data_model(mocked, client):
 
 def test_linked_documents_page_by_offset(mocked, client):
     url = f"{API}/Incidents(1)/Documents"
-    mocked.get(url, json={"value": [{"Id": 1}], "skip": 0, "top": 1, "hasMore": True})
-    mocked.get(url, json={"value": [{"Id": 2}], "skip": 1, "top": 1, "hasMore": False})
+    mocked.get(
+        url, json={"value": [{"DocumentId": 1}], "skip": 0, "top": 1, "hasMore": True}
+    )
+    mocked.get(
+        url, json={"value": [{"DocumentId": 2}], "skip": 1, "top": 1, "hasMore": False}
+    )
     docs = client.incidents.linked_documents(1)
-    assert [d.Id for d in docs] == [1, 2]
+    assert [d.DocumentId for d in docs] == [1, 2]
     assert type(docs[0]).__name__ == "LinkedDocument"
     assert params(mocked.calls[2])["skip"] == "1"
 
@@ -222,19 +205,6 @@ def test_query_arguments_are_keyword_only(client):
 def test_linked_documents_only_where_landax_supports_them(client):
     assert hasattr(client.incidents, "linked_documents")
     assert not hasattr(client.tags, "linked_documents")
-
-
-def test_reads_always_select_id(mocked, client):
-    mocked.get(f"{API}/Incidents", json={"value": [{"Id": 1, "Subject": "x"}]})
-    (row,) = client.incidents.list(select=["Subject"])
-    assert params(mocked.calls[1])["select"] == "Id,Subject"
-    assert row.Id == 1
-
-
-def test_select_is_left_alone_for_models_without_id(mocked, client):
-    mocked.get(f"{API}/Surveys", json={"value": [{"Name": "x"}]})
-    client.surveys.list(select="Name")
-    assert params(mocked.calls[1])["select"] == "Name"
 
 
 def test_raw_requests_go_through_http(mocked, client):
@@ -314,27 +284,6 @@ def test_iter_fetches_pages_lazily(mocked, client):
     assert len(mocked.calls) == 2
 
 
-def test_select_star_and_explicit_id_are_left_alone(mocked, client):
-    mocked.get(f"{API}/Incidents", json={"value": []})
-    client.incidents.list(select="*")
-    client.incidents.list(select="Subject, Id")
-    assert [params(c)["select"] for c in mocked.calls[1:]] == ["*", "Subject,Id"]
-
-
-def test_related_with_explicit_model(mocked, client):
-    from pylandax.models import ContactPerson
-
-    mocked.get(
-        f"{API}/Customers(1)/ContactPersons",
-        json={"value": [{"Id": 5, "FirstName": "Kari"}]},
-    )
-    (person,) = client.customers.related(
-        1, "ContactPersons", of=ContactPerson, select="FirstName"
-    )
-    assert type(person) is ContactPerson and person.FirstName == "Kari"
-    assert params(mocked.calls[1])["select"] == "Id,FirstName"
-
-
 def test_action_returns_json_value_or_bytes(mocked, client):
     mocked.get(f"{API}/Incidents/GetApproximateCountOfRecords", json={"value": 11})
     mocked.get(f"{API}/Incidents(3)/Pdf", body=b"%PDF", content_type="application/pdf")
@@ -408,3 +357,93 @@ def test_dropped_connection_on_create_is_raised(mocked, client, no_sleep):
     with pytest.raises(requests.ConnectionError):
         client.incidents.create({"Subject": "x"})
     assert no_sleep == []
+
+
+class StatusName(Projection):
+    Text: str | None
+
+
+class OpenIncident(Projection):
+    Id: int
+    Subject: str
+    IncidentDateTime: datetime
+    Status: StatusName | None
+
+
+def test_list_without_select_returns_full_records(mocked, client):
+    mocked.get(f"{API}/Incidents", json={"value": [{"Id": 1, "Subject": "x"}]})
+    (row,) = client.incidents.list(where="IsClosed eq false", order_by="Id desc")
+    assert params(mocked.calls[1]) == {
+        "filter": "IsClosed eq false",
+        "orderBy": "Id desc",
+    }
+    assert isinstance(row, IncidentWithRelations)
+
+
+def test_projection_selects_its_fields_and_expands_its_relations(mocked, client):
+    row = {
+        "Id": 1,
+        "Subject": "Leak",
+        "IncidentDateTime": "2026-12-09T05:05:55Z",
+        "Status": {"Text": "Open"},
+    }
+    mocked.get(f"{API}/Incidents", json={"value": [row]})
+    (inc,) = client.incidents.list(select=OpenIncident)
+    assert params(mocked.calls[1]) == {
+        "select": "Id,Subject,IncidentDateTime,Status/Text",
+        "expand": "Status",
+    }
+    assert type(inc) is OpenIncident
+    assert inc.Status is not None and inc.Status.Text == "Open"
+    assert not hasattr(inc, "Description")
+
+
+def test_projection_with_a_full_model_relation_selects_all_of_it(mocked, client):
+    class WithStatus(Projection):
+        Id: int
+        Status: IncidentStatus | None
+
+    mocked.get(
+        f"{API}/Incidents(1)", json={"Id": 1, "Status": {"Id": 2, "Text": "Open"}}
+    )
+    inc = client.incidents.get(1, select=WithStatus)
+    assert params(mocked.calls[1]) == {"select": "Id,Status/*", "expand": "Status"}
+    assert inc is not None and inc.Status is not None and inc.Status.Id == 2
+
+
+def test_projection_typos_fail_before_any_request(client):
+    class Typo(Projection):
+        Subjet: str
+
+    with (
+        responses.RequestsMock(),
+        pytest.raises(ValueError, match="did you mean 'Subject'"),
+    ):
+        client.incidents.list(select=Typo)
+
+
+def test_related_with_projection(mocked, client):
+    class Person(Projection):
+        Id: int
+        FirstName: str | None
+
+    mocked.get(
+        f"{API}/Customers(1)/ContactPersons",
+        json={"value": [{"Id": 5, "FirstName": "Kari"}]},
+    )
+    (person,) = client.customers.related(1, "ContactPersons", select=Person)
+    assert type(person) is Person and person.FirstName == "Kari"
+    assert params(mocked.calls[1])["select"] == "Id,FirstName"
+
+
+def test_related_rejects_unknown_relations_with_projection(client):
+    class Person(Projection):
+        Id: int
+
+    with pytest.raises(ValueError, match="no relation"):
+        client.customers.related(1, "Nope", select=Person)  # pyright: ignore[reportArgumentType]
+
+
+def test_bare_host_gets_https():
+    client = pylandax.Client("test.landax.no", "u", "p", "i", "s")
+    assert client.http.api_url == "https://test.landax.no/api/v32/"

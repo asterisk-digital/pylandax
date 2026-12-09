@@ -1,60 +1,39 @@
 from __future__ import annotations
 
 import builtins
-from collections.abc import Iterator, Mapping, Sequence
+from collections.abc import Iterator, Mapping
 from typing import TYPE_CHECKING, Any, overload
 
 from . import models
 from ._base import LandaxModel
 from ._filters import Filter, render
+from ._projection import compile_projection, related_model
 from .exceptions import LandaxNotFoundError
 
 if TYPE_CHECKING:
     from .client import Client
 
-type Fields = str | Sequence[str]
 
-
-def _join(value: Fields | None) -> str | None:
-    if value is None or isinstance(value, str):
-        return value
-    return ",".join(value)
-
-
-def query(
+def _params(
+    source: type[LandaxModel],
     *,
     where: Filter | None = None,
-    select: Fields | None = None,
-    expand: Fields | None = None,
+    select: type[LandaxModel] | None = None,
     order_by: str | None = None,
     top: int | None = None,
     skip: int | None = None,
-    with_id: bool = False,
-    **extra: Any,
 ) -> dict[str, Any]:
-    if with_id and select is not None:
-        select = _with_id(select)
-    params = {
+    params: dict[str, Any] = {
         "filter": render(where) if where is not None else None,
-        "select": _join(select),
-        "expand": _join(expand),
         "orderBy": order_by,
         "top": top,
         "skip": skip,
-        **extra,
     }
+    if select is not None:
+        fields, expand = compile_projection(select, source)
+        params["select"] = ",".join(fields)
+        params["expand"] = ",".join(expand) or None
     return {k: v for k, v in params.items() if v is not None}
-
-
-def _with_id(select: Fields) -> builtins.list[str]:
-    fields = [
-        f.strip() for f in (select.split(",") if isinstance(select, str) else select)
-    ]
-    return fields if "Id" in fields or "*" in fields else ["Id", *fields]
-
-
-def _has_id(model: type[LandaxModel] | None) -> bool:
-    return model is not None and "Id" in model.model_fields
 
 
 def _model_for(data_model: str | None) -> type[LandaxModel] | None:
@@ -71,8 +50,12 @@ def _dump(item: LandaxModel | Mapping[str, Any]) -> dict[str, Any]:
     return dict(item)
 
 
-class Resource[M: LandaxModel, R: LandaxModel]:
-    """One Landax resource, e.g. Incidents. `M` is the writable model, `R` the model returned by reads."""
+class Resource[M: LandaxModel, R: LandaxModel, Rel: str = str]:
+    """One Landax resource, e.g. Incidents.
+
+    `M` is the writable model, `R` the full record returned by reads and `Rel` the relation names.
+    Pass a `Projection` subclass as `select=` to fetch only the fields (and relations) it declares.
+    """
 
     def __init__(
         self, client: Client, path: str, model: type[M], read_model: type[R]
@@ -85,89 +68,137 @@ class Resource[M: LandaxModel, R: LandaxModel]:
     def __repr__(self) -> str:
         return f"<Resource {self.path}>"
 
+    @overload
     def iter(
         self,
         *,
         where: Filter | None = None,
-        select: Fields | None = None,
-        expand: Fields | None = None,
+        select: None = None,
         order_by: str | None = None,
         top: int | None = None,
         skip: int | None = None,
-    ) -> Iterator[R]:
+    ) -> Iterator[R]: ...
+
+    @overload
+    def iter[P: LandaxModel](
+        self,
+        *,
+        where: Filter | None = None,
+        select: type[P],
+        order_by: str | None = None,
+        top: int | None = None,
+        skip: int | None = None,
+    ) -> Iterator[P]: ...
+
+    def iter(
+        self,
+        *,
+        where: Filter | None = None,
+        select: type[LandaxModel] | None = None,
+        order_by: str | None = None,
+        top: int | None = None,
+        skip: int | None = None,
+    ) -> Iterator[Any]:
         """Yield matching records, fetching pages as needed. Stops after `top` records."""
-        params = query(
+        params = _params(
+            self.read_model,
             where=where,
             select=select,
-            expand=expand,
             order_by=order_by,
             top=top,
             skip=skip,
-            with_id=_has_id(self.read_model),
         )
+        model = select or self.read_model
         for row in self._rows(self.path, params, limit=top):
-            yield self.read_model.model_validate(row)
+            yield model.model_validate(row)
+
+    @overload
+    def list(
+        self,
+        *,
+        where: Filter | None = None,
+        select: None = None,
+        order_by: str | None = None,
+        top: int | None = None,
+        skip: int | None = None,
+    ) -> builtins.list[R]: ...
+
+    @overload
+    def list[P: LandaxModel](
+        self,
+        *,
+        where: Filter | None = None,
+        select: type[P],
+        order_by: str | None = None,
+        top: int | None = None,
+        skip: int | None = None,
+    ) -> builtins.list[P]: ...
 
     def list(
         self,
         *,
         where: Filter | None = None,
-        select: Fields | None = None,
-        expand: Fields | None = None,
+        select: type[LandaxModel] | None = None,
         order_by: str | None = None,
         top: int | None = None,
         skip: int | None = None,
-    ) -> builtins.list[R]:
-        """All matching records, e.g. `client.incidents.list(where=t"IsClosed eq {False}", select=["Subject"])`."""
+    ) -> builtins.list[Any]:
+        """All matching records, e.g. `client.incidents.list(where="IsClosed eq false", select=OpenIncident)`."""
         return list(
-            self.iter(
-                where=where,
-                select=select,
-                expand=expand,
-                order_by=order_by,
-                top=top,
-                skip=skip,
-            )
+            self.iter(where=where, select=select, order_by=order_by, top=top, skip=skip)
         )
+
+    @overload
+    def first(
+        self,
+        *,
+        where: Filter | None = None,
+        select: None = None,
+        order_by: str | None = None,
+    ) -> R | None: ...
+
+    @overload
+    def first[P: LandaxModel](
+        self,
+        *,
+        where: Filter | None = None,
+        select: type[P],
+        order_by: str | None = None,
+    ) -> P | None: ...
 
     def first(
         self,
         *,
         where: Filter | None = None,
-        select: Fields | None = None,
-        expand: Fields | None = None,
+        select: type[LandaxModel] | None = None,
         order_by: str | None = None,
-    ) -> R | None:
+    ) -> Any:
         return next(
-            self.iter(
-                where=where, select=select, expand=expand, order_by=order_by, top=1
-            ),
-            None,
+            self.iter(where=where, select=select, order_by=order_by, top=1), None
         )
 
     def count(self, *, where: Filter | None = None) -> int:
-        params = query(where=where, select="Id", top=1, inlineCount="allpages")
+        params = _params(self.read_model, where=where, top=1)
+        params.update(select="Id", inlineCount="allpages")
         return self.client.http.request("GET", self.path, params=params).json()["count"]
 
-    def get(
-        self,
-        entity_id: int,
-        *,
-        select: Fields | None = None,
-        expand: Fields | None = None,
-    ) -> R | None:
+    @overload
+    def get(self, entity_id: int, *, select: None = None) -> R | None: ...
+
+    @overload
+    def get[P: LandaxModel](self, entity_id: int, *, select: type[P]) -> P | None: ...
+
+    def get(self, entity_id: int, *, select: type[LandaxModel] | None = None) -> Any:
         """One record by id, or None if it doesn't exist."""
         try:
             response = self.client.http.request(
                 "GET",
                 f"{self.path}({entity_id})",
-                params=query(
-                    select=select, expand=expand, with_id=_has_id(self.read_model)
-                ),
+                params=_params(self.read_model, select=select),
             )
         except LandaxNotFoundError:
             return None
-        return self.read_model.model_validate(response.json())
+        return (select or self.read_model).model_validate(response.json())
 
     def create(self, item: M | Mapping[str, Any]) -> R:
         """Create a record from a model or a dict of fields; returns the stored record."""
@@ -184,59 +215,57 @@ class Resource[M: LandaxModel, R: LandaxModel]:
         self.client.http.request("DELETE", f"{self.path}({entity_id})")
 
     @overload
-    def related[T: LandaxModel](
-        self,
-        entity_id: int,
-        relation: str,
-        *,
-        where: Filter | None = None,
-        of: type[T],
-        select: Fields | None = None,
-        expand: Fields | None = None,
-        order_by: str | None = None,
-        top: int | None = None,
-    ) -> builtins.list[T]: ...
-
-    @overload
     def related(
         self,
         entity_id: int,
-        relation: str,
+        relation: Rel,
         *,
         where: Filter | None = None,
-        of: None = None,
-        select: Fields | None = None,
-        expand: Fields | None = None,
+        select: None = None,
         order_by: str | None = None,
         top: int | None = None,
     ) -> builtins.list[LandaxModel]: ...
 
+    @overload
+    def related[P: LandaxModel](
+        self,
+        entity_id: int,
+        relation: Rel,
+        *,
+        where: Filter | None = None,
+        select: type[P],
+        order_by: str | None = None,
+        top: int | None = None,
+    ) -> builtins.list[P]: ...
+
     def related(
         self,
         entity_id: int,
-        relation: str,
+        relation: Rel,
         *,
         where: Filter | None = None,
-        of: type[LandaxModel] | None = None,
-        select: Fields | None = None,
-        expand: Fields | None = None,
+        select: type[LandaxModel] | None = None,
         order_by: str | None = None,
         top: int | None = None,
     ) -> builtins.list[Any]:
-        """Records linked through a relation, e.g. `client.customers.related(1, "ContactPersons", of=ContactPerson)`.
+        """Records linked through a relation, e.g. `client.customers.related(1, "ContactPersons", select=Person)`.
 
-        Without `of`, records are typed from the model name Landax reports.
+        Without `select`, records are typed from the model name Landax reports.
         """
-        params = query(
+        source = related_model(self.read_model, relation)
+        if select is not None and source is None:
+            raise ValueError(f"{self.path} has no relation {relation!r}")
+        params = _params(
+            source or self.read_model,
             where=where,
             select=select,
-            expand=expand,
             order_by=order_by,
             top=top,
-            with_id=of is None or _has_id(of),
         )
         path = f"{self.path}({entity_id})/{relation}"
-        return list(self._rows(path, params, limit=top, model=of, typed=of is None))
+        return list(
+            self._rows(path, params, limit=top, model=select, typed=select is None)
+        )
 
     def action(
         self,
@@ -298,7 +327,9 @@ class Resource[M: LandaxModel, R: LandaxModel]:
                 return
 
 
-class LinkedDocumentsResource[M: LandaxModel, R: LandaxModel](Resource[M, R]):
+class LinkedDocumentsResource[M: LandaxModel, R: LandaxModel, Rel: str = str](
+    Resource[M, R, Rel]
+):
     """A resource whose records can have documents linked to them."""
 
     def linked_documents(self, entity_id: int) -> builtins.list[models.LinkedDocument]:

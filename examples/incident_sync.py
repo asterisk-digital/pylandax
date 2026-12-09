@@ -9,7 +9,8 @@ from datetime import datetime
 from itertools import batched
 
 import pylandax
-from pylandax.models import Incident, IncidentWithRelations
+from pylandax import Projection
+from pylandax.models import Incident
 
 SYNC_TAG_ID = 4
 # Keep each `Tag11 in (...)` filter well under Landax's URL length limit.
@@ -25,16 +26,19 @@ class Report:
     images: list[tuple[str, bytes]]
 
 
-def find_synced(
-    client: pylandax.Client, event_ids: Iterable[str]
-) -> dict[str, IncidentWithRelations]:
-    found: dict[str, IncidentWithRelations] = {}
+class SyncedIncident(Projection):
+    Id: int
+    Tag11: str
+
+
+def find_synced(client: pylandax.Client, event_ids: Iterable[str]) -> dict[str, int]:
+    found: dict[str, int] = {}
     for chunk in batched(event_ids, IDS_PER_QUERY):
         rows = client.incidents.list(
             where=t"contains(TagTypeIds,{SYNC_TAG_ID}) and Tag11 in {chunk}",
-            select="Tag11",
+            select=SyncedIncident,
         )
-        found.update({row.Tag11: row for row in rows if row.Tag11})
+        found.update({row.Tag11: row.Id for row in rows})
     return found
 
 
@@ -67,13 +71,13 @@ def upload_missing_images(
 def sync(client: pylandax.Client, reports: list[Report]) -> None:
     synced = find_synced(client, (r.event_id for r in reports))
     for report in reports:
-        incident = synced.get(report.event_id)
-        if incident is None:
-            incident = client.incidents.create(to_landax(report))
+        incident_id = synced.get(report.event_id)
+        if incident_id is None:
+            incident_id = client.incidents.create(to_landax(report)).Id
         else:
-            client.incidents.update(incident.Id, to_landax(report))
-        for filename in upload_missing_images(client, incident.Id, report):
-            print(f"incident {incident.Id}: uploaded {filename}")
+            client.incidents.update(incident_id, to_landax(report))
+        for filename in upload_missing_images(client, incident_id, report):
+            print(f"incident {incident_id}: uploaded {filename}")
 
 
 if __name__ == "__main__":

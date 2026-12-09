@@ -3,7 +3,8 @@
 from dataclasses import dataclass
 
 import pylandax
-from pylandax.models import Customer, CustomerWithRelations, Participant
+from pylandax import Projection
+from pylandax.models import Customer, Participant
 
 
 @dataclass
@@ -15,7 +16,16 @@ class ErpCustomer:
     contact_person_id: int | None
 
 
-SYNCED_FIELDS = {"Number", "FirstName", "OrganizationNumber", "PostNumber", "IsActive"}
+class SyncedCustomer(Projection):
+    Id: int
+    Number: str | None
+    FirstName: str | None
+    OrganizationNumber: str | None
+    PostNumber: str | None
+    IsActive: bool | None
+
+
+SYNCED_FIELDS = set(SyncedCustomer.model_fields) - {"Id"}
 
 
 def to_landax(erp: ErpCustomer) -> Customer:
@@ -28,7 +38,7 @@ def to_landax(erp: ErpCustomer) -> Customer:
     )
 
 
-def changes(current: CustomerWithRelations, wanted: Customer) -> dict:
+def changes(current: SyncedCustomer, wanted: Customer) -> dict:
     now = current.model_dump(include=SYNCED_FIELDS)
     return {
         k: v for k, v in wanted.model_dump(include=SYNCED_FIELDS).items() if now[k] != v
@@ -38,9 +48,8 @@ def changes(current: CustomerWithRelations, wanted: Customer) -> dict:
 def link_contact_person(
     client: pylandax.Client, customer_id: int, contact_person_id: int
 ) -> None:
-    linked = client.participants.list(
-        where=t"TargetCustomerId eq {customer_id} and ContactPersonId eq {contact_person_id}",
-        select="Id",
+    linked = client.participants.count(
+        where=t"TargetCustomerId eq {customer_id} and ContactPersonId eq {contact_person_id}"
     )
     if not linked:
         client.participants.create(
@@ -50,20 +59,20 @@ def link_contact_person(
 
 def sync(client: pylandax.Client, erp_customers: list[ErpCustomer]) -> None:
     existing = {
-        c.Number: c
-        for c in client.customers.list(select=sorted(SYNCED_FIELDS))
-        if c.Number
+        c.Number: c for c in client.customers.list(select=SyncedCustomer) if c.Number
     }
 
     for erp in erp_customers:
         wanted = to_landax(erp)
         current = existing.get(erp.number)
         if current is None:
-            current = client.customers.create(wanted)
-        elif diff := changes(current, wanted):
-            client.customers.update(current.Id, diff)
+            customer_id = client.customers.create(wanted).Id
+        else:
+            customer_id = current.Id
+            if diff := changes(current, wanted):
+                client.customers.update(customer_id, diff)
         if erp.contact_person_id is not None:
-            link_contact_person(client, current.Id, erp.contact_person_id)
+            link_contact_person(client, customer_id, erp.contact_person_id)
 
     in_erp = {erp.number for erp in erp_customers}
     for number, customer in existing.items():

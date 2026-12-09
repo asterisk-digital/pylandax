@@ -26,6 +26,8 @@ class Http:
         max_retries: int = 5,
         session: requests.Session | None = None,
     ) -> None:
+        if "://" not in url:
+            url = "https://" + url
         self.base_url = url.rstrip("/") + "/"
         self.api_url = f"{self.base_url}api/{API_VERSION}/"
         self.timeout = timeout
