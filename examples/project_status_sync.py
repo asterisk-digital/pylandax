@@ -15,12 +15,11 @@ DATE_FIELDS = [field for field, _ in RULES]
 def changed_main_projects(
     client: pylandax.Client, since: datetime
 ) -> list[ProjectWithRelations]:
-    excluded = " and ".join(f"StatusId ne {s}" for s in EXCLUDED_STATUS_IDS)
     return client.projects.list(
-        where=(
-            f"{excluded} and IsMainProject eq true and TypeId eq {PROJECT_TYPE_ID} "
-            f"and ChangedDateTime gt {since:%Y-%m-%dT%H:%M:%SZ}"
-        ),
+        # Plain `not (... in ...)` would also drop projects with no status.
+        where=t"(StatusId eq null or not (StatusId in {EXCLUDED_STATUS_IDS})) "
+        t"and IsMainProject eq true and TypeId eq {PROJECT_TYPE_ID} "
+        t"and ChangedDateTime gt {since}",
         select=["Name", "StatusId", *DATE_FIELDS],
     )
 

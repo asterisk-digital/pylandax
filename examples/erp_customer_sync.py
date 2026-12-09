@@ -39,7 +39,7 @@ def link_contact_person(
     client: pylandax.Client, customer_id: int, contact_person_id: int
 ) -> None:
     linked = client.participants.list(
-        where=f"TargetCustomerId eq {customer_id} and ContactPersonId eq {contact_person_id}",
+        where=t"TargetCustomerId eq {customer_id} and ContactPersonId eq {contact_person_id}",
         select="Id",
     )
     if not linked:

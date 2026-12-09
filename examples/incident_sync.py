@@ -25,17 +25,13 @@ class Report:
     images: list[tuple[str, bytes]]
 
 
-def quote(value: str) -> str:
-    return "'" + value.replace("'", "''") + "'"
-
-
 def find_synced(
     client: pylandax.Client, event_ids: Iterable[str]
 ) -> dict[str, IncidentWithRelations]:
     found: dict[str, IncidentWithRelations] = {}
     for chunk in batched(event_ids, IDS_PER_QUERY):
         rows = client.incidents.list(
-            where=f"contains(TagTypeIds,{SYNC_TAG_ID}) and Tag11 in ({','.join(map(quote, chunk))})",
+            where=t"contains(TagTypeIds,{SYNC_TAG_ID}) and Tag11 in {chunk}",
             select="Tag11",
         )
         found.update({row.Tag11: row for row in rows if row.Tag11})

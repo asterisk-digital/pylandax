@@ -9,10 +9,8 @@ SYNC_TAG_ID = 15
 
 def export(client: pylandax.Client, target: Path) -> None:
     documents = client.documents.list(
-        where=(
-            "IsApproved eq true and Status eq published "
-            f"and (TagReference1Ids eq {SYNC_TAG_ID} or TagReference2Ids eq {SYNC_TAG_ID})"
-        ),
+        where=t"IsApproved eq true and Status eq 'published' "
+        t"and (TagReference1Ids eq {SYNC_TAG_ID} or TagReference2Ids eq {SYNC_TAG_ID})",
         select=["FileName", "RevisedDateTime"],
     )
     target.mkdir(parents=True, exist_ok=True)

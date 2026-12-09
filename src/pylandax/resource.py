@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, Any, overload
 
 from . import models
 from ._base import LandaxModel
+from ._filters import Filter, render
 from .exceptions import LandaxNotFoundError
 
 if TYPE_CHECKING:
@@ -22,7 +23,7 @@ def _join(value: Fields | None) -> str | None:
 
 def query(
     *,
-    where: str | None = None,
+    where: Filter | None = None,
     select: Fields | None = None,
     expand: Fields | None = None,
     order_by: str | None = None,
@@ -34,7 +35,7 @@ def query(
     if with_id and select is not None:
         select = _with_id(select)
     params = {
-        "filter": where,
+        "filter": render(where) if where is not None else None,
         "select": _join(select),
         "expand": _join(expand),
         "orderBy": order_by,
@@ -88,7 +89,7 @@ class Resource[M: LandaxModel, R: LandaxModel]:
     def iter(
         self,
         *,
-        where: str | None = None,
+        where: Filter | None = None,
         select: Fields | None = None,
         expand: Fields | None = None,
         order_by: str | None = None,
@@ -111,14 +112,14 @@ class Resource[M: LandaxModel, R: LandaxModel]:
     def list(
         self,
         *,
-        where: str | None = None,
+        where: Filter | None = None,
         select: Fields | None = None,
         expand: Fields | None = None,
         order_by: str | None = None,
         top: int | None = None,
         skip: int | None = None,
     ) -> builtins.list[R]:
-        """All matching records, e.g. `client.incidents.list(where="IsClosed eq false", select=["Id", "Subject"])`."""
+        """All matching records, e.g. `client.incidents.list(where=t"IsClosed eq {False}", select=["Subject"])`."""
         return list(
             self.iter(
                 where=where,
@@ -133,7 +134,7 @@ class Resource[M: LandaxModel, R: LandaxModel]:
     def first(
         self,
         *,
-        where: str | None = None,
+        where: Filter | None = None,
         select: Fields | None = None,
         expand: Fields | None = None,
         order_by: str | None = None,
@@ -145,7 +146,7 @@ class Resource[M: LandaxModel, R: LandaxModel]:
             None,
         )
 
-    def count(self, *, where: str | None = None) -> int:
+    def count(self, *, where: Filter | None = None) -> int:
         params = query(where=where, select="Id", top=1, inlineCount="allpages")
         return self.client.http.request("GET", self.path, params=params).json()["count"]
 
@@ -192,7 +193,7 @@ class Resource[M: LandaxModel, R: LandaxModel]:
         entity_id: int,
         relation: str,
         *,
-        where: str | None = None,
+        where: Filter | None = None,
         of: type[T],
         select: Fields | None = None,
         expand: Fields | None = None,
@@ -206,7 +207,7 @@ class Resource[M: LandaxModel, R: LandaxModel]:
         entity_id: int,
         relation: str,
         *,
-        where: str | None = None,
+        where: Filter | None = None,
         of: None = None,
         select: Fields | None = None,
         expand: Fields | None = None,
@@ -219,7 +220,7 @@ class Resource[M: LandaxModel, R: LandaxModel]:
         entity_id: int,
         relation: str,
         *,
-        where: str | None = None,
+        where: Filter | None = None,
         of: type[LandaxModel] | None = None,
         select: Fields | None = None,
         expand: Fields | None = None,

@@ -16,6 +16,7 @@ src/pylandax/
   http.py        # Http (client.http): auth, token refresh, 429 retries, raw requests
   resource.py    # Resource[Model, ReadModel]: list/iter/first/count/get/create/update/delete/related/action
   documents.py   # DocumentsResource: content download/upload, linked uploads
+  _filters.py    # t-string where= filters rendered with quoted Landax literals
   _base.py       # LandaxModel: extra fields kept, coerces shapes where the API contradicts the spec
   models.py      # generated
   _resources.py  # generated
@@ -26,7 +27,7 @@ src/pylandax/
 ## Commands
 
 - `uv sync --group dev`: install/sync dependencies including dev tools
-- `uv run tox`: run tests (across py313, py314)
+- `uv run tox`: run tests (py314)
 - `uv run ruff check .`: lint
 - `uv run ruff format .`: format
 - `uv run python <script>`: run any script
@@ -54,7 +55,7 @@ This writes `docs/rest_vNN/`; start from `index.md`. About 40 return types per v
 ## Key conventions
 
 - Uses **uv** for package management. Never use pip.
-- Python >=3.13.
+- Python >=3.14 (pinned to 3.14 in `.python-version`; t-string filters need it).
 - **euroskilt.landax.no is production: read-only.** Only GETs (and the token POST). Write behaviour must be tested elsewhere.
 
 ## Naming conventions

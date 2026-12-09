@@ -29,7 +29,7 @@ class LandaxError(Exception):
             code = error.get("code")
             message = error.get("message", message)
             request_id = error.get("innererror", {}).get("context", {}).get("requestId")
-        except (ValueError, KeyError, TypeError, AttributeError):
+        except ValueError, KeyError, TypeError, AttributeError:
             pass
         kind = {401: LandaxAuthError, 403: LandaxAuthError, 404: LandaxNotFoundError}
         return kind.get(response.status_code, cls)(

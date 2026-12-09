@@ -240,3 +240,13 @@ def test_raw_requests_go_through_http(mocked, client):
         "GET", "Incidents/GetApproximateCountOfRecords"
     ).json() == {"value": 5}
     assert not hasattr(client, "request") and not hasattr(client, "authenticate")
+
+
+def test_t_string_filters_are_quoted(mocked, client):
+    mocked.get(f"{API}/Incidents", json={"value": []})
+    name = "O'Brien"
+    client.incidents.list(where=t"Subject eq {name} and Tag11 in {['1', '2']}")
+    assert (
+        params(mocked.calls[1])["filter"]
+        == "Subject eq 'O''Brien' and Tag11 in ('1','2')"
+    )
