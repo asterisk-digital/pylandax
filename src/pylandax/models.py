@@ -24,6 +24,7 @@ class AbsenceInjury(LandaxModel):
 class AbsenceInjuryWithRelations(AbsenceInjury):
     """AbsenceInjury with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -44,6 +45,7 @@ class AbsenceType(LandaxModel):
 class AbsenceTypeWithRelations(AbsenceType):
     """AbsenceType with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Absenses: list[_Absense] | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -99,6 +101,7 @@ class Absense(LandaxModel):
 class AbsenseWithRelations(Absense):
     """Absense with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Coworker: _Coworker | None = None
     """The absent Coworker."""
     Department: _Department | None = None
@@ -159,6 +162,7 @@ class Allergen(LandaxModel):
 class AllergenWithRelations(Allergen):
     """Allergen with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -252,6 +256,7 @@ class AuditCategory(LandaxModel):
 class AuditCategoryWithRelations(AuditCategory):
     """AuditCategory with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     AuditType: _AuditType | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -293,6 +298,7 @@ class AuditGrouping(LandaxModel):
 class AuditGroupingWithRelations(AuditGrouping):
     """AuditGrouping with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     AuditType: _AuditType | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -374,6 +380,7 @@ class AuditObjectAnswer(LandaxModel):
 class AuditObjectAnswerWithRelations(AuditObjectAnswer):
     """AuditObjectAnswer with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     AuditType: _AuditType | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -382,6 +389,7 @@ class AuditObjectAnswerWithRelations(AuditObjectAnswer):
 class AuditObjectWithRelations(AuditObject):
     """AuditObject with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     ClosedByCoworker: _Coworker | None = None
     """Coworker that closed the case."""
     Responsible: _Coworker | None = None
@@ -422,6 +430,7 @@ class AuditStatus(LandaxModel):
 class AuditStatusWithRelations(AuditStatus):
     """AuditStatus with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     AuditTypes: list[_AuditType] | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -449,6 +458,7 @@ class AuditTagReference1(LandaxModel):
 class AuditTagReference1WithRelations(AuditTagReference1):
     """AuditTagReference1 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: AuditTagReference1 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -475,6 +485,7 @@ class AuditTagReference2(LandaxModel):
 class AuditTagReference2WithRelations(AuditTagReference2):
     """AuditTagReference2 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: AuditTagReference2 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -501,6 +512,7 @@ class AuditTagReference3(LandaxModel):
 class AuditTagReference3WithRelations(AuditTagReference3):
     """AuditTagReference3 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: AuditTagReference3 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -527,6 +539,7 @@ class AuditTagReference4(LandaxModel):
 class AuditTagReference4WithRelations(AuditTagReference4):
     """AuditTagReference4 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: AuditTagReference4 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -553,6 +566,7 @@ class AuditTagReference5(LandaxModel):
 class AuditTagReference5WithRelations(AuditTagReference5):
     """AuditTagReference5 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: AuditTagReference5 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -591,6 +605,7 @@ class AuditTypeConfigDto(LandaxModel):
 class AuditTypeWithRelations(AuditType):
     """AuditType with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: _AuditType | None = None
     Audits: list[_Audit] | None = None
     AuditObjectAnswers: list[AuditObjectAnswer] | None = None
@@ -602,6 +617,7 @@ class AuditTypeWithRelations(AuditType):
 class AuditWithRelations(Audit):
     """Audit with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Type: _AuditType | None = None
     Responsible: _Coworker | None = None
     Project: _Project | None = None
@@ -659,6 +675,7 @@ class BorrowTagReference1(LandaxModel):
 class BorrowTagReference1WithRelations(BorrowTagReference1):
     """BorrowTagReference1 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: BorrowTagReference1 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -684,6 +701,7 @@ class BorrowTagReference2(LandaxModel):
 class BorrowTagReference2WithRelations(BorrowTagReference2):
     """BorrowTagReference2 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: BorrowTagReference2 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -709,6 +727,7 @@ class BorrowTagReference3(LandaxModel):
 class BorrowTagReference3WithRelations(BorrowTagReference3):
     """BorrowTagReference3 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: BorrowTagReference3 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -734,6 +753,7 @@ class BorrowTagReference4(LandaxModel):
 class BorrowTagReference4WithRelations(BorrowTagReference4):
     """BorrowTagReference4 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: BorrowTagReference4 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -759,6 +779,7 @@ class BorrowTagReference5(LandaxModel):
 class BorrowTagReference5WithRelations(BorrowTagReference5):
     """BorrowTagReference5 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: BorrowTagReference5 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -779,6 +800,7 @@ class Brand(LandaxModel):
 class BrandWithRelations(Brand):
     """Brand with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Equipment: list[_Equipment] | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -839,6 +861,7 @@ class Chain(LandaxModel):
 class ChainWithRelations(Chain):
     """Chain with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -877,6 +900,7 @@ class ClassificationDto(LandaxModel):
 class ClassificationWithRelations(Classification):
     """Classification with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     ChangedByCoworker: _Coworker | None = None
     RegisteredByCoworker: _Coworker | None = None
     Permission: _Permission | None = None
@@ -927,6 +951,7 @@ class CompetenceTypeConfigDto(LandaxModel):
 class CompetenceTypeWithRelations(CompetenceType):
     """CompetenceType with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     FlowchartObject: _FlowchartObject | None = None
     Surveys: list[_Survey] | None = None
     Permission: _Permission | None = None
@@ -1023,6 +1048,7 @@ class CompetencySet(LandaxModel):
 class CompetencySetWithRelations(CompetencySet):
     """CompetencySet with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     CompetenceTypes: list[_CompetenceType] | None = None
     Competencies: list[_Competency] | None = None
     Coworkers: list[_Coworker] | None = None
@@ -1033,6 +1059,7 @@ class CompetencySetWithRelations(CompetencySet):
 class CompetencyWithRelations(Competency):
     """Competency with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Responsible: _Coworker | None = None
     """The Coworker responsible for this Competency"""
     CompetenceType: _CompetenceType | None = None
@@ -1112,6 +1139,7 @@ class ComplianceEvaluationLink(LandaxModel):
 class ComplianceEvaluationLinkWithRelations(ComplianceEvaluationLink):
     """ComplianceEvaluationLink with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Evaluation: ComplianceEvaluation | None = None
     """Get the assosiated Evaluation"""
     RequirementLink: ComplianceRequirementLink | None = None
@@ -1133,6 +1161,7 @@ class ComplianceEvaluationType(LandaxModel):
 class ComplianceEvaluationTypeWithRelations(ComplianceEvaluationType):
     """ComplianceEvaluationType with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -1140,6 +1169,7 @@ class ComplianceEvaluationTypeWithRelations(ComplianceEvaluationType):
 class ComplianceEvaluationWithRelations(ComplianceEvaluation):
     """ComplianceEvaluation with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Requirement: _ComplianceRequirement | None = None
     """The requirement"""
     Type: ComplianceEvaluationType | None = None
@@ -1203,6 +1233,7 @@ class ComplianceRequirementGroup(LandaxModel):
 class ComplianceRequirementGroupWithRelations(ComplianceRequirementGroup):
     """ComplianceRequirementGroup with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -1235,6 +1266,7 @@ class ComplianceRequirementLink(LandaxModel):
 class ComplianceRequirementLinkWithRelations(ComplianceRequirementLink):
     """ComplianceRequirementLink with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Requirement: _ComplianceRequirement | None = None
     """The requirement"""
     Project: _Project | None = None
@@ -1301,6 +1333,7 @@ class ComplianceRequirementPointDto(LandaxModel):
 class ComplianceRequirementPointWithRelations(ComplianceRequirementPoint):
     """ComplianceRequirementPoint with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     OriginalPoint: ComplianceRequirementPoint | None = None
     """OriginalPoint. This might return null, even if the ID is set."""
     ResponsibleCoworker: _Coworker | None = None
@@ -1333,6 +1366,7 @@ class ComplianceRequirementTextWithRelations(ComplianceRequirementText):
 class ComplianceRequirementWithRelations(ComplianceRequirement):
     """ComplianceRequirement with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     MainRequirement: _ComplianceRequirement | None = None
     """The main requirement which this requirement is a archived version of. If null, this is the current version."""
     RequirementText: ComplianceRequirementText | None = None
@@ -1459,6 +1493,7 @@ class ComplianceResponseTagReference1(LandaxModel):
 class ComplianceResponseTagReference1WithRelations(ComplianceResponseTagReference1):
     """ComplianceResponseTagReference1 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: ComplianceResponseTagReference1 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -1485,6 +1520,7 @@ class ComplianceResponseTagReference2(LandaxModel):
 class ComplianceResponseTagReference2WithRelations(ComplianceResponseTagReference2):
     """ComplianceResponseTagReference2 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: ComplianceResponseTagReference2 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -1511,6 +1547,7 @@ class ComplianceResponseTagReference3(LandaxModel):
 class ComplianceResponseTagReference3WithRelations(ComplianceResponseTagReference3):
     """ComplianceResponseTagReference3 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: ComplianceResponseTagReference3 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -1537,6 +1574,7 @@ class ComplianceResponseTagReference4(LandaxModel):
 class ComplianceResponseTagReference4WithRelations(ComplianceResponseTagReference4):
     """ComplianceResponseTagReference4 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: ComplianceResponseTagReference4 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -1563,6 +1601,7 @@ class ComplianceResponseTagReference5(LandaxModel):
 class ComplianceResponseTagReference5WithRelations(ComplianceResponseTagReference5):
     """ComplianceResponseTagReference5 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: ComplianceResponseTagReference5 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -1571,6 +1610,7 @@ class ComplianceResponseTagReference5WithRelations(ComplianceResponseTagReferenc
 class ComplianceResponseWithRelations(ComplianceResponse):
     """ComplianceResponse with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Point: ComplianceRequirementPoint | None = None
     """The evaluation for the response"""
     Evaluation: ComplianceEvaluation | None = None
@@ -1728,6 +1768,7 @@ class ContactPersonConfiguration(LandaxModel):
 class ContactPersonWithRelations(ContactPerson):
     """ContactPerson with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Department: _Department | None = None
     Functions: list[_CoworkerFunction] | None = None
     """Functions on this person, derived from FunctionLinks"""
@@ -1902,6 +1943,7 @@ class ContractPriceGroup(LandaxModel):
 class ContractPriceGroupWithRelations(ContractPriceGroup):
     """ContractPriceGroup with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     CreatedByCoworker: _Coworker | None = None
     """The coworker who created the contract price group"""
     ChangedByCoworker: _Coworker | None = None
@@ -1942,6 +1984,7 @@ class ContractStatusConfigDto(LandaxModel):
 class ContractStatusWithRelations(ContractStatus):
     """ContractStatus with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     CreatedByCoworker: _Coworker | None = None
     """The coworker who created the contract status"""
     ChangedByCoworker: _Coworker | None = None
@@ -1975,6 +2018,7 @@ class ContractTagReference1(LandaxModel):
 class ContractTagReference1WithRelations(ContractTagReference1):
     """ContractTagReference1 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: ContractTagReference1 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -2000,6 +2044,7 @@ class ContractTagReference2(LandaxModel):
 class ContractTagReference2WithRelations(ContractTagReference2):
     """ContractTagReference2 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: ContractTagReference2 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -2025,6 +2070,7 @@ class ContractTagReference3(LandaxModel):
 class ContractTagReference3WithRelations(ContractTagReference3):
     """ContractTagReference3 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: ContractTagReference3 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -2050,6 +2096,7 @@ class ContractTagReference4(LandaxModel):
 class ContractTagReference4WithRelations(ContractTagReference4):
     """ContractTagReference4 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: ContractTagReference4 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -2075,6 +2122,7 @@ class ContractTagReference5(LandaxModel):
 class ContractTagReference5WithRelations(ContractTagReference5):
     """ContractTagReference5 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: ContractTagReference5 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -2123,6 +2171,7 @@ class ContractTypeConfigDto(LandaxModel):
 class ContractTypeWithRelations(ContractType):
     """ContractType with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Surveys: list[_Survey] | None = None
     CreatedByCoworker: _Coworker | None = None
     """The coworker who created the contract type"""
@@ -2135,6 +2184,7 @@ class ContractTypeWithRelations(ContractType):
 class ContractWithRelations(Contract):
     """Contract with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Type: _ContractType | None = None
     Status: ContractStatus | None = None
     InternalContactCoworker: _Coworker | None = None
@@ -2532,6 +2582,7 @@ class CoworkerFunction(LandaxModel):
 class CoworkerFunctionWithRelations(CoworkerFunction):
     """CoworkerFunction with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Groups: list[_PersonGroup] | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -2545,6 +2596,7 @@ class CoworkerInformationDto(LandaxModel):
 class CoworkerWithRelations(Coworker):
     """Coworker with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     HourType: _HourType | None = None
     PaymentType: _PaymentType | None = None
     WorkPosition: _WorkPosition | None = None
@@ -2921,6 +2973,7 @@ class CustomDataConfigColumnDto(LandaxModel):
 class CustomDataConfigWithRelations(CustomDataConfig):
     """CustomDataConfig with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     ResponsibleCoworker: _Coworker | None = None
     Department: _Department | None = None
     RegisteredByCoworker: _Coworker | None = None
@@ -2951,6 +3004,7 @@ class CustomField(LandaxModel):
 class CustomFieldWithRelations(CustomField):
     """CustomField with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -3126,6 +3180,7 @@ class CustomerCategory(LandaxModel):
 class CustomerCategoryWithRelations(CustomerCategory):
     """CustomerCategory with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -3153,6 +3208,7 @@ class CustomerConfiguration(LandaxModel):
 class CustomerWithRelations(Customer):
     """Customer with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     ResponsibleCoworker: _Coworker | None = None
     Functions: list[_CoworkerFunction] | None = None
     """Functions on this person, derived from FunctionLinks"""
@@ -3318,6 +3374,7 @@ class DashboardContent(LandaxModel):
 class DashboardContentWithRelations(DashboardContent):
     """DashboardContent with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Dashboard: _Dashboard | None = None
     """The dashboard"""
     Permission: _Permission | None = None
@@ -3327,6 +3384,7 @@ class DashboardContentWithRelations(DashboardContent):
 class DashboardWithRelations(Dashboard):
     """Dashboard with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     ResponsibleCoworker: _Coworker | None = None
     """The coworker who is responsible for the dashboard"""
     CreatedByCoworker: _Coworker | None = None
@@ -3379,6 +3437,7 @@ class DataFilter(LandaxModel):
 class DataFilterWithRelations(DataFilter):
     """DataFilter with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Owner: _Coworker | None = None
     """The Coworker who owns the filter"""
     Tags: list[_Tag] | None = None
@@ -3426,6 +3485,7 @@ class DataLogCategory(LandaxModel):
 class DataLogCategoryWithRelations(DataLogCategory):
     """DataLogCategory with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -3486,6 +3546,7 @@ class DataLogLineType(LandaxModel):
 class DataLogLineTypeWithRelations(DataLogLineType):
     """DataLogLineType with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -3493,6 +3554,7 @@ class DataLogLineTypeWithRelations(DataLogLineType):
 class DataLogLineWithRelations(DataLogLine):
     """DataLogLine with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     LineType: DataLogLineType | None = None
     """The type of the line"""
     RegisteredByCoworker: _Coworker | None = None
@@ -3544,6 +3606,7 @@ class DataLogTypeLine(LandaxModel):
 class DataLogTypeLineWithRelations(DataLogTypeLine):
     """DataLogTypeLine with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Type: DataLogType | None = None
     """The type of the log"""
     LineType: DataLogLineType | None = None
@@ -3568,6 +3631,7 @@ class DataLogTypeLink(LandaxModel):
 class DataLogTypeLinkWithRelations(DataLogTypeLink):
     """DataLogTypeLink with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Type: DataLogType | None = None
     Equipment: _Equipment | None = None
     Location: _Location | None = None
@@ -3580,6 +3644,7 @@ class DataLogTypeLinkWithRelations(DataLogTypeLink):
 class DataLogTypeWithRelations(DataLogType):
     """DataLogType with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Links: list[DataLogTypeLink] | None = None
     Lines: list[DataLogTypeLine] | None = None
     """The default lines assosiated with the type"""
@@ -3590,6 +3655,7 @@ class DataLogTypeWithRelations(DataLogType):
 class DataLogWithRelations(DataLog):
     """DataLog with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Equipment: _Equipment | None = None
     Location: _Location | None = None
     InspectionPoint: _InspectionPoint | None = None
@@ -3749,6 +3815,7 @@ class DepartmentTagReference1(LandaxModel):
 class DepartmentTagReference1WithRelations(DepartmentTagReference1):
     """DepartmentTagReference1 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: DepartmentTagReference1 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -3774,6 +3841,7 @@ class DepartmentTagReference2(LandaxModel):
 class DepartmentTagReference2WithRelations(DepartmentTagReference2):
     """DepartmentTagReference2 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: DepartmentTagReference2 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -3799,6 +3867,7 @@ class DepartmentTagReference3(LandaxModel):
 class DepartmentTagReference3WithRelations(DepartmentTagReference3):
     """DepartmentTagReference3 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: DepartmentTagReference3 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -3824,6 +3893,7 @@ class DepartmentTagReference4(LandaxModel):
 class DepartmentTagReference4WithRelations(DepartmentTagReference4):
     """DepartmentTagReference4 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: DepartmentTagReference4 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -3849,6 +3919,7 @@ class DepartmentTagReference5(LandaxModel):
 class DepartmentTagReference5WithRelations(DepartmentTagReference5):
     """DepartmentTagReference5 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: DepartmentTagReference5 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -3857,6 +3928,7 @@ class DepartmentTagReference5WithRelations(DepartmentTagReference5):
 class DepartmentWithRelations(Department):
     """Department with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     ResponsibleCoworker: _Coworker | None = None
     DefaultIncidentInspectorCoworker: _Coworker | None = None
     DefaultIncidentHandledByCoworker: _Coworker | None = None
@@ -4091,6 +4163,7 @@ class DocumentCategoryDto(LandaxModel):
 class DocumentCategoryWithRelations(DocumentCategory):
     """DocumentCategory with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     DocumentTypes: list[_DocumentType] | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -4281,6 +4354,7 @@ class DocumentFolderDto(LandaxModel):
 class DocumentFolderWithRelations(DocumentFolder):
     """DocumentFolder with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     RegisteredBy: _Coworker | None = None
     ChangedBy: _Coworker | None = None
     ResponsibleCoworker: _Coworker | None = None
@@ -4402,6 +4476,7 @@ class DocumentLinkFolderDto(LandaxModel):
 class DocumentLinkWithRelations(DocumentLink):
     """DocumentLink with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     AuditObject: _AuditObject | None = None
     """Attached audit object"""
     Competence: _Competency | None = None
@@ -4488,6 +4563,7 @@ class DocumentTypeDto(LandaxModel):
 class DocumentTypeWithRelations(DocumentType):
     """DocumentType with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -4713,6 +4789,7 @@ class DocumentVersionTagReference10(LandaxModel):
 class DocumentVersionTagReference10WithRelations(DocumentVersionTagReference10):
     """DocumentVersionTagReference10 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -4720,6 +4797,7 @@ class DocumentVersionTagReference10WithRelations(DocumentVersionTagReference10):
 class DocumentVersionTagReference1WithRelations(DocumentVersionTagReference1):
     """DocumentVersionTagReference1 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -4742,6 +4820,7 @@ class DocumentVersionTagReference2(LandaxModel):
 class DocumentVersionTagReference2WithRelations(DocumentVersionTagReference2):
     """DocumentVersionTagReference2 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -4764,6 +4843,7 @@ class DocumentVersionTagReference3(LandaxModel):
 class DocumentVersionTagReference3WithRelations(DocumentVersionTagReference3):
     """DocumentVersionTagReference3 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -4786,6 +4866,7 @@ class DocumentVersionTagReference4(LandaxModel):
 class DocumentVersionTagReference4WithRelations(DocumentVersionTagReference4):
     """DocumentVersionTagReference4 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -4808,6 +4889,7 @@ class DocumentVersionTagReference5(LandaxModel):
 class DocumentVersionTagReference5WithRelations(DocumentVersionTagReference5):
     """DocumentVersionTagReference5 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -4830,6 +4912,7 @@ class DocumentVersionTagReference6(LandaxModel):
 class DocumentVersionTagReference6WithRelations(DocumentVersionTagReference6):
     """DocumentVersionTagReference6 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -4852,6 +4935,7 @@ class DocumentVersionTagReference7(LandaxModel):
 class DocumentVersionTagReference7WithRelations(DocumentVersionTagReference7):
     """DocumentVersionTagReference7 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -4874,6 +4958,7 @@ class DocumentVersionTagReference8(LandaxModel):
 class DocumentVersionTagReference8WithRelations(DocumentVersionTagReference8):
     """DocumentVersionTagReference8 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -4896,6 +4981,7 @@ class DocumentVersionTagReference9(LandaxModel):
 class DocumentVersionTagReference9WithRelations(DocumentVersionTagReference9):
     """DocumentVersionTagReference9 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -4903,6 +4989,7 @@ class DocumentVersionTagReference9WithRelations(DocumentVersionTagReference9):
 class DocumentVersionWithRelations(DocumentVersion):
     """DocumentVersion with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Document: _Document | None = None
     """The main Document"""
     ApprovedBy: _Coworker | None = None
@@ -4970,6 +5057,7 @@ class DocumentVersionWithRelations(DocumentVersion):
 class DocumentWithRelations(Document):
     """Document with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     PublishedByCoworker: _Coworker | None = None
     Versions: list[_DocumentVersion] | None = None
     Coworkers: list[_Coworker] | None = None
@@ -5101,6 +5189,7 @@ class DocumentationRequestConfigDto(LandaxModel):
 class DocumentationRequestWithRelations(DocumentationRequest):
     """DocumentationRequest with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     TargetProjectType: _ProjectType | None = None
     TargetTaskType: _TaskType | None = None
     TargetTask: _Task | None = None
@@ -5148,6 +5237,7 @@ class DocumentationResponseDynamicProperties(LandaxModel):
 class DocumentationResponseWithRelations(DocumentationResponse):
     """DocumentationResponse with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Task: _Task | None = None
     Project: _Project | None = None
     Equipment: _Equipment | None = None
@@ -5182,6 +5272,7 @@ class EconomyAccount(LandaxModel):
 class EconomyAccountWithRelations(EconomyAccount):
     """EconomyAccount with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     EconomyLines: list[_EconomyLine] | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -5266,6 +5357,7 @@ class EconomyLine(LandaxModel):
 class EconomyLineWithRelations(EconomyLine):
     """EconomyLine with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Equipment: _Equipment | None = None
     Account: EconomyAccount | None = None
     Responsible: _Coworker | None = None
@@ -5388,6 +5480,7 @@ class EditFormField(LandaxModel):
 class EditFormFieldWithRelations(EditFormField):
     """EditFormField with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -5415,6 +5508,7 @@ class EditFormSection(LandaxModel):
 class EditFormSectionWithRelations(EditFormSection):
     """EditFormSection with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Fields: list[EditFormField] | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -5423,6 +5517,7 @@ class EditFormSectionWithRelations(EditFormSection):
 class EditFormWithRelations(EditForm):
     """EditForm with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     ChangedByCoworker: _Coworker | None = None
     RegisteredByCoworker: _Coworker | None = None
     Sections: list[EditFormSection] | None = None
@@ -5548,6 +5643,7 @@ class EmailLogBinding(LandaxModel):
 class EmailLogBindingWithRelations(EmailLogBinding):
     """EmailLogBinding with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     EmailLog: _EmailLog | None = None
     """The EmailLog the binding belongs to"""
     ToCoworker: _Coworker | None = None
@@ -5565,6 +5661,7 @@ class EmailLogConfigDto(LandaxModel):
 class EmailLogWithRelations(EmailLog):
     """EmailLog with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
     ChangedByCoworker: _Coworker | None = None
@@ -5677,6 +5774,7 @@ class EmergencyAlarmPerson(LandaxModel):
 class EmergencyAlarmPersonWithRelations(EmergencyAlarmPerson):
     """EmergencyAlarmPerson with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     StatusSetByCoworker: _Coworker | None = None
     RegisteredByCoworker: _Coworker | None = None
     ChangedByCoworker: _Coworker | None = None
@@ -5699,6 +5797,7 @@ class EmergencyAlarmPersonWithRelations(EmergencyAlarmPerson):
 class EmergencyAlarmWithRelations(EmergencyAlarm):
     """EmergencyAlarm with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     ActivatorCoworker: _Coworker | None = None
     """The coworker who activated this alarm"""
     DeactivatorCoworker: _Coworker | None = None
@@ -5759,6 +5858,7 @@ class EmergencyStatusConfigDto(LandaxModel):
 class EmergencyStatusWithRelations(EmergencyStatus):
     """EmergencyStatus with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     EmergencyGroups: list[_PersonGroup] | None = None
     """Group that determines which emergencies this status is applicable for."""
     RegisteredByCoworker: _Coworker | None = None
@@ -5991,6 +6091,7 @@ class EquipmentBorrow(LandaxModel):
 class EquipmentBorrowWithRelations(EquipmentBorrow):
     """EquipmentBorrow with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Task: _Task | None = None
     """Borrow to task"""
     ChangedByCoworker: _Coworker | None = None
@@ -6096,6 +6197,7 @@ class EquipmentGroup(LandaxModel):
 class EquipmentGroupWithRelations(EquipmentGroup):
     """EquipmentGroup with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     DefaultHourType: _HourType | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -6135,6 +6237,7 @@ class EquipmentStatusConfigDto(LandaxModel):
 class EquipmentStatusWithRelations(EquipmentStatus):
     """EquipmentStatus with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     CreatedByCoworker: _Coworker | None = None
     """The coworker who created the equipment status"""
     ChangedByCoworker: _Coworker | None = None
@@ -6176,6 +6279,7 @@ class EquipmentTagReference10(LandaxModel):
 class EquipmentTagReference10WithRelations(EquipmentTagReference10):
     """EquipmentTagReference10 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -6183,6 +6287,7 @@ class EquipmentTagReference10WithRelations(EquipmentTagReference10):
 class EquipmentTagReference1WithRelations(EquipmentTagReference1):
     """EquipmentTagReference1 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -6205,6 +6310,7 @@ class EquipmentTagReference2(LandaxModel):
 class EquipmentTagReference2WithRelations(EquipmentTagReference2):
     """EquipmentTagReference2 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -6227,6 +6333,7 @@ class EquipmentTagReference3(LandaxModel):
 class EquipmentTagReference3WithRelations(EquipmentTagReference3):
     """EquipmentTagReference3 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -6249,6 +6356,7 @@ class EquipmentTagReference4(LandaxModel):
 class EquipmentTagReference4WithRelations(EquipmentTagReference4):
     """EquipmentTagReference4 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -6271,6 +6379,7 @@ class EquipmentTagReference5(LandaxModel):
 class EquipmentTagReference5WithRelations(EquipmentTagReference5):
     """EquipmentTagReference5 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -6293,6 +6402,7 @@ class EquipmentTagReference6(LandaxModel):
 class EquipmentTagReference6WithRelations(EquipmentTagReference6):
     """EquipmentTagReference6 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -6315,6 +6425,7 @@ class EquipmentTagReference7(LandaxModel):
 class EquipmentTagReference7WithRelations(EquipmentTagReference7):
     """EquipmentTagReference7 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -6337,6 +6448,7 @@ class EquipmentTagReference8(LandaxModel):
 class EquipmentTagReference8WithRelations(EquipmentTagReference8):
     """EquipmentTagReference8 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -6359,6 +6471,7 @@ class EquipmentTagReference9(LandaxModel):
 class EquipmentTagReference9WithRelations(EquipmentTagReference9):
     """EquipmentTagReference9 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -6366,6 +6479,7 @@ class EquipmentTagReference9WithRelations(EquipmentTagReference9):
 class EquipmentWithRelations(Equipment):
     """Equipment with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Status: EquipmentStatus | None = None
     Product: _Product | None = None
     ProductComponents: list[ProductComponent] | None = None
@@ -6475,6 +6589,7 @@ class ExternalApplication(LandaxModel):
 class ExternalApplicationWithRelations(ExternalApplication):
     """ExternalApplication with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     ResponsibleCoworker: _Coworker | None = None
     OwnerCoworker: _Coworker | None = None
     RegisteredByCoworker: _Coworker | None = None
@@ -6519,6 +6634,7 @@ class Field(LandaxModel):
 class FieldWithRelations(Field):
     """Field with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Form: _Form | None = None
     Section: FormSection | None = None
     """The form section"""
@@ -6557,6 +6673,7 @@ class FileDto(LandaxModel):
 class FileWithRelations(File):
     """File with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     CreatedBy: _Coworker | None = None
     ChangedBy: _Coworker | None = None
     Permission: _Permission | None = None
@@ -6593,6 +6710,7 @@ class FlowchartConnector(LandaxModel):
 class FlowchartConnectorWithRelations(FlowchartConnector):
     """FlowchartConnector with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     RegisteredByCoworker: _Coworker | None = None
     FromObject: _FlowchartObject | None = None
     ToObject: _FlowchartObject | None = None
@@ -6676,6 +6794,7 @@ class FlowchartObjectConfigDto(LandaxModel):
 class FlowchartObjectWithRelations(FlowchartObject):
     """FlowchartObject with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     ApprovedByCoworker: _Coworker | None = None
     Coworker: _Coworker | None = None
     ParentEntry: _FlowchartObject | None = None
@@ -6709,6 +6828,7 @@ class FollowupCategory(LandaxModel):
 class FollowupCategoryWithRelations(FollowupCategory):
     """FollowupCategory with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -6905,6 +7025,7 @@ class FormSectionDto(LandaxModel):
 class FormSectionWithRelations(FormSection):
     """FormSection with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Fields: list[_Field] | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -6913,6 +7034,7 @@ class FormSectionWithRelations(FormSection):
 class FormWithRelations(Form):
     """Form with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Sections: list[FormSection] | None = None
     Fields: list[_Field] | None = None
     Children: list[_Form] | None = None
@@ -6943,6 +7065,7 @@ class FunctionLink(LandaxModel):
 class FunctionLinkWithRelations(FunctionLink):
     """FunctionLink with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Coworker: _Coworker | None = None
     """The coworker for this functionlink."""
     Permission: _Permission | None = None
@@ -7439,6 +7562,7 @@ class HaccpAction(LandaxModel):
 class HaccpActionWithRelations(HaccpAction):
     """HaccpAction with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     RegisteredByCoworker: _Coworker | None = None
     """The Coworker who registered this status"""
     ChangedByCoworker: _Coworker | None = None
@@ -7481,6 +7605,7 @@ class HaccpCCP(LandaxModel):
 class HaccpCCPWithRelations(HaccpCCP):
     """HaccpCCP with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     HazardStep: _HaccpHazardStep | None = None
     ChangedByCoworker: _Coworker | None = None
     """The Coworker who changed this CCP last time"""
@@ -7504,6 +7629,7 @@ class HaccpConsequence(LandaxModel):
 class HaccpConsequenceWithRelations(HaccpConsequence):
     """HaccpConsequence with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -7540,6 +7666,7 @@ class HaccpHazardCategory(LandaxModel):
 class HaccpHazardCategoryWithRelations(HaccpHazardCategory):
     """HaccpHazardCategory with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Type: HaccpHazardType | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -7597,6 +7724,7 @@ class HaccpHazardStep(LandaxModel):
 class HaccpHazardStepWithRelations(HaccpHazardStep):
     """HaccpHazardStep with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Step: _HaccpStep | None = None
     Hazard: HaccpHazard | None = None
     HazardType: HaccpHazardType | None = None
@@ -7635,6 +7763,7 @@ class HaccpHazardType(LandaxModel):
 class HaccpHazardTypeWithRelations(HaccpHazardType):
     """HaccpHazardType with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -7642,6 +7771,7 @@ class HaccpHazardTypeWithRelations(HaccpHazardType):
 class HaccpHazardWithRelations(HaccpHazard):
     """HaccpHazard with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -7662,6 +7792,7 @@ class HaccpMonitoring(LandaxModel):
 class HaccpMonitoringWithRelations(HaccpMonitoring):
     """HaccpMonitoring with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -7702,6 +7833,7 @@ class HaccpOPRP(LandaxModel):
 class HaccpOPRPWithRelations(HaccpOPRP):
     """HaccpOPRP with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     HazardStep: _HaccpHazardStep | None = None
     ChangedByCoworker: _Coworker | None = None
     """The Coworker who changed this OPRP last time"""
@@ -7774,6 +7906,7 @@ class HaccpPlanProductDetail(LandaxModel):
 class HaccpPlanProductDetailWithRelations(HaccpPlanProductDetail):
     """HaccpPlanProductDetail with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -7781,6 +7914,7 @@ class HaccpPlanProductDetailWithRelations(HaccpPlanProductDetail):
 class HaccpPlanProductWithRelations(HaccpPlanProduct):
     """HaccpPlanProduct with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Plan: _HaccpPlan | None = None
     """The HaccpPlan for this product"""
     Product: _Product | None = None
@@ -7795,6 +7929,7 @@ class HaccpPlanProductWithRelations(HaccpPlanProduct):
 class HaccpPlanWithRelations(HaccpPlan):
     """HaccpPlan with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Team: _HaccpTeam | None = None
     ResponsibleCoworker: _Coworker | None = None
     Location: _Location | None = None
@@ -7826,6 +7961,7 @@ class HaccpProbability(LandaxModel):
 class HaccpProbabilityWithRelations(HaccpProbability):
     """HaccpProbability with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -7846,6 +7982,7 @@ class HaccpProcessStep(LandaxModel):
 class HaccpProcessStepWithRelations(HaccpProcessStep):
     """HaccpProcessStep with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -7863,6 +8000,7 @@ class HaccpRiskColor(LandaxModel):
 class HaccpRiskColorWithRelations(HaccpRiskColor):
     """HaccpRiskColor with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Probability: HaccpProbability | None = None
     Severity: HaccpSeverity | None = None
     Permission: _Permission | None = None
@@ -7887,6 +8025,7 @@ class HaccpSeverity(LandaxModel):
 class HaccpSeverityWithRelations(HaccpSeverity):
     """HaccpSeverity with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -7920,6 +8059,7 @@ class HaccpStep(LandaxModel):
 class HaccpStepWithRelations(HaccpStep):
     """HaccpStep with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Location: _Location | None = None
     Equipment: list[_Equipment] | None = None
     ProcessStep: HaccpProcessStep | None = None
@@ -7948,6 +8088,7 @@ class HaccpTeam(LandaxModel):
 class HaccpTeamWithRelations(HaccpTeam):
     """HaccpTeam with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     TeamLeader: _Coworker | None = None
     Department: _Department | None = None
     Participants: list[_Participant] | None = None
@@ -7973,6 +8114,7 @@ class Holiday(LandaxModel):
 class HolidayWithRelations(Holiday):
     """Holiday with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -8071,6 +8213,7 @@ class HourReportDataType(LandaxModel):
 class HourReportDataTypeWithRelations(HourReportDataType):
     """HourReportDataType with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -8093,6 +8236,7 @@ class HourType(LandaxModel):
 class HourTypeWithRelations(HourType):
     """HourType with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Hours: list[_Hour] | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -8101,6 +8245,7 @@ class HourTypeWithRelations(HourType):
 class HourWithRelations(Hour):
     """Hour with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     ApprovedByCoworker: _Coworker | None = None
     ParticipantDepartment: _Department | None = None
     Participant: _Participant | None = None
@@ -8449,6 +8594,7 @@ class IncidentCategoryConfigDto(LandaxModel):
 class IncidentCategoryWithRelations(IncidentCategory):
     """IncidentCategory with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     DefaultIncidentInspectorCoworker: _Coworker | None = None
     DefaultIncidentHandledByCoworker: _Coworker | None = None
     Parent: _IncidentCategory | None = None
@@ -8485,6 +8631,7 @@ class IncidentCause(LandaxModel):
 class IncidentCauseWithRelations(IncidentCause):
     """IncidentCause with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     IncidentTypes: list[_IncidentType] | None = None
     IncidentCategories: list[_IncidentCategory] | None = None
     Permission: _Permission | None = None
@@ -8570,6 +8717,7 @@ class IncidentFocusArea(LandaxModel):
 class IncidentFocusAreaWithRelations(IncidentFocusArea):
     """IncidentFocusArea with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: IncidentFocusArea | None = None
     IncidentTypes: list[_IncidentType] | None = None
     IncidentCategories: list[_IncidentCategory] | None = None
@@ -8597,6 +8745,7 @@ class IncidentPriority(LandaxModel):
 class IncidentPriorityWithRelations(IncidentPriority):
     """IncidentPriority with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -8627,6 +8776,7 @@ class IncidentStatus(LandaxModel):
 class IncidentStatusWithRelations(IncidentStatus):
     """IncidentStatus with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     IncidentTypes: list[_IncidentType] | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -8671,6 +8821,7 @@ class IncidentTagReference10(LandaxModel):
 class IncidentTagReference10WithRelations(IncidentTagReference10):
     """IncidentTagReference10 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: IncidentTagReference10 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -8698,6 +8849,7 @@ class IncidentTagReference11(LandaxModel):
 class IncidentTagReference11WithRelations(IncidentTagReference11):
     """IncidentTagReference11 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: IncidentTagReference11 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -8725,6 +8877,7 @@ class IncidentTagReference12(LandaxModel):
 class IncidentTagReference12WithRelations(IncidentTagReference12):
     """IncidentTagReference12 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: IncidentTagReference12 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -8752,6 +8905,7 @@ class IncidentTagReference13(LandaxModel):
 class IncidentTagReference13WithRelations(IncidentTagReference13):
     """IncidentTagReference13 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: IncidentTagReference13 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -8779,6 +8933,7 @@ class IncidentTagReference14(LandaxModel):
 class IncidentTagReference14WithRelations(IncidentTagReference14):
     """IncidentTagReference14 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: IncidentTagReference14 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -8806,6 +8961,7 @@ class IncidentTagReference15(LandaxModel):
 class IncidentTagReference15WithRelations(IncidentTagReference15):
     """IncidentTagReference15 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: IncidentTagReference15 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -8814,6 +8970,7 @@ class IncidentTagReference15WithRelations(IncidentTagReference15):
 class IncidentTagReference1WithRelations(IncidentTagReference1):
     """IncidentTagReference1 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -8838,6 +8995,7 @@ class IncidentTagReference2(LandaxModel):
 class IncidentTagReference2WithRelations(IncidentTagReference2):
     """IncidentTagReference2 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -8862,6 +9020,7 @@ class IncidentTagReference3(LandaxModel):
 class IncidentTagReference3WithRelations(IncidentTagReference3):
     """IncidentTagReference3 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -8886,6 +9045,7 @@ class IncidentTagReference4(LandaxModel):
 class IncidentTagReference4WithRelations(IncidentTagReference4):
     """IncidentTagReference4 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -8910,6 +9070,7 @@ class IncidentTagReference5(LandaxModel):
 class IncidentTagReference5WithRelations(IncidentTagReference5):
     """IncidentTagReference5 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -8936,6 +9097,7 @@ class IncidentTagReference6(LandaxModel):
 class IncidentTagReference6WithRelations(IncidentTagReference6):
     """IncidentTagReference6 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: IncidentTagReference6 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -8963,6 +9125,7 @@ class IncidentTagReference7(LandaxModel):
 class IncidentTagReference7WithRelations(IncidentTagReference7):
     """IncidentTagReference7 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: IncidentTagReference7 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -8990,6 +9153,7 @@ class IncidentTagReference8(LandaxModel):
 class IncidentTagReference8WithRelations(IncidentTagReference8):
     """IncidentTagReference8 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: IncidentTagReference8 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -9017,6 +9181,7 @@ class IncidentTagReference9(LandaxModel):
 class IncidentTagReference9WithRelations(IncidentTagReference9):
     """IncidentTagReference9 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: IncidentTagReference9 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -9109,6 +9274,7 @@ class IncidentTypeConfigDto(LandaxModel):
 class IncidentTypeWithRelations(IncidentType):
     """IncidentType with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     DefaultIncidentInspectorCoworker: _Coworker | None = None
     DefaultIncidentHandledByCoworker: _Coworker | None = None
     Incidents: list[_Incident] | None = None
@@ -9127,6 +9293,7 @@ class IncidentTypeWithRelations(IncidentType):
 class IncidentWithRelations(Incident):
     """Incident with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     ReportedBySupplier: _Supplier | None = None
     TargetCoworker: _Coworker | None = None
     ReportedByCustomer: _Customer | None = None
@@ -9268,6 +9435,7 @@ class InspectionEnvironmentCheckType(LandaxModel):
 class InspectionEnvironmentCheckTypeWithRelations(InspectionEnvironmentCheckType):
     """InspectionEnvironmentCheckType with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -9292,6 +9460,7 @@ class InspectionFocus(LandaxModel):
 class InspectionFocusWithRelations(InspectionFocus):
     """InspectionFocus with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -9349,6 +9518,7 @@ class InspectionPlanLink(LandaxModel):
 class InspectionPlanLinkWithRelations(InspectionPlanLink):
     """InspectionPlanLink with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     CreatedByCoworker: _Coworker | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -9357,6 +9527,7 @@ class InspectionPlanLinkWithRelations(InspectionPlanLink):
 class InspectionPlanWithRelations(InspectionPlan):
     """InspectionPlan with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     CreatedByCoworker: _Coworker | None = None
     """The coworker who created the plan"""
     OwnerCoworker: _Coworker | None = None
@@ -9420,6 +9591,7 @@ class InspectionPoint(LandaxModel):
 class InspectionPointWithRelations(InspectionPoint):
     """InspectionPoint with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Plan: _InspectionPlan | None = None
     """The plan the point is on."""
     Equipment: _Equipment | None = None
@@ -9524,6 +9696,7 @@ class InspectionResponseLevel(LandaxModel):
 class InspectionResponseLevelWithRelations(InspectionResponseLevel):
     """InspectionResponseLevel with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Plan: _InspectionPlan | None = None
     """The plan"""
     Permission: _Permission | None = None
@@ -9533,6 +9706,7 @@ class InspectionResponseLevelWithRelations(InspectionResponseLevel):
 class InspectionResponseWithRelations(InspectionResponse):
     """InspectionResponse with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Plan: _InspectionPlan | None = None
     """The plan the response is for"""
     Point: _InspectionPoint | None = None
@@ -9591,6 +9765,7 @@ class InspectionStatus(LandaxModel):
 class InspectionStatusWithRelations(InspectionStatus):
     """InspectionStatus with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -9608,6 +9783,7 @@ class Instance(LandaxModel):
 class InstanceWithRelations(Instance):
     """Instance with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -9677,6 +9853,7 @@ class InventoryRecordType(LandaxModel):
 class InventoryRecordTypeWithRelations(InventoryRecordType):
     """InventoryRecordType with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -9684,6 +9861,7 @@ class InventoryRecordTypeWithRelations(InventoryRecordType):
 class InventoryWithRelations(Inventory):
     """Inventory with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     ChangedByCoworker: _Coworker | None = None
     Equipment: _Equipment | None = None
     """The equipment this inventory counts for"""
@@ -9822,6 +10000,7 @@ class JsaRiskAspect(LandaxModel):
 class JsaRiskAspectWithRelations(JsaRiskAspect):
     """JsaRiskAspect with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: JsaRiskAspect | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -9863,6 +10042,7 @@ class JsaTypeConfigDto(LandaxModel):
 class JsaTypeWithRelations(JsaType):
     """JsaType with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Threats: list[RiskThreat] | None = None
     """Threats of the jsa."""
     AutoSendEmailToPersonGroups: list[_PersonGroup] | None = None
@@ -9874,6 +10054,7 @@ class JsaTypeWithRelations(JsaType):
 class JsaWithRelations(Jsa):
     """Jsa with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Location: _Location | None = None
     """Location"""
     Department: _Department | None = None
@@ -9966,6 +10147,7 @@ class ListColumnDto(LandaxModel):
 class ListColumnWithRelations(ListColumn):
     """ListColumn with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     List: ListConfiguration | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -9990,6 +10172,7 @@ class ListConfigurationDto(LandaxModel):
 class ListConfigurationWithRelations(ListConfiguration):
     """ListConfiguration with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Columns: list[ListColumn] | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -10179,6 +10362,7 @@ class LocationTagReference10(LandaxModel):
 class LocationTagReference10WithRelations(LocationTagReference10):
     """LocationTagReference10 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -10201,6 +10385,7 @@ class LocationTagReference11(LandaxModel):
 class LocationTagReference11WithRelations(LocationTagReference11):
     """LocationTagReference11 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -10223,6 +10408,7 @@ class LocationTagReference12(LandaxModel):
 class LocationTagReference12WithRelations(LocationTagReference12):
     """LocationTagReference12 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -10245,6 +10431,7 @@ class LocationTagReference13(LandaxModel):
 class LocationTagReference13WithRelations(LocationTagReference13):
     """LocationTagReference13 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -10267,6 +10454,7 @@ class LocationTagReference14(LandaxModel):
 class LocationTagReference14WithRelations(LocationTagReference14):
     """LocationTagReference14 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -10289,6 +10477,7 @@ class LocationTagReference15(LandaxModel):
 class LocationTagReference15WithRelations(LocationTagReference15):
     """LocationTagReference15 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -10296,6 +10485,7 @@ class LocationTagReference15WithRelations(LocationTagReference15):
 class LocationTagReference1WithRelations(LocationTagReference1):
     """LocationTagReference1 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -10318,6 +10508,7 @@ class LocationTagReference2(LandaxModel):
 class LocationTagReference2WithRelations(LocationTagReference2):
     """LocationTagReference2 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -10340,6 +10531,7 @@ class LocationTagReference3(LandaxModel):
 class LocationTagReference3WithRelations(LocationTagReference3):
     """LocationTagReference3 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -10362,6 +10554,7 @@ class LocationTagReference4(LandaxModel):
 class LocationTagReference4WithRelations(LocationTagReference4):
     """LocationTagReference4 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -10384,6 +10577,7 @@ class LocationTagReference5(LandaxModel):
 class LocationTagReference5WithRelations(LocationTagReference5):
     """LocationTagReference5 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -10406,6 +10600,7 @@ class LocationTagReference6(LandaxModel):
 class LocationTagReference6WithRelations(LocationTagReference6):
     """LocationTagReference6 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -10428,6 +10623,7 @@ class LocationTagReference7(LandaxModel):
 class LocationTagReference7WithRelations(LocationTagReference7):
     """LocationTagReference7 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -10450,6 +10646,7 @@ class LocationTagReference8(LandaxModel):
 class LocationTagReference8WithRelations(LocationTagReference8):
     """LocationTagReference8 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -10472,6 +10669,7 @@ class LocationTagReference9(LandaxModel):
 class LocationTagReference9WithRelations(LocationTagReference9):
     """LocationTagReference9 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -10514,6 +10712,7 @@ class LocationTypeConfigDto(LandaxModel):
 class LocationTypeWithRelations(LocationType):
     """LocationType with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     RegisteredByCoworker: _Coworker | None = None
     ChangedByCoworker: _Coworker | None = None
     Locations: list[_Location] | None = None
@@ -10525,6 +10724,7 @@ class LocationTypeWithRelations(LocationType):
 class LocationWithRelations(Location):
     """Location with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     ChangedByCoworker: _Coworker | None = None
     Departments: list[_Department] | None = None
     Audits: list[_Audit] | None = None
@@ -10621,6 +10821,7 @@ class MemberRequest(LandaxModel):
 class MemberRequestWithRelations(MemberRequest):
     """MemberRequest with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -10666,6 +10867,7 @@ class MenuTab(LandaxModel):
 class MenuTabWithRelations(MenuTab):
     """MenuTab with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -10790,6 +10992,7 @@ class ModuleSectionMeta(LandaxModel):
 class ModuleSectionMetaWithRelations(ModuleSectionMeta):
     """ModuleSectionMeta with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     ProjectType: _ProjectType | None = None
     ContractType: _ContractType | None = None
     TaskType: _TaskType | None = None
@@ -10808,6 +11011,7 @@ class ModuleSectionMetaWithRelations(ModuleSectionMeta):
 class ModuleSectionWithRelations(ModuleSection):
     """ModuleSection with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Dashboard: _Dashboard | None = None
     """Dashboard"""
     Metadata: list[ModuleSectionMeta] | None = None
@@ -10819,6 +11023,7 @@ class ModuleSectionWithRelations(ModuleSection):
 class ModuleWithRelations(Module):
     """Module with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -10880,6 +11085,7 @@ class NewsArticlePermissionDto(LandaxModel):
 class NewsArticleWithRelations(NewsArticle):
     """NewsArticle with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     ResponsibleCoworker: _Coworker | None = None
     Category: NewsCategory | None = None
     Type: NewsType | None = None
@@ -10918,6 +11124,7 @@ class NewsCategoryDto(LandaxModel):
 class NewsCategoryWithRelations(NewsCategory):
     """NewsCategory with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     NewsArticles: list[NewsArticle] | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -10948,6 +11155,7 @@ class NewsTypeDto(LandaxModel):
 class NewsTypeWithRelations(NewsType):
     """NewsType with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     NewsArticles: list[NewsArticle] | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -11035,6 +11243,7 @@ class NoteMetaDto(LandaxModel):
 class NoteWithRelations(Note):
     """Note with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     ParentNote: _Note | None = None
     ContactPerson: _ContactPerson | None = None
     EquipmentBorrow: _EquipmentBorrow | None = None
@@ -11274,6 +11483,7 @@ class NotificationRuleConfigDto_Webhook(LandaxModel):
 class NotificationRuleWithRelations(NotificationRule):
     """NotificationRule with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Coworkers: list[_Coworker] | None = None
     """The Coworkers assosiated with the rule."""
     CoworkersCc: list[_Coworker] | None = None
@@ -11306,6 +11516,7 @@ class NotificationScheme(LandaxModel):
 class NotificationSchemeWithRelations(NotificationScheme):
     """NotificationScheme with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Rules: list[NotificationRule] | None = None
     """The rules of the Scheme"""
     Permission: _Permission | None = None
@@ -11405,6 +11616,7 @@ class OperationLogEntryType(LandaxModel):
 class OperationLogEntryTypeWithRelations(OperationLogEntryType):
     """OperationLogEntryType with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Surveys: list[_Survey] | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -11413,6 +11625,7 @@ class OperationLogEntryTypeWithRelations(OperationLogEntryType):
 class OperationLogEntryWithRelations(OperationLogEntry):
     """OperationLogEntry with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Operation: _Operation | None = None
     """The Operation"""
     Type: _OperationLogEntryType | None = None
@@ -11450,6 +11663,7 @@ class OperationType(LandaxModel):
 class OperationTypeWithRelations(OperationType):
     """OperationType with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -11457,6 +11671,7 @@ class OperationTypeWithRelations(OperationType):
 class OperationWithRelations(Operation):
     """Operation with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Type: OperationType | None = None
     """The type of operation."""
     ResponsibleCoworker: _Coworker | None = None
@@ -11514,6 +11729,7 @@ class OrderConfiguration(LandaxModel):
 class OrderWithRelations(Order):
     """Order with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Task: _Task | None = None
     """The task"""
     Project: _Project | None = None
@@ -11553,6 +11769,7 @@ class Owner(LandaxModel):
 class OwnerWithRelations(Owner):
     """Owner with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -11659,6 +11876,7 @@ class ParticipantConfiguration(LandaxModel):
 class ParticipantWithRelations(Participant):
     """Participant with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Coworker: _Coworker | None = None
     """The participant, if coworker"""
     Customer: _Customer | None = None
@@ -11732,6 +11950,7 @@ class PaymentType(LandaxModel):
 class PaymentTypeWithRelations(PaymentType):
     """PaymentType with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -11917,6 +12136,7 @@ class PersonGroupMember(LandaxModel):
 class PersonGroupMemberWithRelations(PersonGroupMember):
     """PersonGroupMember with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     PersonGroup: _PersonGroup | None = None
     Coworker: _Coworker | None = None
     Customer: _Customer | None = None
@@ -11947,6 +12167,7 @@ class PersonGroupType(LandaxModel):
 class PersonGroupTypeWithRelations(PersonGroupType):
     """PersonGroupType with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: PersonGroupType | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -11955,6 +12176,7 @@ class PersonGroupTypeWithRelations(PersonGroupType):
 class PersonGroupWithRelations(PersonGroup):
     """PersonGroup with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     CreatedBy: _Coworker | None = None
     ChangedByCoworker: _Coworker | None = None
     ResponsibleCoworker: _Coworker | None = None
@@ -12024,6 +12246,7 @@ class PersonTagReference10(LandaxModel):
 class PersonTagReference10WithRelations(PersonTagReference10):
     """PersonTagReference10 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: PersonTagReference10 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -12032,6 +12255,7 @@ class PersonTagReference10WithRelations(PersonTagReference10):
 class PersonTagReference1WithRelations(PersonTagReference1):
     """PersonTagReference1 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -12059,6 +12283,7 @@ class PersonTagReference2(LandaxModel):
 class PersonTagReference2WithRelations(PersonTagReference2):
     """PersonTagReference2 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -12086,6 +12311,7 @@ class PersonTagReference3(LandaxModel):
 class PersonTagReference3WithRelations(PersonTagReference3):
     """PersonTagReference3 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -12113,6 +12339,7 @@ class PersonTagReference4(LandaxModel):
 class PersonTagReference4WithRelations(PersonTagReference4):
     """PersonTagReference4 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -12140,6 +12367,7 @@ class PersonTagReference5(LandaxModel):
 class PersonTagReference5WithRelations(PersonTagReference5):
     """PersonTagReference5 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -12169,6 +12397,7 @@ class PersonTagReference6(LandaxModel):
 class PersonTagReference6WithRelations(PersonTagReference6):
     """PersonTagReference6 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: PersonTagReference6 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -12199,6 +12428,7 @@ class PersonTagReference7(LandaxModel):
 class PersonTagReference7WithRelations(PersonTagReference7):
     """PersonTagReference7 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: PersonTagReference7 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -12229,6 +12459,7 @@ class PersonTagReference8(LandaxModel):
 class PersonTagReference8WithRelations(PersonTagReference8):
     """PersonTagReference8 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: PersonTagReference8 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -12259,6 +12490,7 @@ class PersonTagReference9(LandaxModel):
 class PersonTagReference9WithRelations(PersonTagReference9):
     """PersonTagReference9 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: PersonTagReference9 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -12279,6 +12511,7 @@ class PersonTitle(LandaxModel):
 class PersonTitleWithRelations(PersonTitle):
     """PersonTitle with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -12305,6 +12538,7 @@ class PluginWarningMessage(LandaxModel):
 class PluginWarningMessageWithRelations(PluginWarningMessage):
     """PluginWarningMessage with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -12329,6 +12563,7 @@ class PreferenceSetConfigDto(LandaxModel):
 class PreferenceSetWithRelations(PreferenceSet):
     """PreferenceSet with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -12407,6 +12642,7 @@ class PrerequisityDefinition(LandaxModel):
 class PrerequisityDefinitionWithRelations(PrerequisityDefinition):
     """PrerequisityDefinition with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Prerequisity: _Prerequisity | None = None
     Hazard: HaccpHazard | None = None
     HazardType: HaccpHazardType | None = None
@@ -12431,6 +12667,7 @@ class PrerequisityDefinitionWithRelations(PrerequisityDefinition):
 class PrerequisityWithRelations(Prerequisity):
     """Prerequisity with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Department: _Department | None = None
     Location: _Location | None = None
     RegisteredByCoworker: _Coworker | None = None
@@ -12502,6 +12739,7 @@ class ProcessCategory(LandaxModel):
 class ProcessCategoryWithRelations(ProcessCategory):
     """ProcessCategory with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Processes: list[_Process] | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -12522,6 +12760,7 @@ class ProcessConfiguration(LandaxModel):
 class ProcessWithRelations(Process):
     """Process with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     ParentProcess: _Process | None = None
     Children: list[_Process] | None = None
     Flowchart: _FlowchartObject | None = None
@@ -12698,6 +12937,7 @@ class ProductAdditive(LandaxModel):
 class ProductAdditiveWithRelations(ProductAdditive):
     """ProductAdditive with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -12722,6 +12962,7 @@ class ProductCategory(LandaxModel):
 class ProductCategoryWithRelations(ProductCategory):
     """ProductCategory with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -12753,6 +12994,7 @@ class ProductComponent(LandaxModel):
 class ProductComponentWithRelations(ProductComponent):
     """ProductComponent with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     RegisteredByCoworker: _Coworker | None = None
     ChangedByCoworker: _Coworker | None = None
     ParentProduct: _Product | None = None
@@ -12881,6 +13123,7 @@ class ProductLinkType(LandaxModel):
 class ProductLinkTypeWithRelations(ProductLinkType):
     """ProductLinkType with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Links: list[_ProductLink] | None = None
     """The links of this type"""
     RegisteredByCoworker: _Coworker | None = None
@@ -12894,6 +13137,7 @@ class ProductLinkTypeWithRelations(ProductLinkType):
 class ProductLinkWithRelations(ProductLink):
     """ProductLink with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Supplier: _Supplier | None = None
     ResponsibleCoworker: _Coworker | None = None
     ChangedByCoworker: _Coworker | None = None
@@ -13046,6 +13290,7 @@ class ProductNutrient(LandaxModel):
 class ProductNutrientWithRelations(ProductNutrient):
     """ProductNutrient with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Product: _Product | None = None
     ChangedByCoworker: _Coworker | None = None
     Permission: _Permission | None = None
@@ -13078,6 +13323,7 @@ class ProductStatus(LandaxModel):
 class ProductStatusWithRelations(ProductStatus):
     """ProductStatus with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     RegisteredByCoworker: _Coworker | None = None
     """The Coworker who registered this status"""
     ChangedByCoworker: _Coworker | None = None
@@ -13113,6 +13359,7 @@ class ProductSupplier(LandaxModel):
 class ProductSupplierWithRelations(ProductSupplier):
     """ProductSupplier with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Product: _Product | None = None
     Supplier: _Supplier | None = None
     RegisteredByCoworker: _Coworker | None = None
@@ -13149,6 +13396,7 @@ class ProductSupplyChain(LandaxModel):
 class ProductSupplyChainWithRelations(ProductSupplyChain):
     """ProductSupplyChain with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Product: _Product | None = None
     Producer: _Supplier | None = None
     Supplier: _Supplier | None = None
@@ -13201,6 +13449,7 @@ class ProductTagReference10(LandaxModel):
 class ProductTagReference10WithRelations(ProductTagReference10):
     """ProductTagReference10 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: ProductTagReference10 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -13209,6 +13458,7 @@ class ProductTagReference10WithRelations(ProductTagReference10):
 class ProductTagReference1WithRelations(ProductTagReference1):
     """ProductTagReference1 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: ProductTagReference1 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -13235,6 +13485,7 @@ class ProductTagReference2(LandaxModel):
 class ProductTagReference2WithRelations(ProductTagReference2):
     """ProductTagReference2 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: ProductTagReference2 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -13261,6 +13512,7 @@ class ProductTagReference3(LandaxModel):
 class ProductTagReference3WithRelations(ProductTagReference3):
     """ProductTagReference3 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: ProductTagReference3 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -13287,6 +13539,7 @@ class ProductTagReference4(LandaxModel):
 class ProductTagReference4WithRelations(ProductTagReference4):
     """ProductTagReference4 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: ProductTagReference4 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -13313,6 +13566,7 @@ class ProductTagReference5(LandaxModel):
 class ProductTagReference5WithRelations(ProductTagReference5):
     """ProductTagReference5 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: ProductTagReference5 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -13339,6 +13593,7 @@ class ProductTagReference6(LandaxModel):
 class ProductTagReference6WithRelations(ProductTagReference6):
     """ProductTagReference6 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: ProductTagReference6 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -13365,6 +13620,7 @@ class ProductTagReference7(LandaxModel):
 class ProductTagReference7WithRelations(ProductTagReference7):
     """ProductTagReference7 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: ProductTagReference7 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -13391,6 +13647,7 @@ class ProductTagReference8(LandaxModel):
 class ProductTagReference8WithRelations(ProductTagReference8):
     """ProductTagReference8 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: ProductTagReference8 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -13417,6 +13674,7 @@ class ProductTagReference9(LandaxModel):
 class ProductTagReference9WithRelations(ProductTagReference9):
     """ProductTagReference9 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: ProductTagReference9 | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -13444,6 +13702,7 @@ class ProductTypeConfigDto(LandaxModel):
 class ProductTypeWithRelations(ProductType):
     """ProductType with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -13451,6 +13710,7 @@ class ProductTypeWithRelations(ProductType):
 class ProductWithRelations(Product):
     """Product with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Locations: list[_Location] | None = None
     Equipment: list[_Equipment] | None = None
     EquipmentGroup: _EquipmentGroup | None = None
@@ -13673,6 +13933,7 @@ class ProjectCategory(LandaxModel):
 class ProjectCategoryWithRelations(ProjectCategory):
     """ProjectCategory with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -13754,6 +14015,7 @@ class ProjectDependency(LandaxModel):
 class ProjectDependencyWithRelations(ProjectDependency):
     """ProjectDependency with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     FromProject: _Project | None = None
     ToProject: _Project | None = None
     FromTask: _Task | None = None
@@ -13794,6 +14056,7 @@ class ProjectStatusConfigDto(LandaxModel):
 class ProjectStatusWithRelations(ProjectStatus):
     """ProjectStatus with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -13831,6 +14094,7 @@ class ProjectTagReference10(LandaxModel):
 class ProjectTagReference10WithRelations(ProjectTagReference10):
     """ProjectTagReference10 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -13853,6 +14117,7 @@ class ProjectTagReference11(LandaxModel):
 class ProjectTagReference11WithRelations(ProjectTagReference11):
     """ProjectTagReference11 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -13875,6 +14140,7 @@ class ProjectTagReference12(LandaxModel):
 class ProjectTagReference12WithRelations(ProjectTagReference12):
     """ProjectTagReference12 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -13897,6 +14163,7 @@ class ProjectTagReference13(LandaxModel):
 class ProjectTagReference13WithRelations(ProjectTagReference13):
     """ProjectTagReference13 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -13919,6 +14186,7 @@ class ProjectTagReference14(LandaxModel):
 class ProjectTagReference14WithRelations(ProjectTagReference14):
     """ProjectTagReference14 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -13941,6 +14209,7 @@ class ProjectTagReference15(LandaxModel):
 class ProjectTagReference15WithRelations(ProjectTagReference15):
     """ProjectTagReference15 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -13948,6 +14217,7 @@ class ProjectTagReference15WithRelations(ProjectTagReference15):
 class ProjectTagReference1WithRelations(ProjectTagReference1):
     """ProjectTagReference1 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -13970,6 +14240,7 @@ class ProjectTagReference2(LandaxModel):
 class ProjectTagReference2WithRelations(ProjectTagReference2):
     """ProjectTagReference2 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -13992,6 +14263,7 @@ class ProjectTagReference3(LandaxModel):
 class ProjectTagReference3WithRelations(ProjectTagReference3):
     """ProjectTagReference3 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -14014,6 +14286,7 @@ class ProjectTagReference4(LandaxModel):
 class ProjectTagReference4WithRelations(ProjectTagReference4):
     """ProjectTagReference4 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -14036,6 +14309,7 @@ class ProjectTagReference5(LandaxModel):
 class ProjectTagReference5WithRelations(ProjectTagReference5):
     """ProjectTagReference5 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -14058,6 +14332,7 @@ class ProjectTagReference6(LandaxModel):
 class ProjectTagReference6WithRelations(ProjectTagReference6):
     """ProjectTagReference6 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -14080,6 +14355,7 @@ class ProjectTagReference7(LandaxModel):
 class ProjectTagReference7WithRelations(ProjectTagReference7):
     """ProjectTagReference7 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -14102,6 +14378,7 @@ class ProjectTagReference8(LandaxModel):
 class ProjectTagReference8WithRelations(ProjectTagReference8):
     """ProjectTagReference8 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -14124,6 +14401,7 @@ class ProjectTagReference9(LandaxModel):
 class ProjectTagReference9WithRelations(ProjectTagReference9):
     """ProjectTagReference9 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -14162,6 +14440,7 @@ class ProjectTypeConfigDto(LandaxModel):
 class ProjectTypeWithRelations(ProjectType):
     """ProjectType with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     ParentType: _ProjectType | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -14170,6 +14449,7 @@ class ProjectTypeWithRelations(ProjectType):
 class ProjectWithRelations(Project):
     """Project with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Locations: list[_Location] | None = None
     ContactPerson: _ContactPerson | None = None
     TagReference1: ProjectTagReference1 | None = None
@@ -14267,6 +14547,7 @@ class Region(LandaxModel):
 class RegionWithRelations(Region):
     """Region with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -14311,6 +14592,7 @@ class RelationType(LandaxModel):
 class RelationTypeWithRelations(RelationType):
     """RelationType with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -14318,6 +14600,7 @@ class RelationTypeWithRelations(RelationType):
 class RelationWithRelations(Relation):
     """Relation with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     LinkedBy: _Coworker | None = None
     Type: RelationType | None = None
     Permission: _Permission | None = None
@@ -14422,6 +14705,7 @@ class ReportInstance(LandaxModel):
 class ReportInstanceWithRelations(ReportInstance):
     """ReportInstance with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Report: _Report | None = None
     """The report"""
     DataFilter: _DataFilter | None = None
@@ -14461,6 +14745,7 @@ class ReportView(LandaxModel):
 class ReportViewWithRelations(ReportView):
     """ReportView with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Instances: list[ReportInstance] | None = None
     """Instances"""
     Permission: _Permission | None = None
@@ -14470,6 +14755,7 @@ class ReportViewWithRelations(ReportView):
 class ReportWithRelations(Report):
     """Report with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     DataFilters: list[_DataFilter] | None = None
     """Data filters on this report"""
     Instances: list[ReportInstance] | None = None
@@ -14635,6 +14921,7 @@ class RiskAssessment(LandaxModel):
 class RiskAssessmentWithRelations(RiskAssessment):
     """RiskAssessment with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Project: _Project | None = None
     Task: _Task | None = None
     Location: _Location | None = None
@@ -14708,6 +14995,7 @@ class RiskConsequenceLink(LandaxModel):
 class RiskConsequenceLinkWithRelations(RiskConsequenceLink):
     """RiskConsequenceLink with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     ConsequenceSet: RiskConsequenceSet | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -14735,6 +15023,7 @@ class RiskConsequenceSet(LandaxModel):
 class RiskConsequenceSetWithRelations(RiskConsequenceSet):
     """RiskConsequenceSet with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -14752,6 +15041,7 @@ class RiskConsequenceValueDto(LandaxModel):
 class RiskConsequenceWithRelations(RiskConsequence):
     """RiskConsequence with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     ConsequenceSet: RiskConsequenceSet | None = None
     Risk: _Risk | None = None
     Permission: _Permission | None = None
@@ -14882,6 +15172,7 @@ class RiskLinkDto(LandaxModel):
 class RiskLinkWithRelations(RiskLink):
     """RiskLink with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Project: _Project | None = None
     Location: _Location | None = None
     Equipment: _Equipment | None = None
@@ -14920,6 +15211,7 @@ class RiskMultiplicationRange(LandaxModel):
 class RiskMultiplicationRangeWithRelations(RiskMultiplicationRange):
     """RiskMultiplicationRange with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Type: RiskType | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -14943,6 +15235,7 @@ class RiskPlace(LandaxModel):
 class RiskPlaceWithRelations(RiskPlace):
     """RiskPlace with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: RiskPlace | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -14968,6 +15261,7 @@ class RiskProbabilitySet(LandaxModel):
 class RiskProbabilitySetWithRelations(RiskProbabilitySet):
     """RiskProbabilitySet with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -15016,6 +15310,7 @@ class RiskResponse(LandaxModel):
 class RiskResponseWithRelations(RiskResponse):
     """RiskResponse with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Risk: _Risk | None = None
     """The Risk this response is connected to"""
     Consequences: list[RiskConsequence] | None = None
@@ -15064,6 +15359,7 @@ class RiskTagReference10(LandaxModel):
 class RiskTagReference10WithRelations(RiskTagReference10):
     """RiskTagReference10 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -15071,6 +15367,7 @@ class RiskTagReference10WithRelations(RiskTagReference10):
 class RiskTagReference1WithRelations(RiskTagReference1):
     """RiskTagReference1 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -15093,6 +15390,7 @@ class RiskTagReference2(LandaxModel):
 class RiskTagReference2WithRelations(RiskTagReference2):
     """RiskTagReference2 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -15115,6 +15413,7 @@ class RiskTagReference3(LandaxModel):
 class RiskTagReference3WithRelations(RiskTagReference3):
     """RiskTagReference3 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -15137,6 +15436,7 @@ class RiskTagReference4(LandaxModel):
 class RiskTagReference4WithRelations(RiskTagReference4):
     """RiskTagReference4 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -15159,6 +15459,7 @@ class RiskTagReference5(LandaxModel):
 class RiskTagReference5WithRelations(RiskTagReference5):
     """RiskTagReference5 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -15181,6 +15482,7 @@ class RiskTagReference6(LandaxModel):
 class RiskTagReference6WithRelations(RiskTagReference6):
     """RiskTagReference6 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -15203,6 +15505,7 @@ class RiskTagReference7(LandaxModel):
 class RiskTagReference7WithRelations(RiskTagReference7):
     """RiskTagReference7 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -15225,6 +15528,7 @@ class RiskTagReference8(LandaxModel):
 class RiskTagReference8WithRelations(RiskTagReference8):
     """RiskTagReference8 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -15247,6 +15551,7 @@ class RiskTagReference9(LandaxModel):
 class RiskTagReference9WithRelations(RiskTagReference9):
     """RiskTagReference9 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -15278,6 +15583,7 @@ class RiskThreatConfigDto(LandaxModel):
 class RiskThreatWithRelations(RiskThreat):
     """RiskThreat with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     JsaTypes: list[_JsaType] | None = None
     """Threats of the jsa."""
     Permission: _Permission | None = None
@@ -15352,6 +15658,7 @@ class RiskTypeConfigDto(LandaxModel):
 class RiskTypeWithRelations(RiskType):
     """RiskType with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     TaskType: _TaskType | None = None
     ProbabilitySet: RiskProbabilitySet | None = None
     ConsequenceSets: list[RiskConsequenceSet] | None = None
@@ -15406,6 +15713,7 @@ class RiskValueSet(LandaxModel):
 class RiskValueSetWithRelations(RiskValueSet):
     """RiskValueSet with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Values: list[_RiskValue] | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -15414,6 +15722,7 @@ class RiskValueSetWithRelations(RiskValueSet):
 class RiskValueWithRelations(RiskValue):
     """RiskValue with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     ValueSet: RiskValueSet | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -15422,6 +15731,7 @@ class RiskValueWithRelations(RiskValue):
 class RiskWithRelations(Risk):
     """Risk with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Type: RiskType | None = None
     ChangedByCoworker: _Coworker | None = None
     CreatedBy: _Coworker | None = None
@@ -15654,6 +15964,7 @@ class SigningRequest(LandaxModel):
 class SigningRequestWithRelations(SigningRequest):
     """SigningRequest with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Document: _Document | None = None
     """The document requested for signing"""
     DocumentVersion: _DocumentVersion | None = None
@@ -15733,6 +16044,7 @@ class SigningRowConfigDto(LandaxModel):
 class SigningRowWithRelations(SigningRow):
     """SigningRow with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     SigningRequest: _SigningRequest | None = None
     """The signing request the row belongs to"""
     Coworker: _Coworker | None = None
@@ -15807,6 +16119,7 @@ class SpecificationType(LandaxModel):
 class SpecificationTypeWithRelations(SpecificationType):
     """SpecificationType with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -15814,6 +16127,7 @@ class SpecificationTypeWithRelations(SpecificationType):
 class SpecificationWithRelations(Specification):
     """Specification with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Type: SpecificationType | None = None
     Permission: _Permission | None = None
     """Permission"""
@@ -15995,6 +16309,7 @@ class SupplierCategory(LandaxModel):
 class SupplierCategoryWithRelations(SupplierCategory):
     """SupplierCategory with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -16017,6 +16332,7 @@ class SupplierConfiguration(LandaxModel):
 class SupplierWithRelations(Supplier):
     """Supplier with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Functions: list[_CoworkerFunction] | None = None
     """Functions on this person, derived from FunctionLinks"""
     ResponsibleCoworker: _Coworker | None = None
@@ -16161,6 +16477,7 @@ class SurveyAlternative(LandaxModel):
 class SurveyAlternativeWithRelations(SurveyAlternative):
     """SurveyAlternative with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Question: _SurveyQuestion | None = None
     """The question"""
     Permission: _Permission | None = None
@@ -16228,6 +16545,7 @@ class SurveyAnswerAlternative(LandaxModel):
 class SurveyAnswerAlternativeWithRelations(SurveyAnswerAlternative):
     """SurveyAnswerAlternative with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Alternative: SurveyAlternative | None = None
     """Alternative"""
     Answer: _SurveyAnswer | None = None
@@ -16246,6 +16564,7 @@ class SurveyAnswerConfigDto(LandaxModel):
 class SurveyAnswerWithRelations(SurveyAnswer):
     """SurveyAnswer with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     SignatureFile: _File | None = None
     RegisteredByCoworker: _Coworker | None = None
     ChangedByCoworker: _Coworker | None = None
@@ -16287,6 +16606,7 @@ class SurveyCategory(LandaxModel):
 class SurveyCategoryWithRelations(SurveyCategory):
     """SurveyCategory with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Surveys: list[_Survey] | None = None
     """The survey definitions on this category"""
     Permission: _Permission | None = None
@@ -16465,6 +16785,7 @@ class SurveyLink(LandaxModel):
 class SurveyLinkWithRelations(SurveyLink):
     """SurveyLink with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Absense: _Absense | None = None
     """The linked Absense"""
     AuditObject: _AuditObject | None = None
@@ -16668,6 +16989,7 @@ class SurveyQuestionValidationDto(LandaxModel):
 class SurveyQuestionWithRelations(SurveyQuestion):
     """SurveyQuestion with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     RegisteredByCoworker: _Coworker | None = None
     ChangedByCoworker: _Coworker | None = None
     Definition: _SurveyDefinition | None = None
@@ -16964,6 +17286,7 @@ class SurveyResultGroup(LandaxModel):
 class SurveyResultGroupWithRelations(SurveyResultGroup):
     """SurveyResultGroup with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     ResponsibleCoworker: _Coworker | None = None
     Coworker: _Coworker | None = None
     ChangedByCoworker: _Coworker | None = None
@@ -16976,6 +17299,7 @@ class SurveyResultGroupWithRelations(SurveyResultGroup):
 class SurveyResultWithRelations(SurveyResult):
     """SurveyResult with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     SigningRow: _SigningRow | None = None
     Jsa: _Jsa | None = None
     """The jsa for this survey result"""
@@ -17212,6 +17536,7 @@ class TagTypeGroup(LandaxModel):
 class TagTypeGroupWithRelations(TagTypeGroup):
     """TagTypeGroup with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -17219,6 +17544,7 @@ class TagTypeGroupWithRelations(TagTypeGroup):
 class TagTypeWithRelations(TagType):
     """TagType with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Group: TagTypeGroup | None = None
     """The TagTypeGroup for this TagType"""
     IncidentTypes: list[_IncidentType] | None = None
@@ -17239,6 +17565,7 @@ class TagTypeWithRelations(TagType):
 class TagWithRelations(Tag):
     """Tag with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Type: TagType | None = None
     """The type (name) of the tag"""
     Coworker: _Coworker | None = None
@@ -17504,6 +17831,7 @@ class TaskCategory(LandaxModel):
 class TaskCategoryWithRelations(TaskCategory):
     """TaskCategory with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Parent: TaskCategory | None = None
     Tasks: list[_Task] | None = None
     TaskTypes: list[_TaskType] | None = None
@@ -17592,6 +17920,7 @@ class TaskPriority(LandaxModel):
 class TaskPriorityWithRelations(TaskPriority):
     """TaskPriority with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -17628,6 +17957,7 @@ class TaskStatusConfigDto(LandaxModel):
 class TaskStatusWithRelations(TaskStatus):
     """TaskStatus with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     TaskTypes: list[_TaskType] | None = None
     Tasks: list[_Task] | None = None
     Permission: _Permission | None = None
@@ -17667,6 +17997,7 @@ class TaskTagReference10(LandaxModel):
 class TaskTagReference10WithRelations(TaskTagReference10):
     """TaskTagReference10 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -17674,6 +18005,7 @@ class TaskTagReference10WithRelations(TaskTagReference10):
 class TaskTagReference1WithRelations(TaskTagReference1):
     """TaskTagReference1 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -17696,6 +18028,7 @@ class TaskTagReference2(LandaxModel):
 class TaskTagReference2WithRelations(TaskTagReference2):
     """TaskTagReference2 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -17718,6 +18051,7 @@ class TaskTagReference3(LandaxModel):
 class TaskTagReference3WithRelations(TaskTagReference3):
     """TaskTagReference3 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -17740,6 +18074,7 @@ class TaskTagReference4(LandaxModel):
 class TaskTagReference4WithRelations(TaskTagReference4):
     """TaskTagReference4 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -17762,6 +18097,7 @@ class TaskTagReference5(LandaxModel):
 class TaskTagReference5WithRelations(TaskTagReference5):
     """TaskTagReference5 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -17784,6 +18120,7 @@ class TaskTagReference6(LandaxModel):
 class TaskTagReference6WithRelations(TaskTagReference6):
     """TaskTagReference6 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -17806,6 +18143,7 @@ class TaskTagReference7(LandaxModel):
 class TaskTagReference7WithRelations(TaskTagReference7):
     """TaskTagReference7 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -17828,6 +18166,7 @@ class TaskTagReference8(LandaxModel):
 class TaskTagReference8WithRelations(TaskTagReference8):
     """TaskTagReference8 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -17850,6 +18189,7 @@ class TaskTagReference9(LandaxModel):
 class TaskTagReference9WithRelations(TaskTagReference9):
     """TaskTagReference9 with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -17908,6 +18248,7 @@ class TaskTypeConfigDto(LandaxModel):
 class TaskTypeWithRelations(TaskType):
     """TaskType with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     DefaultStatus: TaskStatus | None = None
     TaskStatuses: list[TaskStatus] | None = None
     TaskCategories: list[TaskCategory] | None = None
@@ -17920,6 +18261,7 @@ class TaskTypeWithRelations(TaskType):
 class TaskWithRelations(Task):
     """Task with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     ClosedByCoworker: _Coworker | None = None
     ChangedByCoworker: _Coworker | None = None
     Priority: TaskPriority | None = None
@@ -18032,6 +18374,7 @@ class Template(LandaxModel):
 class TemplateWithRelations(Template):
     """Template with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     RegisteredByCoworker: _Coworker | None = None
     ChangedByCoworker: _Coworker | None = None
     Document: _Document | None = None
@@ -18071,6 +18414,7 @@ class Trade(LandaxModel):
 class TradeWithRelations(Trade):
     """Trade with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -18212,6 +18556,7 @@ class VacationPersonData(LandaxModel):
 class VacationPersonDataWithRelations(VacationPersonData):
     """VacationPersonData with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Coworker: _Coworker | None = None
     """Coworker"""
     TransferApprovedByCoworker: _Coworker | None = None
@@ -18227,6 +18572,7 @@ class VacationPersonDataWithRelations(VacationPersonData):
 class VacationWithRelations(Vacation):
     """Vacation with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Coworker: _Coworker | None = None
     ApproverCoworker: _Coworker | None = None
     Permission: _Permission | None = None
@@ -18326,6 +18672,7 @@ class VisualMapObject(LandaxModel):
 class VisualMapObjectWithRelations(VisualMapObject):
     """VisualMapObject with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     ForObject: _VisualMapObject | None = None
     """The object this object is a helper for."""
     Map: _VisualMap | None = None
@@ -18345,6 +18692,7 @@ class VisualMapObjectWithRelations(VisualMapObject):
 class VisualMapWithRelations(VisualMap):
     """VisualMap with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     OriginalMap: _VisualMap | None = None
     """The main map"""
     Location: _Location | None = None
@@ -18401,6 +18749,7 @@ class WorkActivityConfigDto(LandaxModel):
 class WorkActivityWithRelations(WorkActivity):
     """WorkActivity with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -18423,6 +18772,7 @@ class WorkPosition(LandaxModel):
 class WorkPositionWithRelations(WorkPosition):
     """WorkPosition with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 
@@ -18447,6 +18797,7 @@ class iCalData(LandaxModel):
 class iCalDataWithRelations(iCalData):
     """iCalData with relations"""
 
+    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]
     Permission: _Permission | None = None
     """Permission"""
 

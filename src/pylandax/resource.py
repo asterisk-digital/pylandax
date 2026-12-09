@@ -22,16 +22,19 @@ def _join(value: Fields | None) -> str | None:
 
 def query(
     *,
-    where: str | None = None,
+    filter: str | None = None,
     select: Fields | None = None,
     expand: Fields | None = None,
     order_by: str | None = None,
     top: int | None = None,
     skip: int | None = None,
+    with_id: bool = False,
     **extra: Any,
 ) -> dict[str, Any]:
+    if with_id and select is not None:
+        select = _with_id(select)
     params = {
-        "filter": where,
+        "filter": filter,
         "select": _join(select),
         "expand": _join(expand),
         "orderBy": order_by,
@@ -40,6 +43,18 @@ def query(
         **extra,
     }
     return {k: v for k, v in params.items() if v is not None}
+
+
+def _with_id(select: Fields) -> builtins.list[str]:
+    fields = [
+        f.strip() for f in (select.split(",") if isinstance(select, str) else select)
+    ]
+    return fields if "Id" in fields or "*" in fields else ["Id", *fields]
+
+
+def _has_id(model: type[LandaxModel] | None) -> bool:
+    field = model.model_fields.get("Id") if model else None
+    return field is not None and field.is_required()
 
 
 def _model_for(data_model: str | None) -> type[LandaxModel] | None:
@@ -73,7 +88,7 @@ class Resource[M: LandaxModel, R: LandaxModel]:
     def iter(
         self,
         *,
-        where: str | None = None,
+        filter: str | None = None,
         select: Fields | None = None,
         expand: Fields | None = None,
         order_by: str | None = None,
@@ -82,12 +97,13 @@ class Resource[M: LandaxModel, R: LandaxModel]:
     ) -> Iterator[R]:
         """Yield matching records, fetching pages as needed. Stops after `top` records."""
         params = query(
-            where=where,
+            filter=filter,
             select=select,
             expand=expand,
             order_by=order_by,
             top=top,
             skip=skip,
+            with_id=_has_id(self.read_model),
         )
         for row in self._rows(self.path, params, limit=top):
             yield self.read_model.model_validate(row)
@@ -95,17 +111,17 @@ class Resource[M: LandaxModel, R: LandaxModel]:
     def list(
         self,
         *,
-        where: str | None = None,
+        filter: str | None = None,
         select: Fields | None = None,
         expand: Fields | None = None,
         order_by: str | None = None,
         top: int | None = None,
         skip: int | None = None,
     ) -> builtins.list[R]:
-        """All matching records, e.g. `client.incidents.list(where="IsClosed eq false", select=["Id", "Subject"])`."""
+        """All matching records, e.g. `client.incidents.list(filter="IsClosed eq false", select=["Id", "Subject"])`."""
         return list(
             self.iter(
-                where=where,
+                filter=filter,
                 select=select,
                 expand=expand,
                 order_by=order_by,
@@ -117,20 +133,20 @@ class Resource[M: LandaxModel, R: LandaxModel]:
     def first(
         self,
         *,
-        where: str | None = None,
+        filter: str | None = None,
         select: Fields | None = None,
         expand: Fields | None = None,
         order_by: str | None = None,
     ) -> R | None:
         return next(
             self.iter(
-                where=where, select=select, expand=expand, order_by=order_by, top=1
+                filter=filter, select=select, expand=expand, order_by=order_by, top=1
             ),
             None,
         )
 
-    def count(self, *, where: str | None = None) -> int:
-        params = query(where=where, select="Id", top=1, inlineCount="allpages")
+    def count(self, *, filter: str | None = None) -> int:
+        params = query(filter=filter, select="Id", top=1, inlineCount="allpages")
         return self.client.request("GET", self.path, params=params).json()["count"]
 
     def get(
@@ -145,25 +161,27 @@ class Resource[M: LandaxModel, R: LandaxModel]:
             response = self.client.request(
                 "GET",
                 f"{self.path}({entity_id})",
-                params=query(select=select, expand=expand),
+                params=query(
+                    select=select, expand=expand, with_id=_has_id(self.read_model)
+                ),
             )
         except LandaxNotFoundError:
             return None
         return self.read_model.model_validate(response.json())
 
-    def create(self, item: M | Mapping[str, Any]) -> M:
+    def create(self, item: M | Mapping[str, Any]) -> R:
         """Create a record from a model or a dict of fields; returns the stored record."""
         response = self.client.request("POST", self.path, json=_dump(item))
-        return self.model.model_validate(response.json())
+        return self.read_model.model_validate(response.json())
 
-    def update(self, entity_id: int, changes: M | Mapping[str, Any]) -> M | None:
+    def update(self, entity_id: int, changes: M | Mapping[str, Any]) -> R | None:
         """Update a record. Only fields set on the model (or present in the dict) are sent."""
         response = self.client.request(
             "PUT", f"{self.path}({entity_id})", json=_dump(changes)
         )
         if response.status_code == 204 or not response.content:
             return None
-        return self.model.model_validate(response.json())
+        return self.read_model.model_validate(response.json())
 
     def delete(self, entity_id: int) -> None:
         self.client.request("DELETE", f"{self.path}({entity_id})")
@@ -174,7 +192,7 @@ class Resource[M: LandaxModel, R: LandaxModel]:
         entity_id: int,
         relation: str,
         *,
-        where: str | None = None,
+        filter: str | None = None,
         of: type[T],
         select: Fields | None = None,
         expand: Fields | None = None,
@@ -188,7 +206,7 @@ class Resource[M: LandaxModel, R: LandaxModel]:
         entity_id: int,
         relation: str,
         *,
-        where: str | None = None,
+        filter: str | None = None,
         of: None = None,
         select: Fields | None = None,
         expand: Fields | None = None,
@@ -201,7 +219,7 @@ class Resource[M: LandaxModel, R: LandaxModel]:
         entity_id: int,
         relation: str,
         *,
-        where: str | None = None,
+        filter: str | None = None,
         of: type[LandaxModel] | None = None,
         select: Fields | None = None,
         expand: Fields | None = None,
@@ -213,7 +231,12 @@ class Resource[M: LandaxModel, R: LandaxModel]:
         Without `of`, records are typed from the model name Landax reports.
         """
         params = query(
-            where=where, select=select, expand=expand, order_by=order_by, top=top
+            filter=filter,
+            select=select,
+            expand=expand,
+            order_by=order_by,
+            top=top,
+            with_id=of is None or _has_id(of),
         )
         path = f"{self.path}({entity_id})/{relation}"
         return list(self._rows(path, params, limit=top, model=of, typed=of is None))

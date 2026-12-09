@@ -54,6 +54,14 @@ class Generator:
                 return part["$ref"].rsplit("/", 1)[-1]
         return None
 
+    def guarantees_id(self, name: str) -> bool:
+        base = name.removesuffix("WithRelations")
+        return (
+            base != name
+            and base in self.schemas
+            and "Id" in self.own_props(self.schemas[base])
+        )
+
     def ref(self, name: str) -> str:
         # A field named like its type would shadow the class inside the model body.
         return f"_{name}" if name in self.field_names else name
@@ -141,6 +149,11 @@ class Generator:
             out.append(f"\n\nclass {name}({parent}):\n")
             out.append(doc(schema.get("description") or schema.get("title"), "    "))
             props = self.own_props(schema)
+            if self.guarantees_id(name):
+                # Resource always selects Id, so records read from Landax have it.
+                out.append(
+                    "    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]\n"
+                )
             for field, d in props.items():
                 ann = TYPE_OVERRIDES.get((name, field)) or self.annotation(d)
                 out.append(f"    {field}: {ann} | None = None\n")

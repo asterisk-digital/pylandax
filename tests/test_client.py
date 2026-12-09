@@ -76,7 +76,7 @@ def test_errors_carry_landax_code_and_request_id(mocked, client):
     }
     mocked.get(f"{API}/Incidents", status=400, json=error)
     with pytest.raises(pylandax.LandaxError) as info:
-        client.incidents.list(where="Subject eqq 'x'")
+        client.incidents.list(filter="Subject eqq 'x'")
     assert (info.value.status_code, info.value.code, info.value.request_id) == (
         400,
         "PARSE_ERR",
@@ -98,7 +98,7 @@ def test_list_sends_query_and_returns_typed_records(mocked, client):
         },
     )
     rows = client.incidents.list(
-        where="IsClosed eq false",
+        filter="IsClosed eq false",
         select=["Id", "Status"],
         expand="Status",
         order_by="Id desc",
@@ -137,10 +137,10 @@ def test_list_reads_every_page(mocked, client):
 
 def test_count_and_first(mocked, client):
     mocked.get(f"{API}/Incidents", json={"count": 42, "value": [{"Id": 1}]})
-    assert client.incidents.count(where="IsClosed eq false") == 42
+    assert client.incidents.count(filter="IsClosed eq false") == 42
     assert params(mocked.calls[1])["inlineCount"] == "allpages"
     mocked.get(f"{API}/Incidents", json={"value": []})
-    assert client.incidents.first(where="Id eq 0") is None
+    assert client.incidents.first(filter="Id eq 0") is None
 
 
 def test_create_sends_only_set_fields(mocked, client):
@@ -219,3 +219,16 @@ def test_query_arguments_are_keyword_only(client):
 def test_linked_documents_only_where_landax_supports_them(client):
     assert hasattr(client.incidents, "linked_documents")
     assert not hasattr(client.tags, "linked_documents")
+
+
+def test_reads_always_select_id(mocked, client):
+    mocked.get(f"{API}/Incidents", json={"value": [{"Id": 1, "Subject": "x"}]})
+    (row,) = client.incidents.list(select=["Subject"])
+    assert params(mocked.calls[1])["select"] == "Id,Subject"
+    assert row.Id == 1
+
+
+def test_select_is_left_alone_for_models_without_id(mocked, client):
+    mocked.get(f"{API}/Surveys", json={"value": [{"Name": "x"}]})
+    client.surveys.list(select="Name")
+    assert params(mocked.calls[1])["select"] == "Name"

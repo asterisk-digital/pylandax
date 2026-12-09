@@ -16,9 +16,9 @@ from pylandax.models import Incident
 
 client = pylandax.Client.from_env()  # LANDAX_URL, _USERNAME, _PASSWORD, _CLIENT_ID, _CLIENT_SECRET
 
-open_incidents = client.incidents.list(where="IsClosed eq false", select=["Id", "Subject"], top=50)
+open_incidents = client.incidents.list(filter="IsClosed eq false", select=["Subject"], top=50)
 incident = client.incidents.get(42, expand="Status")  # IncidentWithRelations | None
-total = client.incidents.count(where="IsClosed eq false")
+total = client.incidents.count(filter="IsClosed eq false")
 
 created = client.incidents.create(Incident(Subject="Equipment failure"))
 client.incidents.update(created.Id, {"IsClosed": True})
@@ -27,7 +27,7 @@ client.documents.upload_linked(Path("photo.jpg"), model=Incident, record_id=crea
 pdf = client.documents.content(10, as_pdf=True)  # None while Landax renders it
 ```
 
-Every resource is an attribute (`client.coworkers`, `client.projects`, ...). Filters use Landax's OData-style syntax. Failed requests raise `LandaxError` (or `LandaxAuthError`, `LandaxNotFoundError`); tokens refresh and rate limits retry automatically.
+Every resource is an attribute (`client.coworkers`, `client.projects`, ...) and records read from Landax always include `Id`. Filters use Landax's OData-style syntax. Failed requests raise `LandaxError` (or `LandaxAuthError`, `LandaxNotFoundError`); tokens refresh and rate limits retry automatically.
 
 ## Development
 
