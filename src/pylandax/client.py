@@ -4,7 +4,7 @@ import urllib
 
 import requests
 
-from .exceptions import LandaxAuthException
+from .exceptions import LandaxAuthException, LandaxDataException
 
 
 class Client:
@@ -83,10 +83,10 @@ class Client:
             query_params["select"] = ",".join(select)
 
         url = self._build_url(f"{self.api_url}{resource}", query_params)
-        response = self._get(url)
+        response = self._get_ok(url)
         data = response.json()["value"]
         while "nextLink" in response.json():
-            response = self._get(response.json()["nextLink"])
+            response = self._get_ok(response.json()["nextLink"])
             data = data + response.json()["value"]
 
         return data
@@ -119,6 +119,15 @@ class Client:
     def _get(self, url: str) -> requests.Response:
         """Authenticated GET to an absolute URL."""
         return requests.get(url, headers=self.headers)
+
+    def _get_ok(self, url: str) -> requests.Response:
+        """Authenticated GET that raises LandaxDataException on a non-2xx."""
+        response = self._get(url)
+        if not response.ok:
+            raise LandaxDataException(
+                f"GET {url} returned {response.status_code}: {response.text[:500]}"
+            )
+        return response
 
     def _json_headers(self) -> dict:
         headers = copy.deepcopy(self.headers)
