@@ -318,12 +318,6 @@ def test_select_star_and_explicit_id_are_left_alone(mocked, client):
     assert [params(c)["select"] for c in mocked.calls[1:]] == ["*", "Subject,Id"]
 
 
-def test_update_returns_the_stored_record(mocked, client):
-    mocked.put(f"{API}/Incidents(7)", json={"Id": 7, "IsClosed": True})
-    updated = client.incidents.update(7, Incident(IsClosed=True))
-    assert isinstance(updated, IncidentWithRelations) and updated.IsClosed is True
-
-
 def test_related_with_explicit_model(mocked, client):
     from pylandax.models import ContactPerson
 

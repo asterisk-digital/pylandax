@@ -174,14 +174,11 @@ class Resource[M: LandaxModel, R: LandaxModel]:
         response = self.client.http.request("POST", self.path, json=_dump(item))
         return self.read_model.model_validate(response.json())
 
-    def update(self, entity_id: int, changes: M | Mapping[str, Any]) -> R | None:
-        """Update a record. Only fields set on the model (or present in the dict) are sent."""
-        response = self.client.http.request(
+    def update(self, entity_id: int, changes: M | Mapping[str, Any]) -> None:
+        """Update a record. Only fields set on the model (or present in the dict) are sent; Landax keeps the rest."""
+        self.client.http.request(
             "PUT", f"{self.path}({entity_id})", json=_dump(changes)
         )
-        if response.status_code == 204 or not response.content:
-            return None
-        return self.read_model.model_validate(response.json())
 
     def delete(self, entity_id: int) -> None:
         self.client.http.request("DELETE", f"{self.path}({entity_id})")

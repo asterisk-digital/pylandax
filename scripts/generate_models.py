@@ -30,7 +30,10 @@ def doc(text: str | None, indent: str) -> str:
 
 
 def snake(name: str) -> str:
-    return re.sub(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", "_", name).lower()
+    # [a-z]{2,} keeps a plural acronym together: HaccpCCPs -> haccp_ccps.
+    return re.sub(
+        r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z]{2,})", "_", name
+    ).lower()
 
 
 class Generator:

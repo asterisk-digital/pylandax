@@ -727,7 +727,7 @@ class Resources:
         self.haccp_actions = Resource(
             client, "HaccpActions", m.HaccpAction, m.HaccpActionWithRelations
         )
-        self.haccp_cc_ps = Resource(
+        self.haccp_ccps = Resource(
             client, "HaccpCCPs", m.HaccpCCP, m.HaccpCCPWithRelations
         )
         self.haccp_consequences = Resource(
@@ -767,7 +767,7 @@ class Resources:
             m.HaccpMonitoringWithRelations,
         )
         """Model representing an HACCP monitoring."""
-        self.haccp_opr_ps = Resource(
+        self.haccp_oprps = Resource(
             client, "HaccpOPRPs", m.HaccpOPRP, m.HaccpOPRPWithRelations
         )
         self.haccp_plan_product_details = Resource(
