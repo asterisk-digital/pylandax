@@ -76,7 +76,7 @@ def test_errors_carry_landax_code_and_request_id(mocked, client):
     }
     mocked.get(f"{API}/Incidents", status=400, json=error)
     with pytest.raises(pylandax.LandaxError) as info:
-        client.incidents.list("Subject eqq 'x'")
+        client.incidents.list(where="Subject eqq 'x'")
     assert (info.value.status_code, info.value.code, info.value.request_id) == (
         400,
         "PARSE_ERR",
@@ -98,7 +98,7 @@ def test_list_sends_query_and_returns_typed_records(mocked, client):
         },
     )
     rows = client.incidents.list(
-        "IsClosed eq false",
+        where="IsClosed eq false",
         select=["Id", "Status"],
         expand="Status",
         order_by="Id desc",
@@ -137,10 +137,10 @@ def test_list_reads_every_page(mocked, client):
 
 def test_count_and_first(mocked, client):
     mocked.get(f"{API}/Incidents", json={"count": 42, "value": [{"Id": 1}]})
-    assert client.incidents.count("IsClosed eq false") == 42
+    assert client.incidents.count(where="IsClosed eq false") == 42
     assert params(mocked.calls[1])["inlineCount"] == "allpages"
     mocked.get(f"{API}/Incidents", json={"value": []})
-    assert client.incidents.first("Id eq 0") is None
+    assert client.incidents.first(where="Id eq 0") is None
 
 
 def test_create_sends_only_set_fields(mocked, client):
@@ -195,7 +195,7 @@ def test_upload_linked_sends_multipart_document(mocked, client):
         json={"value": {"DocumentId": 9, "DocumentLinkId": 10}},
     )
     result = client.documents.upload_linked(
-        b"img", "a.jpg", model="Incident", record_id=42
+        b"img", "a.jpg", model=IncidentWithRelations, record_id=42
     )
     body = mocked.calls[1].request.body
     assert (
@@ -209,3 +209,13 @@ def test_upload_linked_sends_multipart_document(mocked, client):
 def test_upload_requires_filename_for_raw_bytes(client):
     with pytest.raises(ValueError, match="filename"):
         client.documents.upload(b"data")
+
+
+def test_query_arguments_are_keyword_only(client):
+    with pytest.raises(TypeError):
+        client.incidents.list("IsClosed eq false")  # type: ignore[misc]
+
+
+def test_linked_documents_only_where_landax_supports_them(client):
+    assert hasattr(client.incidents, "linked_documents")
+    assert not hasattr(client.tags, "linked_documents")

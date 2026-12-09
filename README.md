@@ -16,14 +16,14 @@ from pylandax.models import Incident
 
 client = pylandax.Client.from_env()  # LANDAX_URL, _USERNAME, _PASSWORD, _CLIENT_ID, _CLIENT_SECRET
 
-open_incidents = client.incidents.list("IsClosed eq false", select=["Id", "Subject"], top=50)
+open_incidents = client.incidents.list(where="IsClosed eq false", select=["Id", "Subject"], top=50)
 incident = client.incidents.get(42, expand="Status")  # IncidentWithRelations | None
-total = client.incidents.count("IsClosed eq false")
+total = client.incidents.count(where="IsClosed eq false")
 
 created = client.incidents.create(Incident(Subject="Equipment failure"))
 client.incidents.update(created.Id, {"IsClosed": True})
 
-client.documents.upload_linked(Path("photo.jpg"), model="Incident", record_id=created.Id)
+client.documents.upload_linked(Path("photo.jpg"), model=Incident, record_id=created.Id)
 pdf = client.documents.content(10, as_pdf=True)  # None while Landax renders it
 ```
 

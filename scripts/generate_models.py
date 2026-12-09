@@ -157,6 +157,12 @@ class Generator:
 
     def resources(self) -> str:
         paths = self.spec["paths"]
+        linked = {
+            m.group(1)
+            for path, item in paths.items()
+            if (m := re.fullmatch(r"/(\w+)\(\{\w+\}\)/Documents", path))
+            and "get" in item
+        }
         rows = []
         for path, item in paths.items():
             root = path.strip("/")
@@ -176,7 +182,7 @@ class Generator:
             "from typing import TYPE_CHECKING, cast\n\n",
             "from . import models as m\n",
             "from .documents import DocumentsResource\n",
-            "from .resource import Resource\n\n",
+            "from .resource import LinkedDocumentsResource, Resource\n\n",
             "if TYPE_CHECKING:\n",
             "    from .client import Client\n\n\n",
             "class Resources:\n",
@@ -184,7 +190,9 @@ class Generator:
             '        client = cast("Client", self)\n',
         ]
         for attr, root, model, read in sorted(rows):
-            cls = CUSTOM_RESOURCES.get(root, "Resource")
+            cls = CUSTOM_RESOURCES.get(root) or (
+                "LinkedDocumentsResource" if root in linked else "Resource"
+            )
             out.append(
                 f'        self.{attr} = {cls}(client, "{root}", m.{model}, m.{read})\n'
             )

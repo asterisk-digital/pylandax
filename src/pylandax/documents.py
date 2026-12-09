@@ -73,12 +73,12 @@ class DocumentsResource(Resource[models.Document, models.DocumentWithRelations])
         file: FileData,
         filename: str | None = None,
         *,
-        model: str,
+        model: str | type[LandaxModel],
         record_id: int,
         folder_id: int | None = None,
         document: models.CreateDocumentWithLinkDto | Mapping[str, Any] | None = None,
     ) -> models.CreatedDocumentWithLinkDto:
-        """Upload a document linked to a record, e.g. `upload_linked(img, "a.jpg", model="Incident", record_id=42)`."""
+        """Upload a document linked to a record, e.g. `upload_linked(img, "a.jpg", model=Incident, record_id=42)`."""
         response = self.client.request(
             "POST",
             "Documents/CreateDocumentWithLink",
@@ -87,7 +87,7 @@ class DocumentsResource(Resource[models.Document, models.DocumentWithRelations])
                     None,
                     _fields(
                         document,
-                        ModelName=model,
+                        ModelName=_model_name(model),
                         RecordId=record_id,
                         LinkFolderId=folder_id,
                     ),
@@ -107,3 +107,9 @@ def _name(file: FileData) -> str:
     if isinstance(name, str):
         return Path(name).name
     raise ValueError("filename is required when uploading raw bytes")
+
+
+def _model_name(model: str | type[LandaxModel]) -> str:
+    if isinstance(model, str):
+        return model
+    return model.__name__.removesuffix("WithRelations")

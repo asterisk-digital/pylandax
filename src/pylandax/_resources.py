@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, cast
 
 from . import models as m
 from .documents import DocumentsResource
-from .resource import Resource
+from .resource import LinkedDocumentsResource, Resource
 
 if TYPE_CHECKING:
     from .client import Client
@@ -41,7 +41,7 @@ class Resources:
             m.AuditObjectAnswerWithRelations,
         )
         """Class AuditObjectAnswer"""
-        self.audit_objects = Resource(
+        self.audit_objects = LinkedDocumentsResource(
             client, "AuditObjects", m.AuditObject, m.AuditObjectWithRelations
         )
         """An object in an audit."""
@@ -88,7 +88,9 @@ class Resources:
             client, "AuditTypes", m.AuditType, m.AuditTypeWithRelations
         )
         """Model representing an audit type"""
-        self.audits = Resource(client, "Audits", m.Audit, m.AuditWithRelations)
+        self.audits = LinkedDocumentsResource(
+            client, "Audits", m.Audit, m.AuditWithRelations
+        )
         """An audit or a protocol."""
         self.borrow_tag_reference1s = Resource(
             client,
@@ -143,7 +145,7 @@ class Resources:
             client, "CompetenceTypes", m.CompetenceType, m.CompetenceTypeWithRelations
         )
         """Represents a type of Competency."""
-        self.competencies = Resource(
+        self.competencies = LinkedDocumentsResource(
             client, "Competencies", m.Competency, m.CompetencyWithRelations
         )
         """Model representing a persons competency."""
@@ -165,7 +167,7 @@ class Resources:
             m.ComplianceEvaluationTypeWithRelations,
         )
         """Class ComplianceEvaluationType"""
-        self.compliance_evaluations = Resource(
+        self.compliance_evaluations = LinkedDocumentsResource(
             client,
             "ComplianceEvaluations",
             m.ComplianceEvaluation,
@@ -186,7 +188,7 @@ class Resources:
             m.ComplianceRequirementLinkWithRelations,
         )
         """Class ComplianceRequirementLink"""
-        self.compliance_requirement_points = Resource(
+        self.compliance_requirement_points = LinkedDocumentsResource(
             client,
             "ComplianceRequirementPoints",
             m.ComplianceRequirementPoint,
@@ -242,13 +244,13 @@ class Resources:
             m.ComplianceResponseTagReference5WithRelations,
         )
         """Class ComplianceResponseTagReference5"""
-        self.compliance_responses = Resource(
+        self.compliance_responses = LinkedDocumentsResource(
             client,
             "ComplianceResponses",
             m.ComplianceResponse,
             m.ComplianceResponseWithRelations,
         )
-        self.contact_persons = Resource(
+        self.contact_persons = LinkedDocumentsResource(
             client, "ContactPersons", m.ContactPerson, m.ContactPersonWithRelations
         )
         """Model representing a contact person for a customer, a project, a contact or another type of contact person."""
@@ -302,7 +304,7 @@ class Resources:
             client, "ContractTypes", m.ContractType, m.ContractTypeWithRelations
         )
         """Class ContractType"""
-        self.contracts = Resource(
+        self.contracts = LinkedDocumentsResource(
             client, "Contracts", m.Contract, m.ContractWithRelations
         )
         """Class Contract"""
@@ -313,7 +315,7 @@ class Resources:
             m.CoworkerFunctionWithRelations,
         )
         """This model represents a function or a role in a company. Roles may be HMS-responsible, CEO, Personell responsible etc."""
-        self.coworkers = Resource(
+        self.coworkers = LinkedDocumentsResource(
             client, "Coworkers", m.Coworker, m.CoworkerWithRelations
         )
         """Model representing a Coworker. This is the only model used to authenticate someone to the system. There will always be a 'currently logged on coworker' available. The only way to make a coworker autheticateable, is to give him a password. That is currently only possible from within the web..."""
@@ -335,7 +337,7 @@ class Resources:
             m.CustomerCategoryWithRelations,
         )
         """Customer category model"""
-        self.customers = Resource(
+        self.customers = LinkedDocumentsResource(
             client, "Customers", m.Customer, m.CustomerWithRelations
         )
         """Model representing a Customer, the most important model of the CRM part of Landax."""
@@ -427,7 +429,7 @@ class Resources:
             m.DepartmentTagReference5WithRelations,
         )
         """Tag references is custom for the instance."""
-        self.departments = Resource(
+        self.departments = LinkedDocumentsResource(
             client, "Departments", m.Department, m.DepartmentWithRelations
         )
         """This model represents a department in the company. Adding members to a department will set permissions on the members various places in the system."""
@@ -547,7 +549,7 @@ class Resources:
             client, "EconomyAccounts", m.EconomyAccount, m.EconomyAccountWithRelations
         )
         """Model representing an economy account."""
-        self.economy_lines = Resource(
+        self.economy_lines = LinkedDocumentsResource(
             client, "EconomyLines", m.EconomyLine, m.EconomyLineWithRelations
         )
         """Model representing a happening in the economy, like a project cost, equipment reparation, product bought or another happening that represents money in or out."""
@@ -590,11 +592,11 @@ class Resources:
             m.EmergencyStatusWithRelations,
         )
         """Data model for emergency status"""
-        self.equipment = Resource(
+        self.equipment = LinkedDocumentsResource(
             client, "Equipment", m.Equipment, m.EquipmentWithRelations
         )
         """Model representing an equipemnt"""
-        self.equipment_borrows = Resource(
+        self.equipment_borrows = LinkedDocumentsResource(
             client,
             "EquipmentBorrows",
             m.EquipmentBorrow,
@@ -970,7 +972,7 @@ class Resources:
         self.incident_types = Resource(
             client, "IncidentTypes", m.IncidentType, m.IncidentTypeWithRelations
         )
-        self.incidents = Resource(
+        self.incidents = LinkedDocumentsResource(
             client, "Incidents", m.Incident, m.IncidentWithRelations
         )
         """Model for incidents, representing the main model in module Incidents (Id 6). Incidents is registrations of incidents that happened, that we can learn from. If you want to register incidents that may happend, that should be risk-evaluated, use the Risk model."""
@@ -1046,7 +1048,7 @@ class Resources:
         )
         self.jsa_types = Resource(client, "JsaTypes", m.JsaType, m.JsaTypeWithRelations)
         """Class JsaType"""
-        self.jsas = Resource(client, "Jsas", m.Jsa, m.JsaWithRelations)
+        self.jsas = LinkedDocumentsResource(client, "Jsas", m.Jsa, m.JsaWithRelations)
         """Class Jsa"""
         self.list_columns = Resource(
             client, "ListColumns", m.ListColumn, m.ListColumnWithRelations
@@ -1168,7 +1170,7 @@ class Resources:
             client, "LocationTypes", m.LocationType, m.LocationTypeWithRelations
         )
         """Model representing a type of location"""
-        self.locations = Resource(
+        self.locations = LinkedDocumentsResource(
             client, "Locations", m.Location, m.LocationWithRelations
         )
         """Model representing a location."""
@@ -1191,7 +1193,7 @@ class Resources:
         """Class ModuleSection"""
         self.modules = Resource(client, "Modules", m.Module, m.ModuleWithRelations)
         """Readonly model, only to display information about the modules."""
-        self.news_articles = Resource(
+        self.news_articles = LinkedDocumentsResource(
             client, "NewsArticles", m.NewsArticle, m.NewsArticleWithRelations
         )
         """Class NewsArticle"""
@@ -1203,7 +1205,9 @@ class Resources:
             client, "NewsTypes", m.NewsType, m.NewsTypeWithRelations
         )
         """Model for types of NewsArticles"""
-        self.notes = Resource(client, "Notes", m.Note, m.NoteWithRelations)
+        self.notes = LinkedDocumentsResource(
+            client, "Notes", m.Note, m.NoteWithRelations
+        )
         """Class Note"""
         self.notification_rules = Resource(
             client,
@@ -1268,7 +1272,7 @@ class Resources:
             m.PersonGroupTypeWithRelations,
         )
         """This model represents a PersonGroup type"""
-        self.person_groups = Resource(
+        self.person_groups = LinkedDocumentsResource(
             client, "PersonGroups", m.PersonGroup, m.PersonGroupWithRelations
         )
         """This model is used for permission groups and for emergency groups. Only system administrators may manage permission groups."""
@@ -1373,7 +1377,7 @@ class Resources:
             m.ProcessCategory,
             m.ProcessCategoryWithRelations,
         )
-        self.processes = Resource(
+        self.processes = LinkedDocumentsResource(
             client, "Processes", m.Process, m.ProcessWithRelations
         )
         """Model representing a process"""
@@ -1508,7 +1512,9 @@ class Resources:
             client, "ProductTypes", m.ProductType, m.ProductTypeWithRelations
         )
         """Class ProductType"""
-        self.products = Resource(client, "Products", m.Product, m.ProductWithRelations)
+        self.products = LinkedDocumentsResource(
+            client, "Products", m.Product, m.ProductWithRelations
+        )
         """This model represents a product this company is producing."""
         self.project_categories = Resource(
             client,
@@ -1635,7 +1641,9 @@ class Resources:
         self.project_types = Resource(
             client, "ProjectTypes", m.ProjectType, m.ProjectTypeWithRelations
         )
-        self.projects = Resource(client, "Projects", m.Project, m.ProjectWithRelations)
+        self.projects = LinkedDocumentsResource(
+            client, "Projects", m.Project, m.ProjectWithRelations
+        )
         self.regions = Resource(client, "Regions", m.Region, m.RegionWithRelations)
         """Model for Region"""
         self.relation_types = Resource(
@@ -1785,7 +1793,9 @@ class Resources:
             client, "RiskValues", m.RiskValue, m.RiskValueWithRelations
         )
         """Describe a specific risk value for a specific probability and consequence set."""
-        self.risks = Resource(client, "Risks", m.Risk, m.RiskWithRelations)
+        self.risks = LinkedDocumentsResource(
+            client, "Risks", m.Risk, m.RiskWithRelations
+        )
         """A model representing a single Risk incident in a RiskCategory."""
         self.signing_requests = Resource(
             client, "SigningRequests", m.SigningRequest, m.SigningRequestWithRelations
@@ -1813,7 +1823,7 @@ class Resources:
             m.SupplierCategoryWithRelations,
         )
         """Model for supplier categories"""
-        self.suppliers = Resource(
+        self.suppliers = LinkedDocumentsResource(
             client, "Suppliers", m.Supplier, m.SupplierWithRelations
         )
         """A contact, often a company which our company is a customer of."""
@@ -1831,7 +1841,7 @@ class Resources:
             m.SurveyAnswerAlternativeWithRelations,
         )
         """Class SurveyAnswerAlternative"""
-        self.survey_answers = Resource(
+        self.survey_answers = LinkedDocumentsResource(
             client, "SurveyAnswers", m.SurveyAnswer, m.SurveyAnswerWithRelations
         )
         """Class SurveyAnswer"""
@@ -1861,7 +1871,7 @@ class Resources:
             m.SurveyResultGroupWithRelations,
         )
         """Class SurveyResultGroup"""
-        self.survey_results = Resource(
+        self.survey_results = LinkedDocumentsResource(
             client, "SurveyResults", m.SurveyResult, m.SurveyResultWithRelations
         )
         """Model representing a filled in survey definition. The survey definition contains several survey questions. The survey result contains equal count of survey answers, an answer to each question."""
@@ -1960,7 +1970,9 @@ class Resources:
             client, "TaskTypes", m.TaskType, m.TaskTypeWithRelations
         )
         """TaskType, determine the type of a task"""
-        self.tasks = Resource(client, "Tasks", m.Task, m.TaskWithRelations)
+        self.tasks = LinkedDocumentsResource(
+            client, "Tasks", m.Task, m.TaskWithRelations
+        )
         """Model representing a task of one or another kind."""
         self.templates = Resource(
             client, "Templates", m.Template, m.TemplateWithRelations

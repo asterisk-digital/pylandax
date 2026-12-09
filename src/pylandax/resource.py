@@ -72,8 +72,8 @@ class Resource[M: LandaxModel, R: LandaxModel]:
 
     def iter(
         self,
-        where: str | None = None,
         *,
+        where: str | None = None,
         select: Fields | None = None,
         expand: Fields | None = None,
         order_by: str | None = None,
@@ -94,18 +94,18 @@ class Resource[M: LandaxModel, R: LandaxModel]:
 
     def list(
         self,
-        where: str | None = None,
         *,
+        where: str | None = None,
         select: Fields | None = None,
         expand: Fields | None = None,
         order_by: str | None = None,
         top: int | None = None,
         skip: int | None = None,
     ) -> builtins.list[R]:
-        """All matching records, e.g. `client.incidents.list("IsClosed eq false", select=["Id", "Subject"])`."""
+        """All matching records, e.g. `client.incidents.list(where="IsClosed eq false", select=["Id", "Subject"])`."""
         return list(
             self.iter(
-                where,
+                where=where,
                 select=select,
                 expand=expand,
                 order_by=order_by,
@@ -116,18 +116,20 @@ class Resource[M: LandaxModel, R: LandaxModel]:
 
     def first(
         self,
-        where: str | None = None,
         *,
+        where: str | None = None,
         select: Fields | None = None,
         expand: Fields | None = None,
         order_by: str | None = None,
     ) -> R | None:
         return next(
-            self.iter(where, select=select, expand=expand, order_by=order_by, top=1),
+            self.iter(
+                where=where, select=select, expand=expand, order_by=order_by, top=1
+            ),
             None,
         )
 
-    def count(self, where: str | None = None) -> int:
+    def count(self, *, where: str | None = None) -> int:
         params = query(where=where, select="Id", top=1, inlineCount="allpages")
         return self.client.request("GET", self.path, params=params).json()["count"]
 
@@ -171,8 +173,8 @@ class Resource[M: LandaxModel, R: LandaxModel]:
         self,
         entity_id: int,
         relation: str,
-        where: str | None = None,
         *,
+        where: str | None = None,
         of: type[T],
         select: Fields | None = None,
         expand: Fields | None = None,
@@ -185,8 +187,8 @@ class Resource[M: LandaxModel, R: LandaxModel]:
         self,
         entity_id: int,
         relation: str,
-        where: str | None = None,
         *,
+        where: str | None = None,
         of: None = None,
         select: Fields | None = None,
         expand: Fields | None = None,
@@ -198,8 +200,8 @@ class Resource[M: LandaxModel, R: LandaxModel]:
         self,
         entity_id: int,
         relation: str,
-        where: str | None = None,
         *,
+        where: str | None = None,
         of: type[LandaxModel] | None = None,
         select: Fields | None = None,
         expand: Fields | None = None,
@@ -215,15 +217,6 @@ class Resource[M: LandaxModel, R: LandaxModel]:
         )
         path = f"{self.path}({entity_id})/{relation}"
         return list(self._rows(path, params, limit=top, model=of, typed=of is None))
-
-    def linked_documents(
-        self, entity_id: int
-    ) -> builtins.list[models.GetLinkedDocumentsResponse]:
-        """Documents linked to a record, e.g. `client.incidents.linked_documents(42)`."""
-        return [
-            models.GetLinkedDocumentsResponse.model_validate(row)
-            for row in self._rows(f"{self.path}({entity_id})/Documents", {})
-        ]
 
     def action(
         self,
@@ -283,3 +276,16 @@ class Resource[M: LandaxModel, R: LandaxModel]:
                 )
             else:
                 return
+
+
+class LinkedDocumentsResource[M: LandaxModel, R: LandaxModel](Resource[M, R]):
+    """A resource whose records can have documents linked to them."""
+
+    def linked_documents(
+        self, entity_id: int
+    ) -> builtins.list[models.GetLinkedDocumentsResponse]:
+        """Documents linked to a record, e.g. `client.incidents.linked_documents(42)`."""
+        return [
+            models.GetLinkedDocumentsResponse.model_validate(row)
+            for row in self._rows(f"{self.path}({entity_id})/Documents", {})
+        ]
