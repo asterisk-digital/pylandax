@@ -147,7 +147,7 @@ class Resource[M: LandaxModel, R: LandaxModel]:
 
     def count(self, *, where: str | None = None) -> int:
         params = query(where=where, select="Id", top=1, inlineCount="allpages")
-        return self.client.request("GET", self.path, params=params).json()["count"]
+        return self.client.http.request("GET", self.path, params=params).json()["count"]
 
     def get(
         self,
@@ -158,7 +158,7 @@ class Resource[M: LandaxModel, R: LandaxModel]:
     ) -> R | None:
         """One record by id, or None if it doesn't exist."""
         try:
-            response = self.client.request(
+            response = self.client.http.request(
                 "GET",
                 f"{self.path}({entity_id})",
                 params=query(
@@ -171,12 +171,12 @@ class Resource[M: LandaxModel, R: LandaxModel]:
 
     def create(self, item: M | Mapping[str, Any]) -> R:
         """Create a record from a model or a dict of fields; returns the stored record."""
-        response = self.client.request("POST", self.path, json=_dump(item))
+        response = self.client.http.request("POST", self.path, json=_dump(item))
         return self.read_model.model_validate(response.json())
 
     def update(self, entity_id: int, changes: M | Mapping[str, Any]) -> R | None:
         """Update a record. Only fields set on the model (or present in the dict) are sent."""
-        response = self.client.request(
+        response = self.client.http.request(
             "PUT", f"{self.path}({entity_id})", json=_dump(changes)
         )
         if response.status_code == 204 or not response.content:
@@ -184,7 +184,7 @@ class Resource[M: LandaxModel, R: LandaxModel]:
         return self.read_model.model_validate(response.json())
 
     def delete(self, entity_id: int) -> None:
-        self.client.request("DELETE", f"{self.path}({entity_id})")
+        self.client.http.request("DELETE", f"{self.path}({entity_id})")
 
     @overload
     def related[T: LandaxModel](
@@ -254,7 +254,7 @@ class Resource[M: LandaxModel, R: LandaxModel]:
             if entity_id is not None
             else f"{self.path}/{name}"
         )
-        response = self.client.request(method, path, **kwargs)
+        response = self.client.http.request(method, path, **kwargs)
         if "json" not in response.headers.get("Content-Type", ""):
             return response.content
         body = response.json()
@@ -269,7 +269,7 @@ class Resource[M: LandaxModel, R: LandaxModel]:
         typed: bool = False,
     ) -> Iterator[Any]:
         yielded = 0
-        response = self.client.request("GET", path, params=params)
+        response = self.client.http.request("GET", path, params=params)
         while True:
             body = response.json()
             rows = body.get("value") or []
@@ -284,11 +284,11 @@ class Resource[M: LandaxModel, R: LandaxModel]:
             if not rows:
                 return
             if body.get("nextLink"):
-                response = self.client.request("GET", body["nextLink"])
+                response = self.client.http.request("GET", body["nextLink"])
             elif body.get("hasMore"):
                 # Linked-document endpoints page by offset instead of nextLink.
                 offset = body.get("skip", 0) + len(rows)
-                response = self.client.request(
+                response = self.client.http.request(
                     "GET",
                     path,
                     params={

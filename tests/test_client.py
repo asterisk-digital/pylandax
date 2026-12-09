@@ -59,7 +59,7 @@ def test_failed_login_raises_auth_error(client):
 
 def test_retries_rate_limited_requests(mocked, client, monkeypatch):
     sleeps = []
-    monkeypatch.setattr("pylandax.client.time.sleep", sleeps.append)
+    monkeypatch.setattr("pylandax.http.time.sleep", sleeps.append)
     mocked.get(f"{API}/Incidents(1)", status=429, headers={"Retry-After": "3"})
     mocked.get(f"{API}/Incidents(1)", json={"Id": 1})
     assert client.incidents.get(1).Id == 1
@@ -232,3 +232,11 @@ def test_select_is_left_alone_for_models_without_id(mocked, client):
     mocked.get(f"{API}/Surveys", json={"value": [{"Name": "x"}]})
     client.surveys.list(select="Name")
     assert params(mocked.calls[1])["select"] == "Name"
+
+
+def test_raw_requests_go_through_http(mocked, client):
+    mocked.get(f"{API}/Incidents/GetApproximateCountOfRecords", json={"value": 5})
+    assert client.http.request(
+        "GET", "Incidents/GetApproximateCountOfRecords"
+    ).json() == {"value": 5}
+    assert not hasattr(client, "request") and not hasattr(client, "authenticate")

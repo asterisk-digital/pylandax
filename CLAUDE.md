@@ -12,7 +12,8 @@ v1 is a typed client for the **v32 REST API** only. Dependent projects will be p
 
 ```
 src/pylandax/
-  client.py      # Client: auth, token refresh, 429 retries, resources as attributes
+  client.py      # Client: resources as attributes, from_env
+  http.py        # Http (client.http): auth, token refresh, 429 retries, raw requests
   resource.py    # Resource[Model, ReadModel]: list/iter/first/count/get/create/update/delete/related/action
   documents.py   # DocumentsResource: content download/upload, linked uploads
   _base.py       # LandaxModel: extra fields kept, coerces shapes where the API contradicts the spec

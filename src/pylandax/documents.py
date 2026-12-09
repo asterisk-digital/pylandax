@@ -33,7 +33,7 @@ def _fields(item: LandaxModel | Mapping[str, Any] | None, **overrides: Any) -> s
 class DocumentsResource(Resource[models.Document, models.DocumentWithRelations]):
     def content(self, document_id: int, *, as_pdf: bool = False) -> bytes | None:
         """File content of a document. Returns None while Landax is still rendering the PDF (HTTP 202)."""
-        response = self.client.request(
+        response = self.client.http.request(
             "GET",
             "Documents/GetContent",
             params={"documentid": document_id, "original": not as_pdf, "encode": "raw"},
@@ -42,7 +42,7 @@ class DocumentsResource(Resource[models.Document, models.DocumentWithRelations])
 
     def push_content(self, document_id: int, file: FileData) -> None:
         """Replace the file content of an existing document."""
-        self.client.request(
+        self.client.http.request(
             "POST",
             "Documents/PushContent",
             params={"documentid": document_id, "encode": "raw"},
@@ -58,7 +58,7 @@ class DocumentsResource(Resource[models.Document, models.DocumentWithRelations])
         document: models.CreateDocumentDto | Mapping[str, Any] | None = None,
     ) -> models.CreatedDocumentDto:
         """Upload a new document, e.g. `upload(Path("report.pdf"), folder_id=12)`."""
-        response = self.client.request(
+        response = self.client.http.request(
             "POST",
             "Documents/CreateDocument",
             files={
@@ -79,7 +79,7 @@ class DocumentsResource(Resource[models.Document, models.DocumentWithRelations])
         document: models.CreateDocumentWithLinkDto | Mapping[str, Any] | None = None,
     ) -> models.CreatedDocumentWithLinkDto:
         """Upload a document linked to a record, e.g. `upload_linked(img, "a.jpg", model=Incident, record_id=42)`."""
-        response = self.client.request(
+        response = self.client.http.request(
             "POST",
             "Documents/CreateDocumentWithLink",
             files={
