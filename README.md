@@ -29,6 +29,8 @@ pdf = client.documents.content(10, as_pdf=True)  # None while Landax renders it
 
 Every resource is an attribute (`client.coworkers`, `client.projects`, ...) and records read from Landax always include `Id`. Filters use Landax's OData-style syntax. Failed requests raise `LandaxError` (or `LandaxAuthError`, `LandaxNotFoundError`); tokens refresh and rate limits retry automatically.
 
+[`examples/`](examples) has fuller scripts based on how Asterisk projects use Landax: ERP customer sync, incident sync with image uploads, project status rules and document export.
+
 ## Development
 
 ```
