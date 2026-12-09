@@ -54,8 +54,7 @@ def _with_id(select: Fields) -> builtins.list[str]:
 
 
 def _has_id(model: type[LandaxModel] | None) -> bool:
-    field = model.model_fields.get("Id") if model else None
-    return field is not None and field.is_required()
+    return model is not None and "Id" in model.model_fields
 
 
 def _model_for(data_model: str | None) -> type[LandaxModel] | None:

@@ -250,3 +250,118 @@ def test_t_string_filters_are_quoted(mocked, client):
         params(mocked.calls[1])["filter"]
         == "Subject eq 'O''Brien' and Tag11 in ('1','2')"
     )
+
+
+def test_from_env_builds_a_client(monkeypatch):
+    for name, value in [
+        ("URL", BASE),
+        ("USERNAME", "u"),
+        ("PASSWORD", "p"),
+        ("CLIENT_ID", "i"),
+        ("CLIENT_SECRET", "s"),
+    ]:
+        monkeypatch.setenv(f"LANDAX_{name}", value)
+    assert pylandax.Client.from_env(timeout=5).http.timeout == 5
+
+
+def test_refreshes_an_expired_token(mocked, client, monkeypatch):
+    now = [1000.0]
+    monkeypatch.setattr("pylandax.http.time.monotonic", lambda: now[0])
+    mocked.get(f"{API}/Incidents(1)", json={"Id": 1})
+    client.incidents.get(1)
+    now[0] += 86400
+    client.incidents.get(1)
+    assert sum(c.request.url == TOKEN_URL for c in mocked.calls) == 2
+
+
+def test_gives_up_after_max_retries(mocked, client, monkeypatch):
+    monkeypatch.setattr("pylandax.http.time.sleep", lambda _: None)
+    client.http.max_retries = 2
+    for _ in range(3):
+        mocked.get(
+            f"{API}/Incidents(1)", status=429, json={"error": {"code": "RATE_LIMITED"}}
+        )
+    with pytest.raises(pylandax.LandaxError) as info:
+        client.incidents.get(1)
+    assert info.value.code == "RATE_LIMITED"
+
+
+def test_forbidden_is_an_auth_error(mocked, client):
+    mocked.get(
+        f"{API}/Incidents(1)", status=403, json={"error": {"code": "NOT_AUTHORIZED"}}
+    )
+    with pytest.raises(pylandax.LandaxAuthError):
+        client.incidents.get(1)
+
+
+def test_non_json_errors_keep_the_body(mocked, client):
+    mocked.get(f"{API}/Incidents(1)", status=502, body="Bad gateway")
+    with pytest.raises(pylandax.LandaxError, match="Bad gateway") as info:
+        client.incidents.get(1)
+    assert info.value.code is None
+
+
+def test_iter_fetches_pages_lazily(mocked, client):
+    mocked.get(
+        f"{API}/Incidents",
+        json={"value": [{"Id": 1}], "nextLink": f"{API}/Incidents?$skip=1"},
+    )
+    rows = client.incidents.iter()
+    assert next(rows).Id == 1
+    assert len(mocked.calls) == 2
+
+
+def test_select_star_and_explicit_id_are_left_alone(mocked, client):
+    mocked.get(f"{API}/Incidents", json={"value": []})
+    client.incidents.list(select="*")
+    client.incidents.list(select="Subject, Id")
+    assert [params(c)["select"] for c in mocked.calls[1:]] == ["*", "Subject,Id"]
+
+
+def test_update_returns_the_stored_record(mocked, client):
+    mocked.put(f"{API}/Incidents(7)", json={"Id": 7, "IsClosed": True})
+    updated = client.incidents.update(7, Incident(IsClosed=True))
+    assert isinstance(updated, IncidentWithRelations) and updated.IsClosed is True
+
+
+def test_related_with_explicit_model(mocked, client):
+    from pylandax.models import ContactPerson
+
+    mocked.get(
+        f"{API}/Customers(1)/ContactPersons",
+        json={"value": [{"Id": 5, "FirstName": "Kari"}]},
+    )
+    (person,) = client.customers.related(
+        1, "ContactPersons", of=ContactPerson, select="FirstName"
+    )
+    assert type(person) is ContactPerson and person.FirstName == "Kari"
+    assert params(mocked.calls[1])["select"] == "Id,FirstName"
+
+
+def test_action_returns_json_value_or_bytes(mocked, client):
+    mocked.get(f"{API}/Incidents/GetApproximateCountOfRecords", json={"value": 11})
+    mocked.get(f"{API}/Incidents(3)/Pdf", body=b"%PDF", content_type="application/pdf")
+    assert client.incidents.action("GetApproximateCountOfRecords") == 11
+    assert client.incidents.action("Pdf", entity_id=3) == b"%PDF"
+
+
+def test_upload_reads_paths_and_file_objects(mocked, client, tmp_path):
+    path = tmp_path / "report.pdf"
+    path.write_bytes(b"pdf")
+    mocked.post(f"{API}/Documents/CreateDocument", json={"value": {"DocumentId": 1}})
+    mocked.post(f"{API}/Documents/CreateDocument", json={"value": {"DocumentId": 2}})
+    assert client.documents.upload(path, folder_id=12).DocumentId == 1
+    with path.open("rb") as file:
+        assert (
+            client.documents.upload(file, document={"Description": "x"}).DocumentId == 2
+        )
+    first, second = mocked.calls[1].request.body, mocked.calls[2].request.body
+    assert b'filename="report.pdf"' in first and b'"FolderId": 12' in first
+    assert b'filename="report.pdf"' in second and b'"Description": "x"' in second
+
+
+def test_push_content_posts_raw_bytes(mocked, client):
+    mocked.post(f"{API}/Documents/PushContent", json={"value": True})
+    client.documents.push_content(4, b"new")
+    assert mocked.calls[1].request.body == b"new"
+    assert params(mocked.calls[1]) == {"documentid": "4", "encode": "raw"}

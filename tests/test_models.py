@@ -51,3 +51,11 @@ def test_read_models_require_id_but_write_models_do_not():
     assert Task().Id is None
     with pytest.raises(ValidationError):
         IncidentWithRelations.model_validate({"Subject": "no id"})
+
+
+def test_coerces_objects_into_string_fields_and_blanks_into_empty_shapes():
+    from pylandax.models import DashboardContent, DocumentTypeWithRelations
+
+    assert DashboardContent.model_validate({"Config": {"A": 1}}).Config == '{"A": 1}'
+    doc_type = DocumentTypeWithRelations.model_validate({"Id": 1, "Config": ""})
+    assert doc_type.Config is None

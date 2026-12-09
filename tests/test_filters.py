@@ -52,3 +52,9 @@ def test_naive_datetimes_are_rejected():
 def test_unsupported_types_are_rejected():
     with pytest.raises(TypeError, match="object"):
         render(t"X eq {object()}")
+
+
+def test_conversions_insert_the_converted_value_verbatim():
+    name = "x"
+    assert render(t"A eq {name!r}") == "A eq 'x'"
+    assert render(t"A eq {name!s}") == "A eq x"
