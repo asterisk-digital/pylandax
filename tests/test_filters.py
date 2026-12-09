@@ -11,8 +11,9 @@ class Status(Enum):
     OPEN = 3
 
 
-def test_plain_strings_pass_through():
-    assert render("IsClosed eq false") == "IsClosed eq false"
+def test_plain_strings_are_rejected():
+    with pytest.raises(TypeError, match="t-string"):
+        render("IsClosed eq false")  # type: ignore[arg-type]
 
 
 @pytest.mark.parametrize(
@@ -54,7 +55,17 @@ def test_unsupported_types_are_rejected():
         render(t"X eq {object()}")
 
 
-def test_conversions_insert_the_converted_value_verbatim():
-    name = "x"
-    assert render(t"A eq {name!r}") == "A eq 'x'"
-    assert render(t"A eq {name!s}") == "A eq x"
+def test_conversions_and_string_format_specs_are_rejected():
+    name = "O'Brien"
+    with pytest.raises(ValueError, match="!r"):
+        render(t"A eq {name!r}")
+    with pytest.raises(ValueError, match="format specs on strings"):
+        render(t"A eq {name:>10}")
+
+
+def test_templates_compose_and_iterables_become_lists():
+    inner = t"A eq {'x'}"
+    assert (
+        render(t"({inner}) and B in {(i for i in [1, 2])}")
+        == "(A eq 'x') and B in (1,2)"
+    )

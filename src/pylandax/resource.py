@@ -1,14 +1,17 @@
 from __future__ import annotations
 
 import builtins
+import datetime as dt
 from collections.abc import Iterator, Mapping
 from typing import TYPE_CHECKING, Any, overload
 
+from pydantic import ValidationError
+
 from . import models
-from ._base import LandaxModel
+from ._base import LandaxModel, Projection
 from ._filters import Filter, render
 from ._projection import compile_projection, related_model
-from .exceptions import LandaxNotFoundError
+from .exceptions import LandaxNotFoundError, LandaxValidationError
 
 if TYPE_CHECKING:
     from .client import Client
@@ -36,24 +39,59 @@ def _params(
     return {k: v for k, v in params.items() if v is not None}
 
 
-def _model_for(data_model: str | None) -> type[LandaxModel] | None:
+def _record_model(data_model: str | None) -> type[LandaxModel] | None:
     if not data_model:
         return None
-    return getattr(models, f"{data_model}WithRelations", None) or getattr(
+    return getattr(models, f"{data_model}Record", None) or getattr(
         models, data_model, None
     )
 
 
-def _dump(item: LandaxModel | Mapping[str, Any]) -> dict[str, Any]:
-    if isinstance(item, LandaxModel):
-        return item.model_dump(mode="json", exclude_unset=True)
-    return dict(item)
+def _validate[T: LandaxModel](model: type[T], data: Any) -> T:
+    try:
+        return model.from_landax(data)
+    except ValidationError as e:
+        record_id = data.get("Id") if isinstance(data, dict) else None
+        which = f" {record_id}" if record_id is not None else ""
+        raise LandaxValidationError(
+            f"{model.__name__}{which} doesn't match what Landax returned: {e}"
+        ) from e
+
+
+def _payload(
+    write_model: type[LandaxModel], item: LandaxModel | Mapping[str, Any]
+) -> dict[str, Any]:
+    if not isinstance(item, LandaxModel):
+        item = write_model(**item)
+    writable = set(write_model.model_fields) - {"Id"}
+    if item._landax_data is None:
+        keys = writable & item.model_fields_set
+    else:
+        # A record read from Landax: send only what changed since.
+        before = type(item).from_landax(item._landax_data).model_dump(include=writable)
+        now = item.model_dump(include=writable)
+        keys = {k for k in writable if now.get(k) != before.get(k)}
+    _reject_naive(item.model_dump(include=keys))
+    return item.model_dump(mode="json", include=keys)
+
+
+def _reject_naive(value: Any) -> None:
+    if isinstance(value, dt.datetime) and value.tzinfo is None:
+        raise ValueError(
+            f"naive datetime {value} in payload; use an aware one, e.g. datetime.now(UTC)"
+        )
+    if isinstance(value, dict):
+        for v in value.values():
+            _reject_naive(v)
+    elif isinstance(value, list):
+        for v in value:
+            _reject_naive(v)
 
 
 class Resource[M: LandaxModel, R: LandaxModel, Rel: str = str]:
     """One Landax resource, e.g. Incidents.
 
-    `M` is the writable model, `R` the full record returned by reads and `Rel` the relation names.
+    `M` is the writable model, `R` the record returned by reads and `Rel` the relation names.
     Pass a `Projection` subclass as `select=` to fetch only the fields (and relations) it declares.
     """
 
@@ -64,6 +102,10 @@ class Resource[M: LandaxModel, R: LandaxModel, Rel: str = str]:
         self.path = path
         self.model = model
         self.read_model = read_model
+        # Projections are checked against the model including its relations.
+        self._source: type[LandaxModel] = getattr(
+            models, f"{model.__name__}WithRelations", read_model
+        )
 
     def __repr__(self) -> str:
         return f"<Resource {self.path}>"
@@ -80,7 +122,7 @@ class Resource[M: LandaxModel, R: LandaxModel, Rel: str = str]:
     ) -> Iterator[R]: ...
 
     @overload
-    def iter[P: LandaxModel](
+    def iter[P: Projection](
         self,
         *,
         where: Filter | None = None,
@@ -94,23 +136,21 @@ class Resource[M: LandaxModel, R: LandaxModel, Rel: str = str]:
         self,
         *,
         where: Filter | None = None,
-        select: type[LandaxModel] | None = None,
+        select: type[Projection] | None = None,
         order_by: str | None = None,
         top: int | None = None,
         skip: int | None = None,
     ) -> Iterator[Any]:
         """Yield matching records, fetching pages as needed. Stops after `top` records."""
         params = _params(
-            self.read_model,
+            self._source,
             where=where,
             select=select,
             order_by=order_by,
             top=top,
             skip=skip,
         )
-        model = select or self.read_model
-        for row in self._rows(self.path, params, limit=top):
-            yield model.model_validate(row)
+        return self._rows(self.path, params, limit=top, model=select or self.read_model)
 
     @overload
     def list(
@@ -124,7 +164,7 @@ class Resource[M: LandaxModel, R: LandaxModel, Rel: str = str]:
     ) -> builtins.list[R]: ...
 
     @overload
-    def list[P: LandaxModel](
+    def list[P: Projection](
         self,
         *,
         where: Filter | None = None,
@@ -138,12 +178,12 @@ class Resource[M: LandaxModel, R: LandaxModel, Rel: str = str]:
         self,
         *,
         where: Filter | None = None,
-        select: type[LandaxModel] | None = None,
+        select: type[Projection] | None = None,
         order_by: str | None = None,
         top: int | None = None,
         skip: int | None = None,
     ) -> builtins.list[Any]:
-        """All matching records, e.g. `client.incidents.list(where="IsClosed eq false", select=OpenIncident)`."""
+        """All matching records, e.g. `client.incidents.list(where=t"IsClosed eq false", select=OpenIncident)`."""
         return list(
             self.iter(where=where, select=select, order_by=order_by, top=top, skip=skip)
         )
@@ -158,7 +198,7 @@ class Resource[M: LandaxModel, R: LandaxModel, Rel: str = str]:
     ) -> R | None: ...
 
     @overload
-    def first[P: LandaxModel](
+    def first[P: Projection](
         self,
         *,
         where: Filter | None = None,
@@ -170,7 +210,7 @@ class Resource[M: LandaxModel, R: LandaxModel, Rel: str = str]:
         self,
         *,
         where: Filter | None = None,
-        select: type[LandaxModel] | None = None,
+        select: type[Projection] | None = None,
         order_by: str | None = None,
     ) -> Any:
         return next(
@@ -178,38 +218,46 @@ class Resource[M: LandaxModel, R: LandaxModel, Rel: str = str]:
         )
 
     def count(self, *, where: Filter | None = None) -> int:
-        params = _params(self.read_model, where=where, top=1)
-        params.update(select="Id", inlineCount="allpages")
-        return self.client.http.request("GET", self.path, params=params).json()["count"]
+        params = _params(self._source, where=where, top=1)
+        params["inlineCount"] = "allpages"
+        if "Id" in self._source.model_fields:
+            params["select"] = "Id"
+        response = self.client.http.request("GET", self.path, params=params)
+        return self.client.http.json(response)["count"]
 
     @overload
     def get(self, entity_id: int, *, select: None = None) -> R | None: ...
 
     @overload
-    def get[P: LandaxModel](self, entity_id: int, *, select: type[P]) -> P | None: ...
+    def get[P: Projection](self, entity_id: int, *, select: type[P]) -> P | None: ...
 
-    def get(self, entity_id: int, *, select: type[LandaxModel] | None = None) -> Any:
-        """One record by id, or None if it doesn't exist."""
+    def get(self, entity_id: int, *, select: type[Projection] | None = None) -> Any:
+        """One record by id, or None if Landax reports it doesn't exist."""
+        params = _params(self._source, select=select)
         try:
             response = self.client.http.request(
-                "GET",
-                f"{self.path}({entity_id})",
-                params=_params(self.read_model, select=select),
+                "GET", f"{self.path}({entity_id})", params=params
             )
         except LandaxNotFoundError:
             return None
-        return (select or self.read_model).model_validate(response.json())
+        return _validate(select or self.read_model, self.client.http.json(response))
 
     def create(self, item: M | Mapping[str, Any]) -> R:
         """Create a record from a model or a dict of fields; returns the stored record."""
-        response = self.client.http.request("POST", self.path, json=_dump(item))
-        return self.read_model.model_validate(response.json())
+        response = self.client.http.request(
+            "POST", self.path, json=_payload(self.model, item)
+        )
+        return _validate(self.read_model, self.client.http.json(response))
 
     def update(self, entity_id: int, changes: M | Mapping[str, Any]) -> None:
-        """Update a record. Only fields set on the model (or present in the dict) are sent; Landax keeps the rest."""
-        self.client.http.request(
-            "PUT", f"{self.path}({entity_id})", json=_dump(changes)
-        )
+        """Update a record; Landax keeps every field not sent.
+
+        Sends the fields set on a new model or present in a dict. For a record read from
+        Landax, sends only the fields changed since it was read.
+        """
+        payload = _payload(self.model, changes)
+        if payload:
+            self.client.http.request("PUT", f"{self.path}({entity_id})", json=payload)
 
     def delete(self, entity_id: int) -> None:
         self.client.http.request("DELETE", f"{self.path}({entity_id})")
@@ -227,7 +275,7 @@ class Resource[M: LandaxModel, R: LandaxModel, Rel: str = str]:
     ) -> builtins.list[LandaxModel]: ...
 
     @overload
-    def related[P: LandaxModel](
+    def related[P: Projection](
         self,
         entity_id: int,
         relation: Rel,
@@ -244,7 +292,7 @@ class Resource[M: LandaxModel, R: LandaxModel, Rel: str = str]:
         relation: Rel,
         *,
         where: Filter | None = None,
-        select: type[LandaxModel] | None = None,
+        select: type[Projection] | None = None,
         order_by: str | None = None,
         top: int | None = None,
     ) -> builtins.list[Any]:
@@ -252,11 +300,11 @@ class Resource[M: LandaxModel, R: LandaxModel, Rel: str = str]:
 
         Without `select`, records are typed from the model name Landax reports.
         """
-        source = related_model(self.read_model, relation)
+        source = related_model(self._source, relation)
         if select is not None and source is None:
             raise ValueError(f"{self.path} has no relation {relation!r}")
         params = _params(
-            source or self.read_model,
+            source or self._source,
             where=where,
             select=select,
             order_by=order_by,
@@ -283,7 +331,7 @@ class Resource[M: LandaxModel, R: LandaxModel, Rel: str = str]:
         response = self.client.http.request(method, path, **kwargs)
         if "json" not in response.headers.get("Content-Type", ""):
             return response.content
-        body = response.json()
+        body = self.client.http.json(response)
         return body.get("value", body) if isinstance(body, dict) else body
 
     def _rows(
@@ -294,27 +342,28 @@ class Resource[M: LandaxModel, R: LandaxModel, Rel: str = str]:
         model: type[LandaxModel] | None = None,
         typed: bool = False,
     ) -> Iterator[Any]:
+        http = self.client.http
         yielded = 0
-        response = self.client.http.request("GET", path, params=params)
+        response = http.request("GET", path, params=params)
         while True:
-            body = response.json()
+            body = http.json(response)
             rows = body.get("value") or []
             row_model = model
             if typed:
-                row_model = _model_for(body.get("dataModel")) or LandaxModel
+                row_model = _record_model(body.get("dataModel")) or LandaxModel
             for row in rows:
                 if limit is not None and yielded >= limit:
                     return
-                yield row_model.model_validate(row) if row_model else row
+                yield _validate(row_model, row) if row_model else row
                 yielded += 1
-            if not rows:
+            if not rows or (limit is not None and yielded >= limit):
                 return
             if body.get("nextLink"):
-                response = self.client.http.request("GET", body["nextLink"])
+                response = http.request("GET", body["nextLink"])
             elif body.get("hasMore"):
                 # Linked-document endpoints page by offset instead of nextLink.
                 offset = body.get("skip", 0) + len(rows)
-                response = self.client.http.request(
+                response = http.request(
                     "GET",
                     path,
                     params={
@@ -334,7 +383,8 @@ class LinkedDocumentsResource[M: LandaxModel, R: LandaxModel, Rel: str = str](
 
     def linked_documents(self, entity_id: int) -> builtins.list[models.LinkedDocument]:
         """Documents linked to a record, e.g. `client.incidents.linked_documents(42)`."""
-        return [
-            models.LinkedDocument.model_validate(row)
-            for row in self._rows(f"{self.path}({entity_id})/Documents", {})
-        ]
+        return list(
+            self._rows(
+                f"{self.path}({entity_id})/Documents", {}, model=models.LinkedDocument
+            )
+        )

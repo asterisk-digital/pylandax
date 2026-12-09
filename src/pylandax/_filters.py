@@ -1,20 +1,23 @@
 from __future__ import annotations
 
 import datetime as dt
-from collections.abc import Set
+from collections.abc import Iterable, Mapping
 from decimal import Decimal
 from enum import Enum
 from string.templatelib import Interpolation, Template
 from typing import Any
 from uuid import UUID
 
-type Filter = str | Template
+# Only t-strings: an f-string would splice values in unquoted.
+type Filter = Template
 
 
 def render(where: Filter) -> str:
-    """Render a filter; values interpolated into a t-string become quoted Landax literals."""
-    if isinstance(where, str):
-        return where
+    """Render a t-string filter; interpolated values become quoted Landax literals."""
+    if not isinstance(where, Template):
+        raise TypeError(
+            f'where= takes a t-string, e.g. t"Subject eq {{name}}", not {type(where).__name__}'
+        )
     parts = []
     for part in where:
         if isinstance(part, Interpolation):
@@ -25,16 +28,17 @@ def render(where: Filter) -> str:
 
 
 def _interpolation(part: Interpolation) -> str:
-    # A conversion or format spec means the caller formats the value; insert it verbatim.
-    if part.conversion or part.format_spec:
-        value = part.value
-        if part.conversion == "r":
-            value = repr(value)
-        elif part.conversion == "s":
-            value = str(value)
-        elif part.conversion == "a":
-            value = ascii(value)
-        return format(value, part.format_spec)
+    if part.conversion:
+        raise ValueError(
+            f"!{part.conversion} in a filter doesn't quote for Landax; drop it to get a quoted literal"
+        )
+    if part.format_spec:
+        if isinstance(part.value, str):
+            raise ValueError(
+                "format specs on strings skip quoting; pass the string as-is"
+            )
+        # The caller chose the exact text, e.g. {day:%d.%m.%Y}.
+        return format(part.value, part.format_spec)
     return literal(part.value)
 
 
@@ -42,6 +46,8 @@ def literal(value: Any) -> str:
     """A Python value as a Landax filter literal, e.g. "O'Brien" -> 'O''Brien'."""
     if value is None:
         return "null"
+    if isinstance(value, Template):
+        return render(value)
     if isinstance(value, bool):
         return "true" if value else "false"
     if isinstance(value, Enum):
@@ -60,6 +66,6 @@ def literal(value: Any) -> str:
         return value.isoformat()
     if isinstance(value, dt.date):
         return value.isoformat()
-    if isinstance(value, (list, tuple, Set)):
+    if isinstance(value, Iterable) and not isinstance(value, (bytes, Mapping)):
         return "(" + ",".join(literal(v) for v in value) + ")"
     raise TypeError(f"cannot use {type(value).__name__} in a Landax filter")

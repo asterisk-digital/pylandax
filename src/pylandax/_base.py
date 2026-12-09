@@ -4,19 +4,42 @@ import json
 import types
 import typing
 from functools import cache
-from typing import Any
+from typing import Any, Self
 
-from pydantic import BaseModel, ConfigDict, model_validator
+from pydantic import BaseModel, ConfigDict, PrivateAttr, ValidationInfo, model_validator
+
+
+FROM_LANDAX = {"from_landax": True}
 
 
 class LandaxModel(BaseModel):
     # Landax adds fields between spec releases; keep them rather than failing.
-    model_config = ConfigDict(extra="allow", defer_build=True)
+    model_config = ConfigDict(extra="allow", defer_build=True, validate_assignment=True)
+    # What Landax sent, so update() can send only the fields changed since.
+    _landax_data: Any = PrivateAttr(default=None)
+
+    @classmethod
+    def from_landax(cls, data: Any) -> Self:
+        """Validate a record Landax returned, tolerating where it contradicts the spec."""
+        record = cls.model_validate(data, context=FROM_LANDAX)
+        record._landax_data = data
+        return record
 
     @model_validator(mode="before")
     @classmethod
-    def _tolerate_spec_drift(cls, data: Any) -> Any:
+    def _tolerate_spec_drift(cls, data: Any, info: ValidationInfo) -> Any:
         if not isinstance(data, dict):
+            return data
+        if not (info.context or {}).get("from_landax"):
+            # Responses keep unknown fields, but a model built in code with one is a typo.
+            # Assignment re-validates the whole model, extras from Landax included.
+            assigning = info.field_name is not None and set(data) >= set(
+                cls.model_fields
+            )
+            if not assigning and (unknown := sorted(set(data) - _known_names(cls))):
+                raise ValueError(
+                    f"{cls.__name__} has no field {', '.join(map(repr, unknown))}"
+                )
             return data
         kinds = _field_kinds(cls)
         fixed = None
@@ -51,6 +74,10 @@ def _coerce(kind: str, value: Any) -> Any:
 
 @cache
 def _field_kinds(cls: type[LandaxModel]) -> dict[str, str]:
+    # Nested models are validated inside their parent before being built themselves,
+    # and until then their annotations are unresolved forward references.
+    if not cls.__pydantic_complete__:
+        cls.model_rebuild()
     kinds = {}
     for name, field in cls.model_fields.items():
         kind = _kind(field.annotation)
@@ -82,3 +109,9 @@ class Projection(LandaxModel):
     """Base for the shape you want back from a query; pass the class as `select=`."""
 
     model_config = ConfigDict(extra="ignore")
+
+
+@cache
+def _known_names(cls: type[LandaxModel]) -> frozenset[str]:
+    fields = cls.model_fields
+    return frozenset(fields) | {f.alias for f in fields.values() if f.alias}

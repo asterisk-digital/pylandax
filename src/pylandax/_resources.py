@@ -15,2991 +15,2607 @@ class Resources:
     def _init_resources(self) -> None:
         client = cast("Client", self)
         self.absence_injuries: Resource[
-            m.AbsenceInjury, m.AbsenceInjuryWithRelations, m.AbsenceInjuryRelation
-        ] = Resource(
-            client, "AbsenceInjuries", m.AbsenceInjury, m.AbsenceInjuryWithRelations
-        )
+            m.AbsenceInjury, m.AbsenceInjuryRecord, m.AbsenceInjuryRelation
+        ] = Resource(client, "AbsenceInjuries", m.AbsenceInjury, m.AbsenceInjuryRecord)
         """Model representing an absense injury"""
         self.absence_types: Resource[
-            m.AbsenceType, m.AbsenceTypeWithRelations, m.AbsenceTypeRelation
-        ] = Resource(client, "AbsenceTypes", m.AbsenceType, m.AbsenceTypeWithRelations)
+            m.AbsenceType, m.AbsenceTypeRecord, m.AbsenceTypeRelation
+        ] = Resource(client, "AbsenceTypes", m.AbsenceType, m.AbsenceTypeRecord)
         """A model representing an absence type"""
-        self.absense: Resource[m.Absense, m.AbsenseWithRelations, m.AbsenseRelation] = (
-            Resource(client, "Absense", m.Absense, m.AbsenseWithRelations)
+        self.absense: Resource[m.Absense, m.AbsenseRecord, m.AbsenseRelation] = (
+            Resource(client, "Absense", m.Absense, m.AbsenseRecord)
         )
         """A registered absense in the system."""
-        self.allergens: Resource[
-            m.Allergen, m.AllergenWithRelations, m.AllergenRelation
-        ] = Resource(client, "Allergens", m.Allergen, m.AllergenWithRelations)
+        self.allergens: Resource[m.Allergen, m.AllergenRecord, m.AllergenRelation] = (
+            Resource(client, "Allergens", m.Allergen, m.AllergenRecord)
+        )
         """Model representing an allergen."""
         self.audit_categories: Resource[
-            m.AuditCategory, m.AuditCategoryWithRelations, m.AuditCategoryRelation
-        ] = Resource(
-            client, "AuditCategories", m.AuditCategory, m.AuditCategoryWithRelations
-        )
+            m.AuditCategory, m.AuditCategoryRecord, m.AuditCategoryRelation
+        ] = Resource(client, "AuditCategories", m.AuditCategory, m.AuditCategoryRecord)
         self.audit_groupings: Resource[
-            m.AuditGrouping, m.AuditGroupingWithRelations, m.AuditGroupingRelation
-        ] = Resource(
-            client, "AuditGroupings", m.AuditGrouping, m.AuditGroupingWithRelations
-        )
+            m.AuditGrouping, m.AuditGroupingRecord, m.AuditGroupingRelation
+        ] = Resource(client, "AuditGroupings", m.AuditGrouping, m.AuditGroupingRecord)
         self.audit_object_answers: Resource[
-            m.AuditObjectAnswer,
-            m.AuditObjectAnswerWithRelations,
-            m.AuditObjectAnswerRelation,
+            m.AuditObjectAnswer, m.AuditObjectAnswerRecord, m.AuditObjectAnswerRelation
         ] = Resource(
-            client,
-            "AuditObjectAnswers",
-            m.AuditObjectAnswer,
-            m.AuditObjectAnswerWithRelations,
+            client, "AuditObjectAnswers", m.AuditObjectAnswer, m.AuditObjectAnswerRecord
         )
         """Class AuditObjectAnswer"""
         self.audit_objects: LinkedDocumentsResource[
-            m.AuditObject, m.AuditObjectWithRelations, m.AuditObjectRelation
+            m.AuditObject, m.AuditObjectRecord, m.AuditObjectRelation
         ] = LinkedDocumentsResource(
-            client, "AuditObjects", m.AuditObject, m.AuditObjectWithRelations
+            client, "AuditObjects", m.AuditObject, m.AuditObjectRecord
         )
         """An object in an audit."""
         self.audit_statuses: Resource[
-            m.AuditStatus, m.AuditStatusWithRelations, m.AuditStatusRelation
-        ] = Resource(client, "AuditStatuses", m.AuditStatus, m.AuditStatusWithRelations)
+            m.AuditStatus, m.AuditStatusRecord, m.AuditStatusRelation
+        ] = Resource(client, "AuditStatuses", m.AuditStatus, m.AuditStatusRecord)
         """Model representing an audit status"""
         self.audit_tag_reference1s: Resource[
             m.AuditTagReference1,
-            m.AuditTagReference1WithRelations,
+            m.AuditTagReference1Record,
             m.AuditTagReference1Relation,
         ] = Resource(
             client,
             "AuditTagReference1s",
             m.AuditTagReference1,
-            m.AuditTagReference1WithRelations,
+            m.AuditTagReference1Record,
         )
         """Tag reference model for the audit module, usable for adding custom data to audits."""
         self.audit_tag_reference2s: Resource[
             m.AuditTagReference2,
-            m.AuditTagReference2WithRelations,
+            m.AuditTagReference2Record,
             m.AuditTagReference2Relation,
         ] = Resource(
             client,
             "AuditTagReference2s",
             m.AuditTagReference2,
-            m.AuditTagReference2WithRelations,
+            m.AuditTagReference2Record,
         )
         """Class AuditTagReference2"""
         self.audit_tag_reference3s: Resource[
             m.AuditTagReference3,
-            m.AuditTagReference3WithRelations,
+            m.AuditTagReference3Record,
             m.AuditTagReference3Relation,
         ] = Resource(
             client,
             "AuditTagReference3s",
             m.AuditTagReference3,
-            m.AuditTagReference3WithRelations,
+            m.AuditTagReference3Record,
         )
         """Class AuditTagReference3"""
         self.audit_tag_reference4s: Resource[
             m.AuditTagReference4,
-            m.AuditTagReference4WithRelations,
+            m.AuditTagReference4Record,
             m.AuditTagReference4Relation,
         ] = Resource(
             client,
             "AuditTagReference4s",
             m.AuditTagReference4,
-            m.AuditTagReference4WithRelations,
+            m.AuditTagReference4Record,
         )
         """Class AuditTagReference4"""
         self.audit_tag_reference5s: Resource[
             m.AuditTagReference5,
-            m.AuditTagReference5WithRelations,
+            m.AuditTagReference5Record,
             m.AuditTagReference5Relation,
         ] = Resource(
             client,
             "AuditTagReference5s",
             m.AuditTagReference5,
-            m.AuditTagReference5WithRelations,
+            m.AuditTagReference5Record,
         )
         """Class AuditTagReference5"""
         self.audit_types: Resource[
-            m.AuditType, m.AuditTypeWithRelations, m.AuditTypeRelation
-        ] = Resource(client, "AuditTypes", m.AuditType, m.AuditTypeWithRelations)
+            m.AuditType, m.AuditTypeRecord, m.AuditTypeRelation
+        ] = Resource(client, "AuditTypes", m.AuditType, m.AuditTypeRecord)
         """Model representing an audit type"""
         self.audits: LinkedDocumentsResource[
-            m.Audit, m.AuditWithRelations, m.AuditRelation
-        ] = LinkedDocumentsResource(client, "Audits", m.Audit, m.AuditWithRelations)
+            m.Audit, m.AuditRecord, m.AuditRelation
+        ] = LinkedDocumentsResource(client, "Audits", m.Audit, m.AuditRecord)
         """An audit or a protocol."""
         self.borrow_tag_reference1s: Resource[
             m.BorrowTagReference1,
-            m.BorrowTagReference1WithRelations,
+            m.BorrowTagReference1Record,
             m.BorrowTagReference1Relation,
         ] = Resource(
             client,
             "BorrowTagReference1s",
             m.BorrowTagReference1,
-            m.BorrowTagReference1WithRelations,
+            m.BorrowTagReference1Record,
         )
         """Borrow tag reference model 1"""
         self.borrow_tag_reference2s: Resource[
             m.BorrowTagReference2,
-            m.BorrowTagReference2WithRelations,
+            m.BorrowTagReference2Record,
             m.BorrowTagReference2Relation,
         ] = Resource(
             client,
             "BorrowTagReference2s",
             m.BorrowTagReference2,
-            m.BorrowTagReference2WithRelations,
+            m.BorrowTagReference2Record,
         )
         """Borrow tag reference model 2"""
         self.borrow_tag_reference3s: Resource[
             m.BorrowTagReference3,
-            m.BorrowTagReference3WithRelations,
+            m.BorrowTagReference3Record,
             m.BorrowTagReference3Relation,
         ] = Resource(
             client,
             "BorrowTagReference3s",
             m.BorrowTagReference3,
-            m.BorrowTagReference3WithRelations,
+            m.BorrowTagReference3Record,
         )
         """Borrow tag reference model 3"""
         self.borrow_tag_reference4s: Resource[
             m.BorrowTagReference4,
-            m.BorrowTagReference4WithRelations,
+            m.BorrowTagReference4Record,
             m.BorrowTagReference4Relation,
         ] = Resource(
             client,
             "BorrowTagReference4s",
             m.BorrowTagReference4,
-            m.BorrowTagReference4WithRelations,
+            m.BorrowTagReference4Record,
         )
         """Borrow tag reference model 4"""
         self.borrow_tag_reference5s: Resource[
             m.BorrowTagReference5,
-            m.BorrowTagReference5WithRelations,
+            m.BorrowTagReference5Record,
             m.BorrowTagReference5Relation,
         ] = Resource(
             client,
             "BorrowTagReference5s",
             m.BorrowTagReference5,
-            m.BorrowTagReference5WithRelations,
+            m.BorrowTagReference5Record,
         )
         """Borrow tag reference model 5"""
-        self.brands: Resource[m.Brand, m.BrandWithRelations, m.BrandRelation] = (
-            Resource(client, "Brands", m.Brand, m.BrandWithRelations)
+        self.brands: Resource[m.Brand, m.BrandRecord, m.BrandRelation] = Resource(
+            client, "Brands", m.Brand, m.BrandRecord
         )
         """Model representing car brands, as BMW, Audi, Volkswagen ..."""
         self.cell_configurations: Resource[
-            m.CellConfiguration,
-            m.CellConfigurationWithRelations,
-            m.CellConfigurationRelation,
+            m.CellConfiguration, m.CellConfigurationRecord, m.CellConfigurationRelation
         ] = Resource(
-            client,
-            "CellConfigurations",
-            m.CellConfiguration,
-            m.CellConfigurationWithRelations,
+            client, "CellConfigurations", m.CellConfiguration, m.CellConfigurationRecord
         )
         """Definition of cell configuration for the Landax APP."""
-        self.chains: Resource[m.Chain, m.ChainWithRelations, m.ChainRelation] = (
-            Resource(client, "Chains", m.Chain, m.ChainWithRelations)
+        self.chains: Resource[m.Chain, m.ChainRecord, m.ChainRelation] = Resource(
+            client, "Chains", m.Chain, m.ChainRecord
         )
         """Model representing a chain, for instance if many customers is of the same chain."""
         self.classifications: Resource[
-            m.Classification, m.ClassificationWithRelations, m.ClassificationRelation
+            m.Classification, m.ClassificationRecord, m.ClassificationRelation
         ] = Resource(
-            client, "Classifications", m.Classification, m.ClassificationWithRelations
+            client, "Classifications", m.Classification, m.ClassificationRecord
         )
         self.competence_types: Resource[
-            m.CompetenceType, m.CompetenceTypeWithRelations, m.CompetenceTypeRelation
+            m.CompetenceType, m.CompetenceTypeRecord, m.CompetenceTypeRelation
         ] = Resource(
-            client, "CompetenceTypes", m.CompetenceType, m.CompetenceTypeWithRelations
+            client, "CompetenceTypes", m.CompetenceType, m.CompetenceTypeRecord
         )
         """Represents a type of Competency."""
         self.competencies: LinkedDocumentsResource[
-            m.Competency, m.CompetencyWithRelations, m.CompetencyRelation
+            m.Competency, m.CompetencyRecord, m.CompetencyRelation
         ] = LinkedDocumentsResource(
-            client, "Competencies", m.Competency, m.CompetencyWithRelations
+            client, "Competencies", m.Competency, m.CompetencyRecord
         )
         """Model representing a persons competency."""
         self.competency_sets: Resource[
-            m.CompetencySet, m.CompetencySetWithRelations, m.CompetencySetRelation
-        ] = Resource(
-            client, "CompetencySets", m.CompetencySet, m.CompetencySetWithRelations
-        )
+            m.CompetencySet, m.CompetencySetRecord, m.CompetencySetRelation
+        ] = Resource(client, "CompetencySets", m.CompetencySet, m.CompetencySetRecord)
         """Class CompetencySet"""
         self.compliance_evaluation_links: Resource[
             m.ComplianceEvaluationLink,
-            m.ComplianceEvaluationLinkWithRelations,
+            m.ComplianceEvaluationLinkRecord,
             m.ComplianceEvaluationLinkRelation,
         ] = Resource(
             client,
             "ComplianceEvaluationLinks",
             m.ComplianceEvaluationLink,
-            m.ComplianceEvaluationLinkWithRelations,
+            m.ComplianceEvaluationLinkRecord,
         )
         """Class ComplianceEvaluationLink"""
         self.compliance_evaluation_types: Resource[
             m.ComplianceEvaluationType,
-            m.ComplianceEvaluationTypeWithRelations,
+            m.ComplianceEvaluationTypeRecord,
             m.ComplianceEvaluationTypeRelation,
         ] = Resource(
             client,
             "ComplianceEvaluationTypes",
             m.ComplianceEvaluationType,
-            m.ComplianceEvaluationTypeWithRelations,
+            m.ComplianceEvaluationTypeRecord,
         )
         """Class ComplianceEvaluationType"""
         self.compliance_evaluations: LinkedDocumentsResource[
             m.ComplianceEvaluation,
-            m.ComplianceEvaluationWithRelations,
+            m.ComplianceEvaluationRecord,
             m.ComplianceEvaluationRelation,
         ] = LinkedDocumentsResource(
             client,
             "ComplianceEvaluations",
             m.ComplianceEvaluation,
-            m.ComplianceEvaluationWithRelations,
+            m.ComplianceEvaluationRecord,
         )
         """Class ComplianceEvaluation"""
         self.compliance_requirement_groups: Resource[
             m.ComplianceRequirementGroup,
-            m.ComplianceRequirementGroupWithRelations,
+            m.ComplianceRequirementGroupRecord,
             m.ComplianceRequirementGroupRelation,
         ] = Resource(
             client,
             "ComplianceRequirementGroups",
             m.ComplianceRequirementGroup,
-            m.ComplianceRequirementGroupWithRelations,
+            m.ComplianceRequirementGroupRecord,
         )
         """Class ComplianceRequirementGroup"""
         self.compliance_requirement_links: Resource[
             m.ComplianceRequirementLink,
-            m.ComplianceRequirementLinkWithRelations,
+            m.ComplianceRequirementLinkRecord,
             m.ComplianceRequirementLinkRelation,
         ] = Resource(
             client,
             "ComplianceRequirementLinks",
             m.ComplianceRequirementLink,
-            m.ComplianceRequirementLinkWithRelations,
+            m.ComplianceRequirementLinkRecord,
         )
         """Class ComplianceRequirementLink"""
         self.compliance_requirement_points: LinkedDocumentsResource[
             m.ComplianceRequirementPoint,
-            m.ComplianceRequirementPointWithRelations,
+            m.ComplianceRequirementPointRecord,
             m.ComplianceRequirementPointRelation,
         ] = LinkedDocumentsResource(
             client,
             "ComplianceRequirementPoints",
             m.ComplianceRequirementPoint,
-            m.ComplianceRequirementPointWithRelations,
+            m.ComplianceRequirementPointRecord,
         )
         """Class ComplianceRequirementPoint"""
         self.compliance_requirement_texts: Resource[
             m.ComplianceRequirementText,
-            m.ComplianceRequirementTextWithRelations,
+            m.ComplianceRequirementTextRecord,
             m.ComplianceRequirementTextRelation,
         ] = Resource(
             client,
             "ComplianceRequirementTexts",
             m.ComplianceRequirementText,
-            m.ComplianceRequirementTextWithRelations,
+            m.ComplianceRequirementTextRecord,
         )
         """Class ComplianceRequirementText"""
         self.compliance_requirements: Resource[
             m.ComplianceRequirement,
-            m.ComplianceRequirementWithRelations,
+            m.ComplianceRequirementRecord,
             m.ComplianceRequirementRelation,
         ] = Resource(
             client,
             "ComplianceRequirements",
             m.ComplianceRequirement,
-            m.ComplianceRequirementWithRelations,
+            m.ComplianceRequirementRecord,
         )
         """A compliance requirement."""
         self.compliance_response_tag_reference1s: Resource[
             m.ComplianceResponseTagReference1,
-            m.ComplianceResponseTagReference1WithRelations,
+            m.ComplianceResponseTagReference1Record,
             m.ComplianceResponseTagReference1Relation,
         ] = Resource(
             client,
             "ComplianceResponseTagReference1s",
             m.ComplianceResponseTagReference1,
-            m.ComplianceResponseTagReference1WithRelations,
+            m.ComplianceResponseTagReference1Record,
         )
         """Class ComplianceResponseTagReference1"""
         self.compliance_response_tag_reference2s: Resource[
             m.ComplianceResponseTagReference2,
-            m.ComplianceResponseTagReference2WithRelations,
+            m.ComplianceResponseTagReference2Record,
             m.ComplianceResponseTagReference2Relation,
         ] = Resource(
             client,
             "ComplianceResponseTagReference2s",
             m.ComplianceResponseTagReference2,
-            m.ComplianceResponseTagReference2WithRelations,
+            m.ComplianceResponseTagReference2Record,
         )
         """Class ComplianceResponseTagReference2"""
         self.compliance_response_tag_reference3s: Resource[
             m.ComplianceResponseTagReference3,
-            m.ComplianceResponseTagReference3WithRelations,
+            m.ComplianceResponseTagReference3Record,
             m.ComplianceResponseTagReference3Relation,
         ] = Resource(
             client,
             "ComplianceResponseTagReference3s",
             m.ComplianceResponseTagReference3,
-            m.ComplianceResponseTagReference3WithRelations,
+            m.ComplianceResponseTagReference3Record,
         )
         """Class ComplianceResponseTagReference3"""
         self.compliance_response_tag_reference4s: Resource[
             m.ComplianceResponseTagReference4,
-            m.ComplianceResponseTagReference4WithRelations,
+            m.ComplianceResponseTagReference4Record,
             m.ComplianceResponseTagReference4Relation,
         ] = Resource(
             client,
             "ComplianceResponseTagReference4s",
             m.ComplianceResponseTagReference4,
-            m.ComplianceResponseTagReference4WithRelations,
+            m.ComplianceResponseTagReference4Record,
         )
         """Class ComplianceResponseTagReference4"""
         self.compliance_response_tag_reference5s: Resource[
             m.ComplianceResponseTagReference5,
-            m.ComplianceResponseTagReference5WithRelations,
+            m.ComplianceResponseTagReference5Record,
             m.ComplianceResponseTagReference5Relation,
         ] = Resource(
             client,
             "ComplianceResponseTagReference5s",
             m.ComplianceResponseTagReference5,
-            m.ComplianceResponseTagReference5WithRelations,
+            m.ComplianceResponseTagReference5Record,
         )
         """Class ComplianceResponseTagReference5"""
         self.compliance_responses: LinkedDocumentsResource[
             m.ComplianceResponse,
-            m.ComplianceResponseWithRelations,
+            m.ComplianceResponseRecord,
             m.ComplianceResponseRelation,
         ] = LinkedDocumentsResource(
             client,
             "ComplianceResponses",
             m.ComplianceResponse,
-            m.ComplianceResponseWithRelations,
+            m.ComplianceResponseRecord,
         )
         self.contact_persons: LinkedDocumentsResource[
-            m.ContactPerson, m.ContactPersonWithRelations, m.ContactPersonRelation
+            m.ContactPerson, m.ContactPersonRecord, m.ContactPersonRelation
         ] = LinkedDocumentsResource(
-            client, "ContactPersons", m.ContactPerson, m.ContactPersonWithRelations
+            client, "ContactPersons", m.ContactPerson, m.ContactPersonRecord
         )
         """Model representing a contact person for a customer, a project, a contact or another type of contact person."""
         self.contract_price_groups: Resource[
             m.ContractPriceGroup,
-            m.ContractPriceGroupWithRelations,
+            m.ContractPriceGroupRecord,
             m.ContractPriceGroupRelation,
         ] = Resource(
             client,
             "ContractPriceGroups",
             m.ContractPriceGroup,
-            m.ContractPriceGroupWithRelations,
+            m.ContractPriceGroupRecord,
         )
         """Class ContractPriceGroup"""
         self.contract_statuses: Resource[
-            m.ContractStatus, m.ContractStatusWithRelations, m.ContractStatusRelation
+            m.ContractStatus, m.ContractStatusRecord, m.ContractStatusRelation
         ] = Resource(
-            client, "ContractStatuses", m.ContractStatus, m.ContractStatusWithRelations
+            client, "ContractStatuses", m.ContractStatus, m.ContractStatusRecord
         )
         """Class ContractStatus"""
         self.contract_tag_reference1s: Resource[
             m.ContractTagReference1,
-            m.ContractTagReference1WithRelations,
+            m.ContractTagReference1Record,
             m.ContractTagReference1Relation,
         ] = Resource(
             client,
             "ContractTagReference1s",
             m.ContractTagReference1,
-            m.ContractTagReference1WithRelations,
+            m.ContractTagReference1Record,
         )
         """Class ContractTagReference1"""
         self.contract_tag_reference2s: Resource[
             m.ContractTagReference2,
-            m.ContractTagReference2WithRelations,
+            m.ContractTagReference2Record,
             m.ContractTagReference2Relation,
         ] = Resource(
             client,
             "ContractTagReference2s",
             m.ContractTagReference2,
-            m.ContractTagReference2WithRelations,
+            m.ContractTagReference2Record,
         )
         """Class ContractTagReference2"""
         self.contract_tag_reference3s: Resource[
             m.ContractTagReference3,
-            m.ContractTagReference3WithRelations,
+            m.ContractTagReference3Record,
             m.ContractTagReference3Relation,
         ] = Resource(
             client,
             "ContractTagReference3s",
             m.ContractTagReference3,
-            m.ContractTagReference3WithRelations,
+            m.ContractTagReference3Record,
         )
         """Class ContractTagReference3"""
         self.contract_tag_reference4s: Resource[
             m.ContractTagReference4,
-            m.ContractTagReference4WithRelations,
+            m.ContractTagReference4Record,
             m.ContractTagReference4Relation,
         ] = Resource(
             client,
             "ContractTagReference4s",
             m.ContractTagReference4,
-            m.ContractTagReference4WithRelations,
+            m.ContractTagReference4Record,
         )
         """Class ContractTagReference4"""
         self.contract_tag_reference5s: Resource[
             m.ContractTagReference5,
-            m.ContractTagReference5WithRelations,
+            m.ContractTagReference5Record,
             m.ContractTagReference5Relation,
         ] = Resource(
             client,
             "ContractTagReference5s",
             m.ContractTagReference5,
-            m.ContractTagReference5WithRelations,
+            m.ContractTagReference5Record,
         )
         """Class ContractTagReference5"""
         self.contract_types: Resource[
-            m.ContractType, m.ContractTypeWithRelations, m.ContractTypeRelation
-        ] = Resource(
-            client, "ContractTypes", m.ContractType, m.ContractTypeWithRelations
-        )
+            m.ContractType, m.ContractTypeRecord, m.ContractTypeRelation
+        ] = Resource(client, "ContractTypes", m.ContractType, m.ContractTypeRecord)
         """Class ContractType"""
         self.contracts: LinkedDocumentsResource[
-            m.Contract, m.ContractWithRelations, m.ContractRelation
-        ] = LinkedDocumentsResource(
-            client, "Contracts", m.Contract, m.ContractWithRelations
-        )
+            m.Contract, m.ContractRecord, m.ContractRelation
+        ] = LinkedDocumentsResource(client, "Contracts", m.Contract, m.ContractRecord)
         """Class Contract"""
         self.coworker_functions: Resource[
-            m.CoworkerFunction,
-            m.CoworkerFunctionWithRelations,
-            m.CoworkerFunctionRelation,
+            m.CoworkerFunction, m.CoworkerFunctionRecord, m.CoworkerFunctionRelation
         ] = Resource(
-            client,
-            "CoworkerFunctions",
-            m.CoworkerFunction,
-            m.CoworkerFunctionWithRelations,
+            client, "CoworkerFunctions", m.CoworkerFunction, m.CoworkerFunctionRecord
         )
         """This model represents a function or a role in a company. Roles may be HMS-responsible, CEO, Personell responsible etc."""
         self.coworkers: LinkedDocumentsResource[
-            m.Coworker, m.CoworkerWithRelations, m.CoworkerRelation
-        ] = LinkedDocumentsResource(
-            client, "Coworkers", m.Coworker, m.CoworkerWithRelations
-        )
+            m.Coworker, m.CoworkerRecord, m.CoworkerRelation
+        ] = LinkedDocumentsResource(client, "Coworkers", m.Coworker, m.CoworkerRecord)
         """Model representing a Coworker. This is the only model used to authenticate someone to the system. There will always be a 'currently logged on coworker' available. The only way to make a coworker autheticateable, is to give him a password. That is currently only possible from within the web..."""
         self.custom_data_configs: Resource[
-            m.CustomDataConfig,
-            m.CustomDataConfigWithRelations,
-            m.CustomDataConfigRelation,
+            m.CustomDataConfig, m.CustomDataConfigRecord, m.CustomDataConfigRelation
         ] = Resource(
-            client,
-            "CustomDataConfigs",
-            m.CustomDataConfig,
-            m.CustomDataConfigWithRelations,
+            client, "CustomDataConfigs", m.CustomDataConfig, m.CustomDataConfigRecord
         )
         """Every record in CustomDataConfig, will have it's own API-endpoint at CustomData::[CustomDataConfig.Id], example: CustomData::4."""
         self.custom_fields: Resource[
-            m.CustomField, m.CustomFieldWithRelations, m.CustomFieldRelation
-        ] = Resource(client, "CustomFields", m.CustomField, m.CustomFieldWithRelations)
+            m.CustomField, m.CustomFieldRecord, m.CustomFieldRelation
+        ] = Resource(client, "CustomFields", m.CustomField, m.CustomFieldRecord)
         """Custom field definition."""
         self.customer_categories: Resource[
-            m.CustomerCategory,
-            m.CustomerCategoryWithRelations,
-            m.CustomerCategoryRelation,
+            m.CustomerCategory, m.CustomerCategoryRecord, m.CustomerCategoryRelation
         ] = Resource(
-            client,
-            "CustomerCategories",
-            m.CustomerCategory,
-            m.CustomerCategoryWithRelations,
+            client, "CustomerCategories", m.CustomerCategory, m.CustomerCategoryRecord
         )
         """Customer category model"""
         self.customers: LinkedDocumentsResource[
-            m.Customer, m.CustomerWithRelations, m.CustomerRelation
-        ] = LinkedDocumentsResource(
-            client, "Customers", m.Customer, m.CustomerWithRelations
-        )
+            m.Customer, m.CustomerRecord, m.CustomerRelation
+        ] = LinkedDocumentsResource(client, "Customers", m.Customer, m.CustomerRecord)
         """Model representing a Customer, the most important model of the CRM part of Landax."""
         self.dashboard_contents: Resource[
-            m.DashboardContent,
-            m.DashboardContentWithRelations,
-            m.DashboardContentRelation,
+            m.DashboardContent, m.DashboardContentRecord, m.DashboardContentRelation
         ] = Resource(
-            client,
-            "DashboardContents",
-            m.DashboardContent,
-            m.DashboardContentWithRelations,
+            client, "DashboardContents", m.DashboardContent, m.DashboardContentRecord
         )
         """Model for a gadget on a dashboard."""
         self.dashboards: Resource[
-            m.Dashboard, m.DashboardWithRelations, m.DashboardRelation
-        ] = Resource(client, "Dashboards", m.Dashboard, m.DashboardWithRelations)
+            m.Dashboard, m.DashboardRecord, m.DashboardRelation
+        ] = Resource(client, "Dashboards", m.Dashboard, m.DashboardRecord)
         """Class Dashboard"""
         self.data_filters: Resource[
-            m.DataFilter, m.DataFilterWithRelations, m.DataFilterRelation
-        ] = Resource(client, "DataFilters", m.DataFilter, m.DataFilterWithRelations)
+            m.DataFilter, m.DataFilterRecord, m.DataFilterRelation
+        ] = Resource(client, "DataFilters", m.DataFilter, m.DataFilterRecord)
         """Model representing a saved data filter"""
         self.data_log_categories: Resource[
-            m.DataLogCategory, m.DataLogCategoryWithRelations, m.DataLogCategoryRelation
+            m.DataLogCategory, m.DataLogCategoryRecord, m.DataLogCategoryRelation
         ] = Resource(
-            client,
-            "DataLogCategories",
-            m.DataLogCategory,
-            m.DataLogCategoryWithRelations,
+            client, "DataLogCategories", m.DataLogCategory, m.DataLogCategoryRecord
         )
         """Categories of Data Logs"""
         self.data_log_line_types: Resource[
-            m.DataLogLineType, m.DataLogLineTypeWithRelations, m.DataLogLineTypeRelation
+            m.DataLogLineType, m.DataLogLineTypeRecord, m.DataLogLineTypeRelation
         ] = Resource(
-            client,
-            "DataLogLineTypes",
-            m.DataLogLineType,
-            m.DataLogLineTypeWithRelations,
+            client, "DataLogLineTypes", m.DataLogLineType, m.DataLogLineTypeRecord
         )
         """Types of Data Log Lines"""
         self.data_log_lines: Resource[
-            m.DataLogLine, m.DataLogLineWithRelations, m.DataLogLineRelation
-        ] = Resource(client, "DataLogLines", m.DataLogLine, m.DataLogLineWithRelations)
+            m.DataLogLine, m.DataLogLineRecord, m.DataLogLineRelation
+        ] = Resource(client, "DataLogLines", m.DataLogLine, m.DataLogLineRecord)
         """Model for data logs on equipment"""
         self.data_log_type_lines: Resource[
-            m.DataLogTypeLine, m.DataLogTypeLineWithRelations, m.DataLogTypeLineRelation
+            m.DataLogTypeLine, m.DataLogTypeLineRecord, m.DataLogTypeLineRelation
         ] = Resource(
-            client,
-            "DataLogTypeLines",
-            m.DataLogTypeLine,
-            m.DataLogTypeLineWithRelations,
+            client, "DataLogTypeLines", m.DataLogTypeLine, m.DataLogTypeLineRecord
         )
         """The lines connected to a DataLogType."""
         self.data_log_type_links: Resource[
-            m.DataLogTypeLink, m.DataLogTypeLinkWithRelations, m.DataLogTypeLinkRelation
+            m.DataLogTypeLink, m.DataLogTypeLinkRecord, m.DataLogTypeLinkRelation
         ] = Resource(
-            client,
-            "DataLogTypeLinks",
-            m.DataLogTypeLink,
-            m.DataLogTypeLinkWithRelations,
+            client, "DataLogTypeLinks", m.DataLogTypeLink, m.DataLogTypeLinkRecord
         )
         """The links between DataLogType and different modules."""
         self.data_log_types: Resource[
-            m.DataLogType, m.DataLogTypeWithRelations, m.DataLogTypeRelation
-        ] = Resource(client, "DataLogTypes", m.DataLogType, m.DataLogTypeWithRelations)
+            m.DataLogType, m.DataLogTypeRecord, m.DataLogTypeRelation
+        ] = Resource(client, "DataLogTypes", m.DataLogType, m.DataLogTypeRecord)
         """Types of Data Logs"""
-        self.data_logs: Resource[
-            m.DataLog, m.DataLogWithRelations, m.DataLogRelation
-        ] = Resource(client, "DataLogs", m.DataLog, m.DataLogWithRelations)
+        self.data_logs: Resource[m.DataLog, m.DataLogRecord, m.DataLogRelation] = (
+            Resource(client, "DataLogs", m.DataLog, m.DataLogRecord)
+        )
         """Model for data logs on equipment"""
         self.department_tag_reference1s: Resource[
             m.DepartmentTagReference1,
-            m.DepartmentTagReference1WithRelations,
+            m.DepartmentTagReference1Record,
             m.DepartmentTagReference1Relation,
         ] = Resource(
             client,
             "DepartmentTagReference1s",
             m.DepartmentTagReference1,
-            m.DepartmentTagReference1WithRelations,
+            m.DepartmentTagReference1Record,
         )
         """Tag references is custom for the instance."""
         self.department_tag_reference2s: Resource[
             m.DepartmentTagReference2,
-            m.DepartmentTagReference2WithRelations,
+            m.DepartmentTagReference2Record,
             m.DepartmentTagReference2Relation,
         ] = Resource(
             client,
             "DepartmentTagReference2s",
             m.DepartmentTagReference2,
-            m.DepartmentTagReference2WithRelations,
+            m.DepartmentTagReference2Record,
         )
         """Tag references is custom for the instance."""
         self.department_tag_reference3s: Resource[
             m.DepartmentTagReference3,
-            m.DepartmentTagReference3WithRelations,
+            m.DepartmentTagReference3Record,
             m.DepartmentTagReference3Relation,
         ] = Resource(
             client,
             "DepartmentTagReference3s",
             m.DepartmentTagReference3,
-            m.DepartmentTagReference3WithRelations,
+            m.DepartmentTagReference3Record,
         )
         """Tag references is custom for the instance."""
         self.department_tag_reference4s: Resource[
             m.DepartmentTagReference4,
-            m.DepartmentTagReference4WithRelations,
+            m.DepartmentTagReference4Record,
             m.DepartmentTagReference4Relation,
         ] = Resource(
             client,
             "DepartmentTagReference4s",
             m.DepartmentTagReference4,
-            m.DepartmentTagReference4WithRelations,
+            m.DepartmentTagReference4Record,
         )
         """Tag references is custom for the instance."""
         self.department_tag_reference5s: Resource[
             m.DepartmentTagReference5,
-            m.DepartmentTagReference5WithRelations,
+            m.DepartmentTagReference5Record,
             m.DepartmentTagReference5Relation,
         ] = Resource(
             client,
             "DepartmentTagReference5s",
             m.DepartmentTagReference5,
-            m.DepartmentTagReference5WithRelations,
+            m.DepartmentTagReference5Record,
         )
         """Tag references is custom for the instance."""
         self.departments: LinkedDocumentsResource[
-            m.Department, m.DepartmentWithRelations, m.DepartmentRelation
+            m.Department, m.DepartmentRecord, m.DepartmentRelation
         ] = LinkedDocumentsResource(
-            client, "Departments", m.Department, m.DepartmentWithRelations
+            client, "Departments", m.Department, m.DepartmentRecord
         )
         """This model represents a department in the company. Adding members to a department will set permissions on the members various places in the system."""
         self.document_categories: Resource[
-            m.DocumentCategory,
-            m.DocumentCategoryWithRelations,
-            m.DocumentCategoryRelation,
+            m.DocumentCategory, m.DocumentCategoryRecord, m.DocumentCategoryRelation
         ] = Resource(
-            client,
-            "DocumentCategories",
-            m.DocumentCategory,
-            m.DocumentCategoryWithRelations,
+            client, "DocumentCategories", m.DocumentCategory, m.DocumentCategoryRecord
         )
         self.document_folders: Resource[
-            m.DocumentFolder, m.DocumentFolderWithRelations, m.DocumentFolderRelation
+            m.DocumentFolder, m.DocumentFolderRecord, m.DocumentFolderRelation
         ] = Resource(
-            client, "DocumentFolders", m.DocumentFolder, m.DocumentFolderWithRelations
+            client, "DocumentFolders", m.DocumentFolder, m.DocumentFolderRecord
         )
         """Model representing a folder in the document library, or in a module frame."""
         self.document_links: Resource[
-            m.DocumentLink, m.DocumentLinkWithRelations, m.DocumentLinkRelation
-        ] = Resource(
-            client, "DocumentLinks", m.DocumentLink, m.DocumentLinkWithRelations
-        )
+            m.DocumentLink, m.DocumentLinkRecord, m.DocumentLinkRelation
+        ] = Resource(client, "DocumentLinks", m.DocumentLink, m.DocumentLinkRecord)
         """Class DocumentLink"""
         self.document_types: Resource[
-            m.DocumentType, m.DocumentTypeWithRelations, m.DocumentTypeRelation
-        ] = Resource(
-            client, "DocumentTypes", m.DocumentType, m.DocumentTypeWithRelations
-        )
+            m.DocumentType, m.DocumentTypeRecord, m.DocumentTypeRelation
+        ] = Resource(client, "DocumentTypes", m.DocumentType, m.DocumentTypeRecord)
         self.document_version_tag_reference10s: Resource[
             m.DocumentVersionTagReference10,
-            m.DocumentVersionTagReference10WithRelations,
+            m.DocumentVersionTagReference10Record,
             m.DocumentVersionTagReference10Relation,
         ] = Resource(
             client,
             "DocumentVersionTagReference10s",
             m.DocumentVersionTagReference10,
-            m.DocumentVersionTagReference10WithRelations,
+            m.DocumentVersionTagReference10Record,
         )
         """Tag references is custom for the instance."""
         self.document_version_tag_reference1s: Resource[
             m.DocumentVersionTagReference1,
-            m.DocumentVersionTagReference1WithRelations,
+            m.DocumentVersionTagReference1Record,
             m.DocumentVersionTagReference1Relation,
         ] = Resource(
             client,
             "DocumentVersionTagReference1s",
             m.DocumentVersionTagReference1,
-            m.DocumentVersionTagReference1WithRelations,
+            m.DocumentVersionTagReference1Record,
         )
         """Tag references is custom for the instance."""
         self.document_version_tag_reference2s: Resource[
             m.DocumentVersionTagReference2,
-            m.DocumentVersionTagReference2WithRelations,
+            m.DocumentVersionTagReference2Record,
             m.DocumentVersionTagReference2Relation,
         ] = Resource(
             client,
             "DocumentVersionTagReference2s",
             m.DocumentVersionTagReference2,
-            m.DocumentVersionTagReference2WithRelations,
+            m.DocumentVersionTagReference2Record,
         )
         """Tag references is custom for the instance."""
         self.document_version_tag_reference3s: Resource[
             m.DocumentVersionTagReference3,
-            m.DocumentVersionTagReference3WithRelations,
+            m.DocumentVersionTagReference3Record,
             m.DocumentVersionTagReference3Relation,
         ] = Resource(
             client,
             "DocumentVersionTagReference3s",
             m.DocumentVersionTagReference3,
-            m.DocumentVersionTagReference3WithRelations,
+            m.DocumentVersionTagReference3Record,
         )
         """Tag references is custom for the instance."""
         self.document_version_tag_reference4s: Resource[
             m.DocumentVersionTagReference4,
-            m.DocumentVersionTagReference4WithRelations,
+            m.DocumentVersionTagReference4Record,
             m.DocumentVersionTagReference4Relation,
         ] = Resource(
             client,
             "DocumentVersionTagReference4s",
             m.DocumentVersionTagReference4,
-            m.DocumentVersionTagReference4WithRelations,
+            m.DocumentVersionTagReference4Record,
         )
         """Tag references is custom for the instance."""
         self.document_version_tag_reference5s: Resource[
             m.DocumentVersionTagReference5,
-            m.DocumentVersionTagReference5WithRelations,
+            m.DocumentVersionTagReference5Record,
             m.DocumentVersionTagReference5Relation,
         ] = Resource(
             client,
             "DocumentVersionTagReference5s",
             m.DocumentVersionTagReference5,
-            m.DocumentVersionTagReference5WithRelations,
+            m.DocumentVersionTagReference5Record,
         )
         """Tag references is custom for the instance."""
         self.document_version_tag_reference6s: Resource[
             m.DocumentVersionTagReference6,
-            m.DocumentVersionTagReference6WithRelations,
+            m.DocumentVersionTagReference6Record,
             m.DocumentVersionTagReference6Relation,
         ] = Resource(
             client,
             "DocumentVersionTagReference6s",
             m.DocumentVersionTagReference6,
-            m.DocumentVersionTagReference6WithRelations,
+            m.DocumentVersionTagReference6Record,
         )
         """Tag references is custom for the instance."""
         self.document_version_tag_reference7s: Resource[
             m.DocumentVersionTagReference7,
-            m.DocumentVersionTagReference7WithRelations,
+            m.DocumentVersionTagReference7Record,
             m.DocumentVersionTagReference7Relation,
         ] = Resource(
             client,
             "DocumentVersionTagReference7s",
             m.DocumentVersionTagReference7,
-            m.DocumentVersionTagReference7WithRelations,
+            m.DocumentVersionTagReference7Record,
         )
         """Tag references is custom for the instance."""
         self.document_version_tag_reference8s: Resource[
             m.DocumentVersionTagReference8,
-            m.DocumentVersionTagReference8WithRelations,
+            m.DocumentVersionTagReference8Record,
             m.DocumentVersionTagReference8Relation,
         ] = Resource(
             client,
             "DocumentVersionTagReference8s",
             m.DocumentVersionTagReference8,
-            m.DocumentVersionTagReference8WithRelations,
+            m.DocumentVersionTagReference8Record,
         )
         """Tag references is custom for the instance."""
         self.document_version_tag_reference9s: Resource[
             m.DocumentVersionTagReference9,
-            m.DocumentVersionTagReference9WithRelations,
+            m.DocumentVersionTagReference9Record,
             m.DocumentVersionTagReference9Relation,
         ] = Resource(
             client,
             "DocumentVersionTagReference9s",
             m.DocumentVersionTagReference9,
-            m.DocumentVersionTagReference9WithRelations,
+            m.DocumentVersionTagReference9Record,
         )
         """Tag references is custom for the instance."""
         self.document_versions: Resource[
-            m.DocumentVersion, m.DocumentVersionWithRelations, m.DocumentVersionRelation
+            m.DocumentVersion, m.DocumentVersionRecord, m.DocumentVersionRelation
         ] = Resource(
-            client,
-            "DocumentVersions",
-            m.DocumentVersion,
-            m.DocumentVersionWithRelations,
+            client, "DocumentVersions", m.DocumentVersion, m.DocumentVersionRecord
         )
         """Model representing a version of a Document"""
         self.documentation_requests: Resource[
             m.DocumentationRequest,
-            m.DocumentationRequestWithRelations,
+            m.DocumentationRequestRecord,
             m.DocumentationRequestRelation,
         ] = Resource(
             client,
             "DocumentationRequests",
             m.DocumentationRequest,
-            m.DocumentationRequestWithRelations,
+            m.DocumentationRequestRecord,
         )
         """Model representing a request for a document"""
         self.documentation_responses: Resource[
             m.DocumentationResponse,
-            m.DocumentationResponseWithRelations,
+            m.DocumentationResponseRecord,
             m.DocumentationResponseRelation,
         ] = Resource(
             client,
             "DocumentationResponses",
             m.DocumentationResponse,
-            m.DocumentationResponseWithRelations,
+            m.DocumentationResponseRecord,
         )
         """Model representing an actual connection between documentation request and the target."""
         self.documents: DocumentsResource = DocumentsResource(
-            client, "Documents", m.Document, m.DocumentWithRelations
+            client, "Documents", m.Document, m.DocumentRecord
         )
         """Model representing a Document"""
         self.economy_accounts: Resource[
-            m.EconomyAccount, m.EconomyAccountWithRelations, m.EconomyAccountRelation
+            m.EconomyAccount, m.EconomyAccountRecord, m.EconomyAccountRelation
         ] = Resource(
-            client, "EconomyAccounts", m.EconomyAccount, m.EconomyAccountWithRelations
+            client, "EconomyAccounts", m.EconomyAccount, m.EconomyAccountRecord
         )
         """Model representing an economy account."""
         self.economy_lines: LinkedDocumentsResource[
-            m.EconomyLine, m.EconomyLineWithRelations, m.EconomyLineRelation
+            m.EconomyLine, m.EconomyLineRecord, m.EconomyLineRelation
         ] = LinkedDocumentsResource(
-            client, "EconomyLines", m.EconomyLine, m.EconomyLineWithRelations
+            client, "EconomyLines", m.EconomyLine, m.EconomyLineRecord
         )
         """Model representing a happening in the economy, like a project cost, equipment reparation, product bought or another happening that represents money in or out."""
         self.edit_form_fields: Resource[
-            m.EditFormField, m.EditFormFieldWithRelations, m.EditFormFieldRelation
-        ] = Resource(
-            client, "EditFormFields", m.EditFormField, m.EditFormFieldWithRelations
-        )
+            m.EditFormField, m.EditFormFieldRecord, m.EditFormFieldRelation
+        ] = Resource(client, "EditFormFields", m.EditFormField, m.EditFormFieldRecord)
         self.edit_form_sections: Resource[
-            m.EditFormSection, m.EditFormSectionWithRelations, m.EditFormSectionRelation
+            m.EditFormSection, m.EditFormSectionRecord, m.EditFormSectionRelation
         ] = Resource(
-            client,
-            "EditFormSections",
-            m.EditFormSection,
-            m.EditFormSectionWithRelations,
+            client, "EditFormSections", m.EditFormSection, m.EditFormSectionRecord
         )
-        self.edit_forms: Resource[
-            m.EditForm, m.EditFormWithRelations, m.EditFormRelation
-        ] = Resource(client, "EditForms", m.EditForm, m.EditFormWithRelations)
+        self.edit_forms: Resource[m.EditForm, m.EditFormRecord, m.EditFormRelation] = (
+            Resource(client, "EditForms", m.EditForm, m.EditFormRecord)
+        )
         self.email_log_bindings: Resource[
-            m.EmailLogBinding, m.EmailLogBindingWithRelations, m.EmailLogBindingRelation
+            m.EmailLogBinding, m.EmailLogBindingRecord, m.EmailLogBindingRelation
         ] = Resource(
-            client,
-            "EmailLogBindings",
-            m.EmailLogBinding,
-            m.EmailLogBindingWithRelations,
+            client, "EmailLogBindings", m.EmailLogBinding, m.EmailLogBindingRecord
         )
-        self.email_logs: Resource[
-            m.EmailLog, m.EmailLogWithRelations, m.EmailLogRelation
-        ] = Resource(client, "EmailLogs", m.EmailLog, m.EmailLogWithRelations)
+        self.email_logs: Resource[m.EmailLog, m.EmailLogRecord, m.EmailLogRelation] = (
+            Resource(client, "EmailLogs", m.EmailLog, m.EmailLogRecord)
+        )
         self.emergency_alarm_persons: Resource[
             m.EmergencyAlarmPerson,
-            m.EmergencyAlarmPersonWithRelations,
+            m.EmergencyAlarmPersonRecord,
             m.EmergencyAlarmPersonRelation,
         ] = Resource(
             client,
             "EmergencyAlarmPersons",
             m.EmergencyAlarmPerson,
-            m.EmergencyAlarmPersonWithRelations,
+            m.EmergencyAlarmPersonRecord,
         )
         """Class EmergencyAlarmPerson"""
         self.emergency_alarms: Resource[
-            m.EmergencyAlarm, m.EmergencyAlarmWithRelations, m.EmergencyAlarmRelation
+            m.EmergencyAlarm, m.EmergencyAlarmRecord, m.EmergencyAlarmRelation
         ] = Resource(
-            client, "EmergencyAlarms", m.EmergencyAlarm, m.EmergencyAlarmWithRelations
+            client, "EmergencyAlarms", m.EmergencyAlarm, m.EmergencyAlarmRecord
         )
         """Data model for emergency alarms."""
         self.emergency_statuses: Resource[
-            m.EmergencyStatus, m.EmergencyStatusWithRelations, m.EmergencyStatusRelation
+            m.EmergencyStatus, m.EmergencyStatusRecord, m.EmergencyStatusRelation
         ] = Resource(
-            client,
-            "EmergencyStatuses",
-            m.EmergencyStatus,
-            m.EmergencyStatusWithRelations,
+            client, "EmergencyStatuses", m.EmergencyStatus, m.EmergencyStatusRecord
         )
         """Data model for emergency status"""
         self.equipment: LinkedDocumentsResource[
-            m.Equipment, m.EquipmentWithRelations, m.EquipmentRelation
-        ] = LinkedDocumentsResource(
-            client, "Equipment", m.Equipment, m.EquipmentWithRelations
-        )
+            m.Equipment, m.EquipmentRecord, m.EquipmentRelation
+        ] = LinkedDocumentsResource(client, "Equipment", m.Equipment, m.EquipmentRecord)
         """Model representing an equipemnt"""
         self.equipment_borrows: LinkedDocumentsResource[
-            m.EquipmentBorrow, m.EquipmentBorrowWithRelations, m.EquipmentBorrowRelation
+            m.EquipmentBorrow, m.EquipmentBorrowRecord, m.EquipmentBorrowRelation
         ] = LinkedDocumentsResource(
-            client,
-            "EquipmentBorrows",
-            m.EquipmentBorrow,
-            m.EquipmentBorrowWithRelations,
+            client, "EquipmentBorrows", m.EquipmentBorrow, m.EquipmentBorrowRecord
         )
         """Model representing a borrow of an equipment"""
         self.equipment_groups: Resource[
-            m.EquipmentGroup, m.EquipmentGroupWithRelations, m.EquipmentGroupRelation
+            m.EquipmentGroup, m.EquipmentGroupRecord, m.EquipmentGroupRelation
         ] = Resource(
-            client, "EquipmentGroups", m.EquipmentGroup, m.EquipmentGroupWithRelations
+            client, "EquipmentGroups", m.EquipmentGroup, m.EquipmentGroupRecord
         )
         """Model for equipment group"""
         self.equipment_statuses: Resource[
-            m.EquipmentStatus, m.EquipmentStatusWithRelations, m.EquipmentStatusRelation
+            m.EquipmentStatus, m.EquipmentStatusRecord, m.EquipmentStatusRelation
         ] = Resource(
-            client,
-            "EquipmentStatuses",
-            m.EquipmentStatus,
-            m.EquipmentStatusWithRelations,
+            client, "EquipmentStatuses", m.EquipmentStatus, m.EquipmentStatusRecord
         )
         """Class EquipmentStatus"""
         self.equipment_tag_reference10s: Resource[
             m.EquipmentTagReference10,
-            m.EquipmentTagReference10WithRelations,
+            m.EquipmentTagReference10Record,
             m.EquipmentTagReference10Relation,
         ] = Resource(
             client,
             "EquipmentTagReference10s",
             m.EquipmentTagReference10,
-            m.EquipmentTagReference10WithRelations,
+            m.EquipmentTagReference10Record,
         )
         """Tag references is custom for the instance."""
         self.equipment_tag_reference1s: Resource[
             m.EquipmentTagReference1,
-            m.EquipmentTagReference1WithRelations,
+            m.EquipmentTagReference1Record,
             m.EquipmentTagReference1Relation,
         ] = Resource(
             client,
             "EquipmentTagReference1s",
             m.EquipmentTagReference1,
-            m.EquipmentTagReference1WithRelations,
+            m.EquipmentTagReference1Record,
         )
         """Tag references is custom for the instance."""
         self.equipment_tag_reference2s: Resource[
             m.EquipmentTagReference2,
-            m.EquipmentTagReference2WithRelations,
+            m.EquipmentTagReference2Record,
             m.EquipmentTagReference2Relation,
         ] = Resource(
             client,
             "EquipmentTagReference2s",
             m.EquipmentTagReference2,
-            m.EquipmentTagReference2WithRelations,
+            m.EquipmentTagReference2Record,
         )
         """Tag references is custom for the instance."""
         self.equipment_tag_reference3s: Resource[
             m.EquipmentTagReference3,
-            m.EquipmentTagReference3WithRelations,
+            m.EquipmentTagReference3Record,
             m.EquipmentTagReference3Relation,
         ] = Resource(
             client,
             "EquipmentTagReference3s",
             m.EquipmentTagReference3,
-            m.EquipmentTagReference3WithRelations,
+            m.EquipmentTagReference3Record,
         )
         """Tag references is custom for the instance."""
         self.equipment_tag_reference4s: Resource[
             m.EquipmentTagReference4,
-            m.EquipmentTagReference4WithRelations,
+            m.EquipmentTagReference4Record,
             m.EquipmentTagReference4Relation,
         ] = Resource(
             client,
             "EquipmentTagReference4s",
             m.EquipmentTagReference4,
-            m.EquipmentTagReference4WithRelations,
+            m.EquipmentTagReference4Record,
         )
         """Tag references is custom for the instance."""
         self.equipment_tag_reference5s: Resource[
             m.EquipmentTagReference5,
-            m.EquipmentTagReference5WithRelations,
+            m.EquipmentTagReference5Record,
             m.EquipmentTagReference5Relation,
         ] = Resource(
             client,
             "EquipmentTagReference5s",
             m.EquipmentTagReference5,
-            m.EquipmentTagReference5WithRelations,
+            m.EquipmentTagReference5Record,
         )
         """Tag references is custom for the instance."""
         self.equipment_tag_reference6s: Resource[
             m.EquipmentTagReference6,
-            m.EquipmentTagReference6WithRelations,
+            m.EquipmentTagReference6Record,
             m.EquipmentTagReference6Relation,
         ] = Resource(
             client,
             "EquipmentTagReference6s",
             m.EquipmentTagReference6,
-            m.EquipmentTagReference6WithRelations,
+            m.EquipmentTagReference6Record,
         )
         """Tag references is custom for the instance."""
         self.equipment_tag_reference7s: Resource[
             m.EquipmentTagReference7,
-            m.EquipmentTagReference7WithRelations,
+            m.EquipmentTagReference7Record,
             m.EquipmentTagReference7Relation,
         ] = Resource(
             client,
             "EquipmentTagReference7s",
             m.EquipmentTagReference7,
-            m.EquipmentTagReference7WithRelations,
+            m.EquipmentTagReference7Record,
         )
         """Tag references is custom for the instance."""
         self.equipment_tag_reference8s: Resource[
             m.EquipmentTagReference8,
-            m.EquipmentTagReference8WithRelations,
+            m.EquipmentTagReference8Record,
             m.EquipmentTagReference8Relation,
         ] = Resource(
             client,
             "EquipmentTagReference8s",
             m.EquipmentTagReference8,
-            m.EquipmentTagReference8WithRelations,
+            m.EquipmentTagReference8Record,
         )
         """Tag references is custom for the instance."""
         self.equipment_tag_reference9s: Resource[
             m.EquipmentTagReference9,
-            m.EquipmentTagReference9WithRelations,
+            m.EquipmentTagReference9Record,
             m.EquipmentTagReference9Relation,
         ] = Resource(
             client,
             "EquipmentTagReference9s",
             m.EquipmentTagReference9,
-            m.EquipmentTagReference9WithRelations,
+            m.EquipmentTagReference9Record,
         )
         """Tag references is custom for the instance."""
         self.external_applications: Resource[
             m.ExternalApplication,
-            m.ExternalApplicationWithRelations,
+            m.ExternalApplicationRecord,
             m.ExternalApplicationRelation,
         ] = Resource(
             client,
             "ExternalApplications",
             m.ExternalApplication,
-            m.ExternalApplicationWithRelations,
+            m.ExternalApplicationRecord,
         )
-        self.fields: Resource[m.Field, m.FieldWithRelations, m.FieldRelation] = (
-            Resource(client, "Fields", m.Field, m.FieldWithRelations)
+        self.fields: Resource[m.Field, m.FieldRecord, m.FieldRelation] = Resource(
+            client, "Fields", m.Field, m.FieldRecord
         )
-        self.files: Resource[m.File, m.FileWithRelations, m.FileRelation] = Resource(
-            client, "Files", m.File, m.FileWithRelations
+        self.files: Resource[m.File, m.FileRecord, m.FileRelation] = Resource(
+            client, "Files", m.File, m.FileRecord
         )
         """Model representing a file with file content. The only solution for saving great amount of data in Landax is the usage of File. All data in Document is stored in a File."""
         self.flowchart_connectors: Resource[
             m.FlowchartConnector,
-            m.FlowchartConnectorWithRelations,
+            m.FlowchartConnectorRecord,
             m.FlowchartConnectorRelation,
         ] = Resource(
             client,
             "FlowchartConnectors",
             m.FlowchartConnector,
-            m.FlowchartConnectorWithRelations,
+            m.FlowchartConnectorRecord,
         )
         """Class FlowchartConnector"""
         self.flowchart_objects: Resource[
-            m.FlowchartObject, m.FlowchartObjectWithRelations, m.FlowchartObjectRelation
+            m.FlowchartObject, m.FlowchartObjectRecord, m.FlowchartObjectRelation
         ] = Resource(
-            client,
-            "FlowchartObjects",
-            m.FlowchartObject,
-            m.FlowchartObjectWithRelations,
+            client, "FlowchartObjects", m.FlowchartObject, m.FlowchartObjectRecord
         )
         """Model representing a box in the flowchart"""
         self.followup_categories: Resource[
-            m.FollowupCategory,
-            m.FollowupCategoryWithRelations,
-            m.FollowupCategoryRelation,
+            m.FollowupCategory, m.FollowupCategoryRecord, m.FollowupCategoryRelation
         ] = Resource(
-            client,
-            "FollowupCategories",
-            m.FollowupCategory,
-            m.FollowupCategoryWithRelations,
+            client, "FollowupCategories", m.FollowupCategory, m.FollowupCategoryRecord
         )
         """Model representing a followup category"""
         self.form_sections: Resource[
-            m.FormSection, m.FormSectionWithRelations, m.FormSectionRelation
-        ] = Resource(client, "FormSections", m.FormSection, m.FormSectionWithRelations)
+            m.FormSection, m.FormSectionRecord, m.FormSectionRelation
+        ] = Resource(client, "FormSections", m.FormSection, m.FormSectionRecord)
         """Class FormSection"""
-        self.forms: Resource[m.Form, m.FormWithRelations, m.FormRelation] = Resource(
-            client, "Forms", m.Form, m.FormWithRelations
+        self.forms: Resource[m.Form, m.FormRecord, m.FormRelation] = Resource(
+            client, "Forms", m.Form, m.FormRecord
         )
         """Class Form"""
         self.function_links: Resource[
-            m.FunctionLink, m.FunctionLinkWithRelations, m.FunctionLinkRelation
-        ] = Resource(
-            client, "FunctionLinks", m.FunctionLink, m.FunctionLinkWithRelations
-        )
+            m.FunctionLink, m.FunctionLinkRecord, m.FunctionLinkRelation
+        ] = Resource(client, "FunctionLinks", m.FunctionLink, m.FunctionLinkRecord)
         """Link between coworker and function"""
         self.haccp_actions: Resource[
-            m.HaccpAction, m.HaccpActionWithRelations, m.HaccpActionRelation
-        ] = Resource(client, "HaccpActions", m.HaccpAction, m.HaccpActionWithRelations)
-        self.haccp_ccps: Resource[
-            m.HaccpCCP, m.HaccpCCPWithRelations, m.HaccpCCPRelation
-        ] = Resource(client, "HaccpCCPs", m.HaccpCCP, m.HaccpCCPWithRelations)
+            m.HaccpAction, m.HaccpActionRecord, m.HaccpActionRelation
+        ] = Resource(client, "HaccpActions", m.HaccpAction, m.HaccpActionRecord)
+        self.haccp_ccps: Resource[m.HaccpCCP, m.HaccpCCPRecord, m.HaccpCCPRelation] = (
+            Resource(client, "HaccpCCPs", m.HaccpCCP, m.HaccpCCPRecord)
+        )
         self.haccp_consequences: Resource[
-            m.HaccpConsequence,
-            m.HaccpConsequenceWithRelations,
-            m.HaccpConsequenceRelation,
+            m.HaccpConsequence, m.HaccpConsequenceRecord, m.HaccpConsequenceRelation
         ] = Resource(
-            client,
-            "HaccpConsequences",
-            m.HaccpConsequence,
-            m.HaccpConsequenceWithRelations,
+            client, "HaccpConsequences", m.HaccpConsequence, m.HaccpConsequenceRecord
         )
         """Model representing an HACCP consequence."""
         self.haccp_hazard_categories: Resource[
             m.HaccpHazardCategory,
-            m.HaccpHazardCategoryWithRelations,
+            m.HaccpHazardCategoryRecord,
             m.HaccpHazardCategoryRelation,
         ] = Resource(
             client,
             "HaccpHazardCategories",
             m.HaccpHazardCategory,
-            m.HaccpHazardCategoryWithRelations,
+            m.HaccpHazardCategoryRecord,
         )
         self.haccp_hazard_steps: Resource[
-            m.HaccpHazardStep, m.HaccpHazardStepWithRelations, m.HaccpHazardStepRelation
+            m.HaccpHazardStep, m.HaccpHazardStepRecord, m.HaccpHazardStepRelation
         ] = Resource(
-            client,
-            "HaccpHazardSteps",
-            m.HaccpHazardStep,
-            m.HaccpHazardStepWithRelations,
+            client, "HaccpHazardSteps", m.HaccpHazardStep, m.HaccpHazardStepRecord
         )
         self.haccp_hazard_types: Resource[
-            m.HaccpHazardType, m.HaccpHazardTypeWithRelations, m.HaccpHazardTypeRelation
+            m.HaccpHazardType, m.HaccpHazardTypeRecord, m.HaccpHazardTypeRelation
         ] = Resource(
-            client,
-            "HaccpHazardTypes",
-            m.HaccpHazardType,
-            m.HaccpHazardTypeWithRelations,
+            client, "HaccpHazardTypes", m.HaccpHazardType, m.HaccpHazardTypeRecord
         )
         """Model representing an HACCP hazard type."""
         self.haccp_hazards: Resource[
-            m.HaccpHazard, m.HaccpHazardWithRelations, m.HaccpHazardRelation
-        ] = Resource(client, "HaccpHazards", m.HaccpHazard, m.HaccpHazardWithRelations)
+            m.HaccpHazard, m.HaccpHazardRecord, m.HaccpHazardRelation
+        ] = Resource(client, "HaccpHazards", m.HaccpHazard, m.HaccpHazardRecord)
         """Model representing an HACCP hazard."""
         self.haccp_monitorings: Resource[
-            m.HaccpMonitoring, m.HaccpMonitoringWithRelations, m.HaccpMonitoringRelation
+            m.HaccpMonitoring, m.HaccpMonitoringRecord, m.HaccpMonitoringRelation
         ] = Resource(
-            client,
-            "HaccpMonitorings",
-            m.HaccpMonitoring,
-            m.HaccpMonitoringWithRelations,
+            client, "HaccpMonitorings", m.HaccpMonitoring, m.HaccpMonitoringRecord
         )
         """Model representing an HACCP monitoring."""
         self.haccp_oprps: Resource[
-            m.HaccpOPRP, m.HaccpOPRPWithRelations, m.HaccpOPRPRelation
-        ] = Resource(client, "HaccpOPRPs", m.HaccpOPRP, m.HaccpOPRPWithRelations)
+            m.HaccpOPRP, m.HaccpOPRPRecord, m.HaccpOPRPRelation
+        ] = Resource(client, "HaccpOPRPs", m.HaccpOPRP, m.HaccpOPRPRecord)
         self.haccp_plan_product_details: Resource[
             m.HaccpPlanProductDetail,
-            m.HaccpPlanProductDetailWithRelations,
+            m.HaccpPlanProductDetailRecord,
             m.HaccpPlanProductDetailRelation,
         ] = Resource(
             client,
             "HaccpPlanProductDetails",
             m.HaccpPlanProductDetail,
-            m.HaccpPlanProductDetailWithRelations,
+            m.HaccpPlanProductDetailRecord,
         )
         """Model representing HACCP Plan Produkt egenskap."""
         self.haccp_plan_products: Resource[
-            m.HaccpPlanProduct,
-            m.HaccpPlanProductWithRelations,
-            m.HaccpPlanProductRelation,
+            m.HaccpPlanProduct, m.HaccpPlanProductRecord, m.HaccpPlanProductRelation
         ] = Resource(
-            client,
-            "HaccpPlanProducts",
-            m.HaccpPlanProduct,
-            m.HaccpPlanProductWithRelations,
+            client, "HaccpPlanProducts", m.HaccpPlanProduct, m.HaccpPlanProductRecord
         )
         """Class HaccpPlanProduct"""
         self.haccp_plans: Resource[
-            m.HaccpPlan, m.HaccpPlanWithRelations, m.HaccpPlanRelation
-        ] = Resource(client, "HaccpPlans", m.HaccpPlan, m.HaccpPlanWithRelations)
+            m.HaccpPlan, m.HaccpPlanRecord, m.HaccpPlanRelation
+        ] = Resource(client, "HaccpPlans", m.HaccpPlan, m.HaccpPlanRecord)
         self.haccp_probabilities: Resource[
-            m.HaccpProbability,
-            m.HaccpProbabilityWithRelations,
-            m.HaccpProbabilityRelation,
+            m.HaccpProbability, m.HaccpProbabilityRecord, m.HaccpProbabilityRelation
         ] = Resource(
-            client,
-            "HaccpProbabilities",
-            m.HaccpProbability,
-            m.HaccpProbabilityWithRelations,
+            client, "HaccpProbabilities", m.HaccpProbability, m.HaccpProbabilityRecord
         )
         self.haccp_process_steps: Resource[
-            m.HaccpProcessStep,
-            m.HaccpProcessStepWithRelations,
-            m.HaccpProcessStepRelation,
+            m.HaccpProcessStep, m.HaccpProcessStepRecord, m.HaccpProcessStepRelation
         ] = Resource(
-            client,
-            "HaccpProcessSteps",
-            m.HaccpProcessStep,
-            m.HaccpProcessStepWithRelations,
+            client, "HaccpProcessSteps", m.HaccpProcessStep, m.HaccpProcessStepRecord
         )
         """Model representing an HACCP Process Step."""
         self.haccp_risk_colors: Resource[
-            m.HaccpRiskColor, m.HaccpRiskColorWithRelations, m.HaccpRiskColorRelation
+            m.HaccpRiskColor, m.HaccpRiskColorRecord, m.HaccpRiskColorRelation
         ] = Resource(
-            client, "HaccpRiskColors", m.HaccpRiskColor, m.HaccpRiskColorWithRelations
+            client, "HaccpRiskColors", m.HaccpRiskColor, m.HaccpRiskColorRecord
         )
         self.haccp_severities: Resource[
-            m.HaccpSeverity, m.HaccpSeverityWithRelations, m.HaccpSeverityRelation
-        ] = Resource(
-            client, "HaccpSeverities", m.HaccpSeverity, m.HaccpSeverityWithRelations
-        )
+            m.HaccpSeverity, m.HaccpSeverityRecord, m.HaccpSeverityRelation
+        ] = Resource(client, "HaccpSeverities", m.HaccpSeverity, m.HaccpSeverityRecord)
         self.haccp_steps: Resource[
-            m.HaccpStep, m.HaccpStepWithRelations, m.HaccpStepRelation
-        ] = Resource(client, "HaccpSteps", m.HaccpStep, m.HaccpStepWithRelations)
+            m.HaccpStep, m.HaccpStepRecord, m.HaccpStepRelation
+        ] = Resource(client, "HaccpSteps", m.HaccpStep, m.HaccpStepRecord)
         self.haccp_teams: Resource[
-            m.HaccpTeam, m.HaccpTeamWithRelations, m.HaccpTeamRelation
-        ] = Resource(client, "HaccpTeams", m.HaccpTeam, m.HaccpTeamWithRelations)
+            m.HaccpTeam, m.HaccpTeamRecord, m.HaccpTeamRelation
+        ] = Resource(client, "HaccpTeams", m.HaccpTeam, m.HaccpTeamRecord)
         """Class HaccpTeam"""
-        self.holidays: Resource[
-            m.Holiday, m.HolidayWithRelations, m.HolidayRelation
-        ] = Resource(client, "Holidays", m.Holiday, m.HolidayWithRelations)
+        self.holidays: Resource[m.Holiday, m.HolidayRecord, m.HolidayRelation] = (
+            Resource(client, "Holidays", m.Holiday, m.HolidayRecord)
+        )
         """Model representing a holiday."""
         self.hour_report_data_types: Resource[
             m.HourReportDataType,
-            m.HourReportDataTypeWithRelations,
+            m.HourReportDataTypeRecord,
             m.HourReportDataTypeRelation,
         ] = Resource(
             client,
             "HourReportDataTypes",
             m.HourReportDataType,
-            m.HourReportDataTypeWithRelations,
+            m.HourReportDataTypeRecord,
         )
-        self.hour_types: Resource[
-            m.HourType, m.HourTypeWithRelations, m.HourTypeRelation
-        ] = Resource(client, "HourTypes", m.HourType, m.HourTypeWithRelations)
+        self.hour_types: Resource[m.HourType, m.HourTypeRecord, m.HourTypeRelation] = (
+            Resource(client, "HourTypes", m.HourType, m.HourTypeRecord)
+        )
         """Model representing a specific hour type."""
-        self.hours: Resource[m.Hour, m.HourWithRelations, m.HourRelation] = Resource(
-            client, "Hours", m.Hour, m.HourWithRelations
+        self.hours: Resource[m.Hour, m.HourRecord, m.HourRelation] = Resource(
+            client, "Hours", m.Hour, m.HourRecord
         )
         """Model representing a work hour."""
-        self.i_cal_datas: Resource[
-            m.iCalData, m.iCalDataWithRelations, m.iCalDataRelation
-        ] = Resource(client, "iCalDatas", m.iCalData, m.iCalDataWithRelations)
+        self.i_cal_datas: Resource[m.iCalData, m.iCalDataRecord, m.iCalDataRelation] = (
+            Resource(client, "iCalDatas", m.iCalData, m.iCalDataRecord)
+        )
         """Configuration of calendar"""
         self.import_rows: Resource[
-            m.ImportRow, m.ImportRowWithRelations, m.ImportRowRelation
-        ] = Resource(client, "ImportRows", m.ImportRow, m.ImportRowWithRelations)
-        self.imports: Resource[m.Import, m.ImportWithRelations, m.ImportRelation] = (
-            Resource(client, "Imports", m.Import, m.ImportWithRelations)
+            m.ImportRow, m.ImportRowRecord, m.ImportRowRelation
+        ] = Resource(client, "ImportRows", m.ImportRow, m.ImportRowRecord)
+        self.imports: Resource[m.Import, m.ImportRecord, m.ImportRelation] = Resource(
+            client, "Imports", m.Import, m.ImportRecord
         )
         self.incident_categories: Resource[
-            m.IncidentCategory,
-            m.IncidentCategoryWithRelations,
-            m.IncidentCategoryRelation,
+            m.IncidentCategory, m.IncidentCategoryRecord, m.IncidentCategoryRelation
         ] = Resource(
-            client,
-            "IncidentCategories",
-            m.IncidentCategory,
-            m.IncidentCategoryWithRelations,
+            client, "IncidentCategories", m.IncidentCategory, m.IncidentCategoryRecord
         )
         """Model representing the type of an incident."""
         self.incident_causes: Resource[
-            m.IncidentCause, m.IncidentCauseWithRelations, m.IncidentCauseRelation
-        ] = Resource(
-            client, "IncidentCauses", m.IncidentCause, m.IncidentCauseWithRelations
-        )
+            m.IncidentCause, m.IncidentCauseRecord, m.IncidentCauseRelation
+        ] = Resource(client, "IncidentCauses", m.IncidentCause, m.IncidentCauseRecord)
         """Model representing the cause of an incident."""
         self.incident_focus_areas: Resource[
-            m.IncidentFocusArea,
-            m.IncidentFocusAreaWithRelations,
-            m.IncidentFocusAreaRelation,
+            m.IncidentFocusArea, m.IncidentFocusAreaRecord, m.IncidentFocusAreaRelation
         ] = Resource(
-            client,
-            "IncidentFocusAreas",
-            m.IncidentFocusArea,
-            m.IncidentFocusAreaWithRelations,
+            client, "IncidentFocusAreas", m.IncidentFocusArea, m.IncidentFocusAreaRecord
         )
         """Model representing the focus area of an incident."""
         self.incident_priorities: Resource[
-            m.IncidentPriority,
-            m.IncidentPriorityWithRelations,
-            m.IncidentPriorityRelation,
+            m.IncidentPriority, m.IncidentPriorityRecord, m.IncidentPriorityRelation
         ] = Resource(
-            client,
-            "IncidentPriorities",
-            m.IncidentPriority,
-            m.IncidentPriorityWithRelations,
+            client, "IncidentPriorities", m.IncidentPriority, m.IncidentPriorityRecord
         )
         """Model representing the priority of an incident."""
         self.incident_statuses: Resource[
-            m.IncidentStatus, m.IncidentStatusWithRelations, m.IncidentStatusRelation
+            m.IncidentStatus, m.IncidentStatusRecord, m.IncidentStatusRelation
         ] = Resource(
-            client, "IncidentStatuses", m.IncidentStatus, m.IncidentStatusWithRelations
+            client, "IncidentStatuses", m.IncidentStatus, m.IncidentStatusRecord
         )
         """Model representing the status of an incident."""
         self.incident_tag_reference10s: Resource[
             m.IncidentTagReference10,
-            m.IncidentTagReference10WithRelations,
+            m.IncidentTagReference10Record,
             m.IncidentTagReference10Relation,
         ] = Resource(
             client,
             "IncidentTagReference10s",
             m.IncidentTagReference10,
-            m.IncidentTagReference10WithRelations,
+            m.IncidentTagReference10Record,
         )
         """Tag references is custom for the instance."""
         self.incident_tag_reference11s: Resource[
             m.IncidentTagReference11,
-            m.IncidentTagReference11WithRelations,
+            m.IncidentTagReference11Record,
             m.IncidentTagReference11Relation,
         ] = Resource(
             client,
             "IncidentTagReference11s",
             m.IncidentTagReference11,
-            m.IncidentTagReference11WithRelations,
+            m.IncidentTagReference11Record,
         )
         """Tag references is custom for the instance."""
         self.incident_tag_reference12s: Resource[
             m.IncidentTagReference12,
-            m.IncidentTagReference12WithRelations,
+            m.IncidentTagReference12Record,
             m.IncidentTagReference12Relation,
         ] = Resource(
             client,
             "IncidentTagReference12s",
             m.IncidentTagReference12,
-            m.IncidentTagReference12WithRelations,
+            m.IncidentTagReference12Record,
         )
         """Tag references is custom for the instance."""
         self.incident_tag_reference13s: Resource[
             m.IncidentTagReference13,
-            m.IncidentTagReference13WithRelations,
+            m.IncidentTagReference13Record,
             m.IncidentTagReference13Relation,
         ] = Resource(
             client,
             "IncidentTagReference13s",
             m.IncidentTagReference13,
-            m.IncidentTagReference13WithRelations,
+            m.IncidentTagReference13Record,
         )
         """Tag references is custom for the instance."""
         self.incident_tag_reference14s: Resource[
             m.IncidentTagReference14,
-            m.IncidentTagReference14WithRelations,
+            m.IncidentTagReference14Record,
             m.IncidentTagReference14Relation,
         ] = Resource(
             client,
             "IncidentTagReference14s",
             m.IncidentTagReference14,
-            m.IncidentTagReference14WithRelations,
+            m.IncidentTagReference14Record,
         )
         """Tag references is custom for the instance."""
         self.incident_tag_reference15s: Resource[
             m.IncidentTagReference15,
-            m.IncidentTagReference15WithRelations,
+            m.IncidentTagReference15Record,
             m.IncidentTagReference15Relation,
         ] = Resource(
             client,
             "IncidentTagReference15s",
             m.IncidentTagReference15,
-            m.IncidentTagReference15WithRelations,
+            m.IncidentTagReference15Record,
         )
         """Tag references is custom for the instance."""
         self.incident_tag_reference1s: Resource[
             m.IncidentTagReference1,
-            m.IncidentTagReference1WithRelations,
+            m.IncidentTagReference1Record,
             m.IncidentTagReference1Relation,
         ] = Resource(
             client,
             "IncidentTagReference1s",
             m.IncidentTagReference1,
-            m.IncidentTagReference1WithRelations,
+            m.IncidentTagReference1Record,
         )
         """Tag references is custom for the instance."""
         self.incident_tag_reference2s: Resource[
             m.IncidentTagReference2,
-            m.IncidentTagReference2WithRelations,
+            m.IncidentTagReference2Record,
             m.IncidentTagReference2Relation,
         ] = Resource(
             client,
             "IncidentTagReference2s",
             m.IncidentTagReference2,
-            m.IncidentTagReference2WithRelations,
+            m.IncidentTagReference2Record,
         )
         """Tag references is custom for the instance."""
         self.incident_tag_reference3s: Resource[
             m.IncidentTagReference3,
-            m.IncidentTagReference3WithRelations,
+            m.IncidentTagReference3Record,
             m.IncidentTagReference3Relation,
         ] = Resource(
             client,
             "IncidentTagReference3s",
             m.IncidentTagReference3,
-            m.IncidentTagReference3WithRelations,
+            m.IncidentTagReference3Record,
         )
         """Tag references is custom for the instance."""
         self.incident_tag_reference4s: Resource[
             m.IncidentTagReference4,
-            m.IncidentTagReference4WithRelations,
+            m.IncidentTagReference4Record,
             m.IncidentTagReference4Relation,
         ] = Resource(
             client,
             "IncidentTagReference4s",
             m.IncidentTagReference4,
-            m.IncidentTagReference4WithRelations,
+            m.IncidentTagReference4Record,
         )
         """Tag references is custom for the instance."""
         self.incident_tag_reference5s: Resource[
             m.IncidentTagReference5,
-            m.IncidentTagReference5WithRelations,
+            m.IncidentTagReference5Record,
             m.IncidentTagReference5Relation,
         ] = Resource(
             client,
             "IncidentTagReference5s",
             m.IncidentTagReference5,
-            m.IncidentTagReference5WithRelations,
+            m.IncidentTagReference5Record,
         )
         """Tag references is custom for the instance."""
         self.incident_tag_reference6s: Resource[
             m.IncidentTagReference6,
-            m.IncidentTagReference6WithRelations,
+            m.IncidentTagReference6Record,
             m.IncidentTagReference6Relation,
         ] = Resource(
             client,
             "IncidentTagReference6s",
             m.IncidentTagReference6,
-            m.IncidentTagReference6WithRelations,
+            m.IncidentTagReference6Record,
         )
         """Tag references is custom for the instance."""
         self.incident_tag_reference7s: Resource[
             m.IncidentTagReference7,
-            m.IncidentTagReference7WithRelations,
+            m.IncidentTagReference7Record,
             m.IncidentTagReference7Relation,
         ] = Resource(
             client,
             "IncidentTagReference7s",
             m.IncidentTagReference7,
-            m.IncidentTagReference7WithRelations,
+            m.IncidentTagReference7Record,
         )
         """Tag references is custom for the instance."""
         self.incident_tag_reference8s: Resource[
             m.IncidentTagReference8,
-            m.IncidentTagReference8WithRelations,
+            m.IncidentTagReference8Record,
             m.IncidentTagReference8Relation,
         ] = Resource(
             client,
             "IncidentTagReference8s",
             m.IncidentTagReference8,
-            m.IncidentTagReference8WithRelations,
+            m.IncidentTagReference8Record,
         )
         """Tag references is custom for the instance."""
         self.incident_tag_reference9s: Resource[
             m.IncidentTagReference9,
-            m.IncidentTagReference9WithRelations,
+            m.IncidentTagReference9Record,
             m.IncidentTagReference9Relation,
         ] = Resource(
             client,
             "IncidentTagReference9s",
             m.IncidentTagReference9,
-            m.IncidentTagReference9WithRelations,
+            m.IncidentTagReference9Record,
         )
         """Tag references is custom for the instance."""
         self.incident_types: Resource[
-            m.IncidentType, m.IncidentTypeWithRelations, m.IncidentTypeRelation
-        ] = Resource(
-            client, "IncidentTypes", m.IncidentType, m.IncidentTypeWithRelations
-        )
+            m.IncidentType, m.IncidentTypeRecord, m.IncidentTypeRelation
+        ] = Resource(client, "IncidentTypes", m.IncidentType, m.IncidentTypeRecord)
         self.incidents: LinkedDocumentsResource[
-            m.Incident, m.IncidentWithRelations, m.IncidentRelation
-        ] = LinkedDocumentsResource(
-            client, "Incidents", m.Incident, m.IncidentWithRelations
-        )
+            m.Incident, m.IncidentRecord, m.IncidentRelation
+        ] = LinkedDocumentsResource(client, "Incidents", m.Incident, m.IncidentRecord)
         """Model for incidents, representing the main model in module Incidents (Id 6). Incidents is registrations of incidents that happened, that we can learn from. If you want to register incidents that may happend, that should be risk-evaluated, use the Risk model."""
         self.inspection_environment_check_types: Resource[
             m.InspectionEnvironmentCheckType,
-            m.InspectionEnvironmentCheckTypeWithRelations,
+            m.InspectionEnvironmentCheckTypeRecord,
             m.InspectionEnvironmentCheckTypeRelation,
         ] = Resource(
             client,
             "InspectionEnvironmentCheckTypes",
             m.InspectionEnvironmentCheckType,
-            m.InspectionEnvironmentCheckTypeWithRelations,
+            m.InspectionEnvironmentCheckTypeRecord,
         )
         """Environmental inspection check types (for non-equipment points)"""
         self.inspection_focuses: Resource[
-            m.InspectionFocus, m.InspectionFocusWithRelations, m.InspectionFocusRelation
+            m.InspectionFocus, m.InspectionFocusRecord, m.InspectionFocusRelation
         ] = Resource(
-            client,
-            "InspectionFocuses",
-            m.InspectionFocus,
-            m.InspectionFocusWithRelations,
+            client, "InspectionFocuses", m.InspectionFocus, m.InspectionFocusRecord
         )
         """The inspection focuses"""
         self.inspection_plan_links: Resource[
             m.InspectionPlanLink,
-            m.InspectionPlanLinkWithRelations,
+            m.InspectionPlanLinkRecord,
             m.InspectionPlanLinkRelation,
         ] = Resource(
             client,
             "InspectionPlanLinks",
             m.InspectionPlanLink,
-            m.InspectionPlanLinkWithRelations,
+            m.InspectionPlanLinkRecord,
         )
         """The links connected to the plan. Location and Department are available as fields and expands at plan level as well."""
         self.inspection_plans: Resource[
-            m.InspectionPlan, m.InspectionPlanWithRelations, m.InspectionPlanRelation
+            m.InspectionPlan, m.InspectionPlanRecord, m.InspectionPlanRelation
         ] = Resource(
-            client, "InspectionPlans", m.InspectionPlan, m.InspectionPlanWithRelations
+            client, "InspectionPlans", m.InspectionPlan, m.InspectionPlanRecord
         )
         """The main inspection plan"""
         self.inspection_points: Resource[
-            m.InspectionPoint, m.InspectionPointWithRelations, m.InspectionPointRelation
+            m.InspectionPoint, m.InspectionPointRecord, m.InspectionPointRelation
         ] = Resource(
-            client,
-            "InspectionPoints",
-            m.InspectionPoint,
-            m.InspectionPointWithRelations,
+            client, "InspectionPoints", m.InspectionPoint, m.InspectionPointRecord
         )
         """The points connected to plans"""
         self.inspection_response_levels: Resource[
             m.InspectionResponseLevel,
-            m.InspectionResponseLevelWithRelations,
+            m.InspectionResponseLevelRecord,
             m.InspectionResponseLevelRelation,
         ] = Resource(
             client,
             "InspectionResponseLevels",
             m.InspectionResponseLevel,
-            m.InspectionResponseLevelWithRelations,
+            m.InspectionResponseLevelRecord,
         )
         """Level of inspection response on an inspection. The levels is either an equipment or location."""
         self.inspection_responses: Resource[
             m.InspectionResponse,
-            m.InspectionResponseWithRelations,
+            m.InspectionResponseRecord,
             m.InspectionResponseRelation,
         ] = Resource(
             client,
             "InspectionResponses",
             m.InspectionResponse,
-            m.InspectionResponseWithRelations,
+            m.InspectionResponseRecord,
         )
         """The response for points for a inspection tasks"""
         self.inspection_statuses: Resource[
-            m.InspectionStatus,
-            m.InspectionStatusWithRelations,
-            m.InspectionStatusRelation,
+            m.InspectionStatus, m.InspectionStatusRecord, m.InspectionStatusRelation
         ] = Resource(
-            client,
-            "InspectionStatuses",
-            m.InspectionStatus,
-            m.InspectionStatusWithRelations,
+            client, "InspectionStatuses", m.InspectionStatus, m.InspectionStatusRecord
         )
         """The statuses for inspection responses"""
-        self.instances: Resource[
-            m.Instance, m.InstanceWithRelations, m.InstanceRelation
-        ] = Resource(client, "Instances", m.Instance, m.InstanceWithRelations)
+        self.instances: Resource[m.Instance, m.InstanceRecord, m.InstanceRelation] = (
+            Resource(client, "Instances", m.Instance, m.InstanceRecord)
+        )
         self.inventory: Resource[
-            m.Inventory, m.InventoryWithRelations, m.InventoryRelation
-        ] = Resource(client, "Inventory", m.Inventory, m.InventoryWithRelations)
+            m.Inventory, m.InventoryRecord, m.InventoryRelation
+        ] = Resource(client, "Inventory", m.Inventory, m.InventoryRecord)
         """Inventory record of equipment or product. Registering records on this collection changes the inventory status of the equipment or product."""
         self.inventory_record_types: Resource[
             m.InventoryRecordType,
-            m.InventoryRecordTypeWithRelations,
+            m.InventoryRecordTypeRecord,
             m.InventoryRecordTypeRelation,
         ] = Resource(
             client,
             "InventoryRecordTypes",
             m.InventoryRecordType,
-            m.InventoryRecordTypeWithRelations,
+            m.InventoryRecordTypeRecord,
         )
         """Model representing an inventory record type"""
         self.jsa_risk_aspects: Resource[
-            m.JsaRiskAspect, m.JsaRiskAspectWithRelations, m.JsaRiskAspectRelation
-        ] = Resource(
-            client, "JsaRiskAspects", m.JsaRiskAspect, m.JsaRiskAspectWithRelations
+            m.JsaRiskAspect, m.JsaRiskAspectRecord, m.JsaRiskAspectRelation
+        ] = Resource(client, "JsaRiskAspects", m.JsaRiskAspect, m.JsaRiskAspectRecord)
+        self.jsa_types: Resource[m.JsaType, m.JsaTypeRecord, m.JsaTypeRelation] = (
+            Resource(client, "JsaTypes", m.JsaType, m.JsaTypeRecord)
         )
-        self.jsa_types: Resource[
-            m.JsaType, m.JsaTypeWithRelations, m.JsaTypeRelation
-        ] = Resource(client, "JsaTypes", m.JsaType, m.JsaTypeWithRelations)
         """Class JsaType"""
-        self.jsas: LinkedDocumentsResource[m.Jsa, m.JsaWithRelations, m.JsaRelation] = (
-            LinkedDocumentsResource(client, "Jsas", m.Jsa, m.JsaWithRelations)
+        self.jsas: LinkedDocumentsResource[m.Jsa, m.JsaRecord, m.JsaRelation] = (
+            LinkedDocumentsResource(client, "Jsas", m.Jsa, m.JsaRecord)
         )
         """Class Jsa"""
         self.list_columns: Resource[
-            m.ListColumn, m.ListColumnWithRelations, m.ListColumnRelation
-        ] = Resource(client, "ListColumns", m.ListColumn, m.ListColumnWithRelations)
+            m.ListColumn, m.ListColumnRecord, m.ListColumnRelation
+        ] = Resource(client, "ListColumns", m.ListColumn, m.ListColumnRecord)
         """Class ListColumn"""
         self.list_configurations: Resource[
-            m.ListConfiguration,
-            m.ListConfigurationWithRelations,
-            m.ListConfigurationRelation,
+            m.ListConfiguration, m.ListConfigurationRecord, m.ListConfigurationRelation
         ] = Resource(
-            client,
-            "ListConfigurations",
-            m.ListConfiguration,
-            m.ListConfigurationWithRelations,
+            client, "ListConfigurations", m.ListConfiguration, m.ListConfigurationRecord
         )
         """List configuration model"""
         self.location_tag_reference10s: Resource[
             m.LocationTagReference10,
-            m.LocationTagReference10WithRelations,
+            m.LocationTagReference10Record,
             m.LocationTagReference10Relation,
         ] = Resource(
             client,
             "LocationTagReference10s",
             m.LocationTagReference10,
-            m.LocationTagReference10WithRelations,
+            m.LocationTagReference10Record,
         )
         """Tag references is custom for the instance."""
         self.location_tag_reference11s: Resource[
             m.LocationTagReference11,
-            m.LocationTagReference11WithRelations,
+            m.LocationTagReference11Record,
             m.LocationTagReference11Relation,
         ] = Resource(
             client,
             "LocationTagReference11s",
             m.LocationTagReference11,
-            m.LocationTagReference11WithRelations,
+            m.LocationTagReference11Record,
         )
         """Tag references is custom for the instance."""
         self.location_tag_reference12s: Resource[
             m.LocationTagReference12,
-            m.LocationTagReference12WithRelations,
+            m.LocationTagReference12Record,
             m.LocationTagReference12Relation,
         ] = Resource(
             client,
             "LocationTagReference12s",
             m.LocationTagReference12,
-            m.LocationTagReference12WithRelations,
+            m.LocationTagReference12Record,
         )
         """Tag references is custom for the instance."""
         self.location_tag_reference13s: Resource[
             m.LocationTagReference13,
-            m.LocationTagReference13WithRelations,
+            m.LocationTagReference13Record,
             m.LocationTagReference13Relation,
         ] = Resource(
             client,
             "LocationTagReference13s",
             m.LocationTagReference13,
-            m.LocationTagReference13WithRelations,
+            m.LocationTagReference13Record,
         )
         """Tag references is custom for the instance."""
         self.location_tag_reference14s: Resource[
             m.LocationTagReference14,
-            m.LocationTagReference14WithRelations,
+            m.LocationTagReference14Record,
             m.LocationTagReference14Relation,
         ] = Resource(
             client,
             "LocationTagReference14s",
             m.LocationTagReference14,
-            m.LocationTagReference14WithRelations,
+            m.LocationTagReference14Record,
         )
         """Tag references is custom for the instance."""
         self.location_tag_reference15s: Resource[
             m.LocationTagReference15,
-            m.LocationTagReference15WithRelations,
+            m.LocationTagReference15Record,
             m.LocationTagReference15Relation,
         ] = Resource(
             client,
             "LocationTagReference15s",
             m.LocationTagReference15,
-            m.LocationTagReference15WithRelations,
+            m.LocationTagReference15Record,
         )
         """Tag references is custom for the instance."""
         self.location_tag_reference1s: Resource[
             m.LocationTagReference1,
-            m.LocationTagReference1WithRelations,
+            m.LocationTagReference1Record,
             m.LocationTagReference1Relation,
         ] = Resource(
             client,
             "LocationTagReference1s",
             m.LocationTagReference1,
-            m.LocationTagReference1WithRelations,
+            m.LocationTagReference1Record,
         )
         """Tag references is custom for the instance."""
         self.location_tag_reference2s: Resource[
             m.LocationTagReference2,
-            m.LocationTagReference2WithRelations,
+            m.LocationTagReference2Record,
             m.LocationTagReference2Relation,
         ] = Resource(
             client,
             "LocationTagReference2s",
             m.LocationTagReference2,
-            m.LocationTagReference2WithRelations,
+            m.LocationTagReference2Record,
         )
         """Tag references is custom for the instance."""
         self.location_tag_reference3s: Resource[
             m.LocationTagReference3,
-            m.LocationTagReference3WithRelations,
+            m.LocationTagReference3Record,
             m.LocationTagReference3Relation,
         ] = Resource(
             client,
             "LocationTagReference3s",
             m.LocationTagReference3,
-            m.LocationTagReference3WithRelations,
+            m.LocationTagReference3Record,
         )
         """Tag references is custom for the instance."""
         self.location_tag_reference4s: Resource[
             m.LocationTagReference4,
-            m.LocationTagReference4WithRelations,
+            m.LocationTagReference4Record,
             m.LocationTagReference4Relation,
         ] = Resource(
             client,
             "LocationTagReference4s",
             m.LocationTagReference4,
-            m.LocationTagReference4WithRelations,
+            m.LocationTagReference4Record,
         )
         """Tag references is custom for the instance."""
         self.location_tag_reference5s: Resource[
             m.LocationTagReference5,
-            m.LocationTagReference5WithRelations,
+            m.LocationTagReference5Record,
             m.LocationTagReference5Relation,
         ] = Resource(
             client,
             "LocationTagReference5s",
             m.LocationTagReference5,
-            m.LocationTagReference5WithRelations,
+            m.LocationTagReference5Record,
         )
         """Tag references is custom for the instance."""
         self.location_tag_reference6s: Resource[
             m.LocationTagReference6,
-            m.LocationTagReference6WithRelations,
+            m.LocationTagReference6Record,
             m.LocationTagReference6Relation,
         ] = Resource(
             client,
             "LocationTagReference6s",
             m.LocationTagReference6,
-            m.LocationTagReference6WithRelations,
+            m.LocationTagReference6Record,
         )
         """Tag references is custom for the instance."""
         self.location_tag_reference7s: Resource[
             m.LocationTagReference7,
-            m.LocationTagReference7WithRelations,
+            m.LocationTagReference7Record,
             m.LocationTagReference7Relation,
         ] = Resource(
             client,
             "LocationTagReference7s",
             m.LocationTagReference7,
-            m.LocationTagReference7WithRelations,
+            m.LocationTagReference7Record,
         )
         """Tag references is custom for the instance."""
         self.location_tag_reference8s: Resource[
             m.LocationTagReference8,
-            m.LocationTagReference8WithRelations,
+            m.LocationTagReference8Record,
             m.LocationTagReference8Relation,
         ] = Resource(
             client,
             "LocationTagReference8s",
             m.LocationTagReference8,
-            m.LocationTagReference8WithRelations,
+            m.LocationTagReference8Record,
         )
         """Tag references is custom for the instance."""
         self.location_tag_reference9s: Resource[
             m.LocationTagReference9,
-            m.LocationTagReference9WithRelations,
+            m.LocationTagReference9Record,
             m.LocationTagReference9Relation,
         ] = Resource(
             client,
             "LocationTagReference9s",
             m.LocationTagReference9,
-            m.LocationTagReference9WithRelations,
+            m.LocationTagReference9Record,
         )
         """Tag references is custom for the instance."""
         self.location_types: Resource[
-            m.LocationType, m.LocationTypeWithRelations, m.LocationTypeRelation
-        ] = Resource(
-            client, "LocationTypes", m.LocationType, m.LocationTypeWithRelations
-        )
+            m.LocationType, m.LocationTypeRecord, m.LocationTypeRelation
+        ] = Resource(client, "LocationTypes", m.LocationType, m.LocationTypeRecord)
         """Model representing a type of location"""
         self.locations: LinkedDocumentsResource[
-            m.Location, m.LocationWithRelations, m.LocationRelation
-        ] = LinkedDocumentsResource(
-            client, "Locations", m.Location, m.LocationWithRelations
-        )
+            m.Location, m.LocationRecord, m.LocationRelation
+        ] = LinkedDocumentsResource(client, "Locations", m.Location, m.LocationRecord)
         """Model representing a location."""
         self.member_requests: Resource[
-            m.MemberRequest, m.MemberRequestWithRelations, m.MemberRequestRelation
-        ] = Resource(
-            client, "MemberRequests", m.MemberRequest, m.MemberRequestWithRelations
-        )
+            m.MemberRequest, m.MemberRequestRecord, m.MemberRequestRelation
+        ] = Resource(client, "MemberRequests", m.MemberRequest, m.MemberRequestRecord)
         """If a Project or a Task have some special requirements to its Members, use MemberRequest. If any MemberRequest is connected to an object, there is no possibility to connect "normal" Members to that object."""
-        self.menu_tabs: Resource[
-            m.MenuTab, m.MenuTabWithRelations, m.MenuTabRelation
-        ] = Resource(client, "MenuTabs", m.MenuTab, m.MenuTabWithRelations)
+        self.menu_tabs: Resource[m.MenuTab, m.MenuTabRecord, m.MenuTabRelation] = (
+            Resource(client, "MenuTabs", m.MenuTab, m.MenuTabRecord)
+        )
         """Model for the different tabs in the top menu and sub menus."""
         self.module_section_metas: Resource[
-            m.ModuleSectionMeta,
-            m.ModuleSectionMetaWithRelations,
-            m.ModuleSectionMetaRelation,
+            m.ModuleSectionMeta, m.ModuleSectionMetaRecord, m.ModuleSectionMetaRelation
         ] = Resource(
-            client,
-            "ModuleSectionMetas",
-            m.ModuleSectionMeta,
-            m.ModuleSectionMetaWithRelations,
+            client, "ModuleSectionMetas", m.ModuleSectionMeta, m.ModuleSectionMetaRecord
         )
         """Class ModuleSectionMeta"""
         self.module_sections: Resource[
-            m.ModuleSection, m.ModuleSectionWithRelations, m.ModuleSectionRelation
-        ] = Resource(
-            client, "ModuleSections", m.ModuleSection, m.ModuleSectionWithRelations
-        )
+            m.ModuleSection, m.ModuleSectionRecord, m.ModuleSectionRelation
+        ] = Resource(client, "ModuleSections", m.ModuleSection, m.ModuleSectionRecord)
         """Class ModuleSection"""
-        self.modules: Resource[m.Module, m.ModuleWithRelations, m.ModuleRelation] = (
-            Resource(client, "Modules", m.Module, m.ModuleWithRelations)
+        self.modules: Resource[m.Module, m.ModuleRecord, m.ModuleRelation] = Resource(
+            client, "Modules", m.Module, m.ModuleRecord
         )
         """Readonly model, only to display information about the modules."""
         self.news_articles: LinkedDocumentsResource[
-            m.NewsArticle, m.NewsArticleWithRelations, m.NewsArticleRelation
+            m.NewsArticle, m.NewsArticleRecord, m.NewsArticleRelation
         ] = LinkedDocumentsResource(
-            client, "NewsArticles", m.NewsArticle, m.NewsArticleWithRelations
+            client, "NewsArticles", m.NewsArticle, m.NewsArticleRecord
         )
         """Class NewsArticle"""
         self.news_categories: Resource[
-            m.NewsCategory, m.NewsCategoryWithRelations, m.NewsCategoryRelation
-        ] = Resource(
-            client, "NewsCategories", m.NewsCategory, m.NewsCategoryWithRelations
-        )
+            m.NewsCategory, m.NewsCategoryRecord, m.NewsCategoryRelation
+        ] = Resource(client, "NewsCategories", m.NewsCategory, m.NewsCategoryRecord)
         """Class NewsCategory"""
-        self.news_types: Resource[
-            m.NewsType, m.NewsTypeWithRelations, m.NewsTypeRelation
-        ] = Resource(client, "NewsTypes", m.NewsType, m.NewsTypeWithRelations)
+        self.news_types: Resource[m.NewsType, m.NewsTypeRecord, m.NewsTypeRelation] = (
+            Resource(client, "NewsTypes", m.NewsType, m.NewsTypeRecord)
+        )
         """Model for types of NewsArticles"""
-        self.notes: LinkedDocumentsResource[
-            m.Note, m.NoteWithRelations, m.NoteRelation
-        ] = LinkedDocumentsResource(client, "Notes", m.Note, m.NoteWithRelations)
+        self.notes: LinkedDocumentsResource[m.Note, m.NoteRecord, m.NoteRelation] = (
+            LinkedDocumentsResource(client, "Notes", m.Note, m.NoteRecord)
+        )
         """Class Note"""
         self.notification_rules: Resource[
-            m.NotificationRule,
-            m.NotificationRuleWithRelations,
-            m.NotificationRuleRelation,
+            m.NotificationRule, m.NotificationRuleRecord, m.NotificationRuleRelation
         ] = Resource(
-            client,
-            "NotificationRules",
-            m.NotificationRule,
-            m.NotificationRuleWithRelations,
+            client, "NotificationRules", m.NotificationRule, m.NotificationRuleRecord
         )
         self.notification_schemes: Resource[
             m.NotificationScheme,
-            m.NotificationSchemeWithRelations,
+            m.NotificationSchemeRecord,
             m.NotificationSchemeRelation,
         ] = Resource(
             client,
             "NotificationSchemes",
             m.NotificationScheme,
-            m.NotificationSchemeWithRelations,
+            m.NotificationSchemeRecord,
         )
         self.operation_log_entries: Resource[
-            m.OperationLogEntry,
-            m.OperationLogEntryWithRelations,
-            m.OperationLogEntryRelation,
+            m.OperationLogEntry, m.OperationLogEntryRecord, m.OperationLogEntryRelation
         ] = Resource(
             client,
             "OperationLogEntries",
             m.OperationLogEntry,
-            m.OperationLogEntryWithRelations,
+            m.OperationLogEntryRecord,
         )
         """Class OperationLogEntry"""
         self.operation_log_entry_types: Resource[
             m.OperationLogEntryType,
-            m.OperationLogEntryTypeWithRelations,
+            m.OperationLogEntryTypeRecord,
             m.OperationLogEntryTypeRelation,
         ] = Resource(
             client,
             "OperationLogEntryTypes",
             m.OperationLogEntryType,
-            m.OperationLogEntryTypeWithRelations,
+            m.OperationLogEntryTypeRecord,
         )
         """Class OperationLogEntryType"""
         self.operation_types: Resource[
-            m.OperationType, m.OperationTypeWithRelations, m.OperationTypeRelation
-        ] = Resource(
-            client, "OperationTypes", m.OperationType, m.OperationTypeWithRelations
-        )
+            m.OperationType, m.OperationTypeRecord, m.OperationTypeRelation
+        ] = Resource(client, "OperationTypes", m.OperationType, m.OperationTypeRecord)
         """Type of operation."""
         self.operations: Resource[
-            m.Operation, m.OperationWithRelations, m.OperationRelation
-        ] = Resource(client, "Operations", m.Operation, m.OperationWithRelations)
+            m.Operation, m.OperationRecord, m.OperationRelation
+        ] = Resource(client, "Operations", m.Operation, m.OperationRecord)
         """Class Operation"""
-        self.orders: Resource[m.Order, m.OrderWithRelations, m.OrderRelation] = (
-            Resource(client, "Orders", m.Order, m.OrderWithRelations)
+        self.orders: Resource[m.Order, m.OrderRecord, m.OrderRelation] = Resource(
+            client, "Orders", m.Order, m.OrderRecord
         )
         """Model representing an order that could be invoiced. (Former "HourList")."""
-        self.owner: Resource[m.Owner, m.OwnerWithRelations, m.OwnerRelation] = Resource(
-            client, "Owner", m.Owner, m.OwnerWithRelations
+        self.owner: Resource[m.Owner, m.OwnerRecord, m.OwnerRelation] = Resource(
+            client, "Owner", m.Owner, m.OwnerRecord
         )
         """Company information about the company owning this instance of Landax. There is only one Owner."""
         self.participants: Resource[
-            m.Participant, m.ParticipantWithRelations, m.ParticipantRelation
-        ] = Resource(client, "Participants", m.Participant, m.ParticipantWithRelations)
+            m.Participant, m.ParticipantRecord, m.ParticipantRelation
+        ] = Resource(client, "Participants", m.Participant, m.ParticipantRecord)
         """Model for Partcipant in modules"""
         self.payment_types: Resource[
-            m.PaymentType, m.PaymentTypeWithRelations, m.PaymentTypeRelation
-        ] = Resource(client, "PaymentTypes", m.PaymentType, m.PaymentTypeWithRelations)
+            m.PaymentType, m.PaymentTypeRecord, m.PaymentTypeRelation
+        ] = Resource(client, "PaymentTypes", m.PaymentType, m.PaymentTypeRecord)
         """Class PaymentType"""
         self.permissions: Resource[
-            m.Permission, m.PermissionWithRelations, m.PermissionRelation
-        ] = Resource(client, "Permissions", m.Permission, m.PermissionWithRelations)
+            m.Permission, m.PermissionRecord, m.PermissionRelation
+        ] = Resource(client, "Permissions", m.Permission, m.PermissionRecord)
         self.person_group_members: Resource[
-            m.PersonGroupMember,
-            m.PersonGroupMemberWithRelations,
-            m.PersonGroupMemberRelation,
+            m.PersonGroupMember, m.PersonGroupMemberRecord, m.PersonGroupMemberRelation
         ] = Resource(
-            client,
-            "PersonGroupMembers",
-            m.PersonGroupMember,
-            m.PersonGroupMemberWithRelations,
+            client, "PersonGroupMembers", m.PersonGroupMember, m.PersonGroupMemberRecord
         )
         """This model represents a PersonGroup type"""
         self.person_group_types: Resource[
-            m.PersonGroupType, m.PersonGroupTypeWithRelations, m.PersonGroupTypeRelation
+            m.PersonGroupType, m.PersonGroupTypeRecord, m.PersonGroupTypeRelation
         ] = Resource(
-            client,
-            "PersonGroupTypes",
-            m.PersonGroupType,
-            m.PersonGroupTypeWithRelations,
+            client, "PersonGroupTypes", m.PersonGroupType, m.PersonGroupTypeRecord
         )
         """This model represents a PersonGroup type"""
         self.person_groups: LinkedDocumentsResource[
-            m.PersonGroup, m.PersonGroupWithRelations, m.PersonGroupRelation
+            m.PersonGroup, m.PersonGroupRecord, m.PersonGroupRelation
         ] = LinkedDocumentsResource(
-            client, "PersonGroups", m.PersonGroup, m.PersonGroupWithRelations
+            client, "PersonGroups", m.PersonGroup, m.PersonGroupRecord
         )
         """This model is used for permission groups and for emergency groups. Only system administrators may manage permission groups."""
         self.person_tag_reference10s: Resource[
             m.PersonTagReference10,
-            m.PersonTagReference10WithRelations,
+            m.PersonTagReference10Record,
             m.PersonTagReference10Relation,
         ] = Resource(
             client,
             "PersonTagReference10s",
             m.PersonTagReference10,
-            m.PersonTagReference10WithRelations,
+            m.PersonTagReference10Record,
         )
         """Tag references is custom for the instance."""
         self.person_tag_reference1s: Resource[
             m.PersonTagReference1,
-            m.PersonTagReference1WithRelations,
+            m.PersonTagReference1Record,
             m.PersonTagReference1Relation,
         ] = Resource(
             client,
             "PersonTagReference1s",
             m.PersonTagReference1,
-            m.PersonTagReference1WithRelations,
+            m.PersonTagReference1Record,
         )
         """Tag references is custom for the instance."""
         self.person_tag_reference2s: Resource[
             m.PersonTagReference2,
-            m.PersonTagReference2WithRelations,
+            m.PersonTagReference2Record,
             m.PersonTagReference2Relation,
         ] = Resource(
             client,
             "PersonTagReference2s",
             m.PersonTagReference2,
-            m.PersonTagReference2WithRelations,
+            m.PersonTagReference2Record,
         )
         """Tag references is custom for the instance."""
         self.person_tag_reference3s: Resource[
             m.PersonTagReference3,
-            m.PersonTagReference3WithRelations,
+            m.PersonTagReference3Record,
             m.PersonTagReference3Relation,
         ] = Resource(
             client,
             "PersonTagReference3s",
             m.PersonTagReference3,
-            m.PersonTagReference3WithRelations,
+            m.PersonTagReference3Record,
         )
         """Tag references is custom for the instance."""
         self.person_tag_reference4s: Resource[
             m.PersonTagReference4,
-            m.PersonTagReference4WithRelations,
+            m.PersonTagReference4Record,
             m.PersonTagReference4Relation,
         ] = Resource(
             client,
             "PersonTagReference4s",
             m.PersonTagReference4,
-            m.PersonTagReference4WithRelations,
+            m.PersonTagReference4Record,
         )
         """Tag references is custom for the instance."""
         self.person_tag_reference5s: Resource[
             m.PersonTagReference5,
-            m.PersonTagReference5WithRelations,
+            m.PersonTagReference5Record,
             m.PersonTagReference5Relation,
         ] = Resource(
             client,
             "PersonTagReference5s",
             m.PersonTagReference5,
-            m.PersonTagReference5WithRelations,
+            m.PersonTagReference5Record,
         )
         """Tag references is custom for the instance."""
         self.person_tag_reference6s: Resource[
             m.PersonTagReference6,
-            m.PersonTagReference6WithRelations,
+            m.PersonTagReference6Record,
             m.PersonTagReference6Relation,
         ] = Resource(
             client,
             "PersonTagReference6s",
             m.PersonTagReference6,
-            m.PersonTagReference6WithRelations,
+            m.PersonTagReference6Record,
         )
         """Tag references is custom for the instance."""
         self.person_tag_reference7s: Resource[
             m.PersonTagReference7,
-            m.PersonTagReference7WithRelations,
+            m.PersonTagReference7Record,
             m.PersonTagReference7Relation,
         ] = Resource(
             client,
             "PersonTagReference7s",
             m.PersonTagReference7,
-            m.PersonTagReference7WithRelations,
+            m.PersonTagReference7Record,
         )
         """Tag references is custom for the instance."""
         self.person_tag_reference8s: Resource[
             m.PersonTagReference8,
-            m.PersonTagReference8WithRelations,
+            m.PersonTagReference8Record,
             m.PersonTagReference8Relation,
         ] = Resource(
             client,
             "PersonTagReference8s",
             m.PersonTagReference8,
-            m.PersonTagReference8WithRelations,
+            m.PersonTagReference8Record,
         )
         """Tag references is custom for the instance."""
         self.person_tag_reference9s: Resource[
             m.PersonTagReference9,
-            m.PersonTagReference9WithRelations,
+            m.PersonTagReference9Record,
             m.PersonTagReference9Relation,
         ] = Resource(
             client,
             "PersonTagReference9s",
             m.PersonTagReference9,
-            m.PersonTagReference9WithRelations,
+            m.PersonTagReference9Record,
         )
         """Tag references is custom for the instance."""
         self.person_titles: Resource[
-            m.PersonTitle, m.PersonTitleWithRelations, m.PersonTitleRelation
-        ] = Resource(client, "PersonTitles", m.PersonTitle, m.PersonTitleWithRelations)
+            m.PersonTitle, m.PersonTitleRecord, m.PersonTitleRelation
+        ] = Resource(client, "PersonTitles", m.PersonTitle, m.PersonTitleRecord)
         """Model representing custom person titles, as 'Mr.', 'Mrs.' etc."""
         self.plugin_warning_messages: Resource[
             m.PluginWarningMessage,
-            m.PluginWarningMessageWithRelations,
+            m.PluginWarningMessageRecord,
             m.PluginWarningMessageRelation,
         ] = Resource(
             client,
             "PluginWarningMessages",
             m.PluginWarningMessage,
-            m.PluginWarningMessageWithRelations,
+            m.PluginWarningMessageRecord,
         )
         """Class PluginWarningMessage"""
         self.preference_sets: Resource[
-            m.PreferenceSet, m.PreferenceSetWithRelations, m.PreferenceSetRelation
-        ] = Resource(
-            client, "PreferenceSets", m.PreferenceSet, m.PreferenceSetWithRelations
-        )
+            m.PreferenceSet, m.PreferenceSetRecord, m.PreferenceSetRelation
+        ] = Resource(client, "PreferenceSets", m.PreferenceSet, m.PreferenceSetRecord)
         """Model for customer preference sets. Used to customize menus etc. in the web system."""
         self.prerequisities: Resource[
-            m.Prerequisity, m.PrerequisityWithRelations, m.PrerequisityRelation
-        ] = Resource(
-            client, "Prerequisities", m.Prerequisity, m.PrerequisityWithRelations
-        )
+            m.Prerequisity, m.PrerequisityRecord, m.PrerequisityRelation
+        ] = Resource(client, "Prerequisities", m.Prerequisity, m.PrerequisityRecord)
         """Prerequisity for risk and HACCP."""
         self.prerequisity_definitions: Resource[
             m.PrerequisityDefinition,
-            m.PrerequisityDefinitionWithRelations,
+            m.PrerequisityDefinitionRecord,
             m.PrerequisityDefinitionRelation,
         ] = Resource(
             client,
             "PrerequisityDefinitions",
             m.PrerequisityDefinition,
-            m.PrerequisityDefinitionWithRelations,
+            m.PrerequisityDefinitionRecord,
         )
         self.process_categories: Resource[
-            m.ProcessCategory, m.ProcessCategoryWithRelations, m.ProcessCategoryRelation
+            m.ProcessCategory, m.ProcessCategoryRecord, m.ProcessCategoryRelation
         ] = Resource(
-            client,
-            "ProcessCategories",
-            m.ProcessCategory,
-            m.ProcessCategoryWithRelations,
+            client, "ProcessCategories", m.ProcessCategory, m.ProcessCategoryRecord
         )
         self.processes: LinkedDocumentsResource[
-            m.Process, m.ProcessWithRelations, m.ProcessRelation
-        ] = LinkedDocumentsResource(
-            client, "Processes", m.Process, m.ProcessWithRelations
-        )
+            m.Process, m.ProcessRecord, m.ProcessRelation
+        ] = LinkedDocumentsResource(client, "Processes", m.Process, m.ProcessRecord)
         """Model representing a process"""
         self.product_additives: Resource[
-            m.ProductAdditive, m.ProductAdditiveWithRelations, m.ProductAdditiveRelation
+            m.ProductAdditive, m.ProductAdditiveRecord, m.ProductAdditiveRelation
         ] = Resource(
-            client,
-            "ProductAdditives",
-            m.ProductAdditive,
-            m.ProductAdditiveWithRelations,
+            client, "ProductAdditives", m.ProductAdditive, m.ProductAdditiveRecord
         )
         """Model representing an additive to a product."""
         self.product_categories: Resource[
-            m.ProductCategory, m.ProductCategoryWithRelations, m.ProductCategoryRelation
+            m.ProductCategory, m.ProductCategoryRecord, m.ProductCategoryRelation
         ] = Resource(
-            client,
-            "ProductCategories",
-            m.ProductCategory,
-            m.ProductCategoryWithRelations,
+            client, "ProductCategories", m.ProductCategory, m.ProductCategoryRecord
         )
         """Model representing a product category"""
         self.product_components: Resource[
-            m.ProductComponent,
-            m.ProductComponentWithRelations,
-            m.ProductComponentRelation,
+            m.ProductComponent, m.ProductComponentRecord, m.ProductComponentRelation
         ] = Resource(
-            client,
-            "ProductComponents",
-            m.ProductComponent,
-            m.ProductComponentWithRelations,
+            client, "ProductComponents", m.ProductComponent, m.ProductComponentRecord
         )
         """Class ProductComponent"""
         self.product_link_types: Resource[
-            m.ProductLinkType, m.ProductLinkTypeWithRelations, m.ProductLinkTypeRelation
+            m.ProductLinkType, m.ProductLinkTypeRecord, m.ProductLinkTypeRelation
         ] = Resource(
-            client,
-            "ProductLinkTypes",
-            m.ProductLinkType,
-            m.ProductLinkTypeWithRelations,
+            client, "ProductLinkTypes", m.ProductLinkType, m.ProductLinkTypeRecord
         )
         """Type of product link"""
         self.product_links: Resource[
-            m.ProductLink, m.ProductLinkWithRelations, m.ProductLinkRelation
-        ] = Resource(client, "ProductLinks", m.ProductLink, m.ProductLinkWithRelations)
+            m.ProductLink, m.ProductLinkRecord, m.ProductLinkRelation
+        ] = Resource(client, "ProductLinks", m.ProductLink, m.ProductLinkRecord)
         """Model for a product link"""
         self.product_nutrients: Resource[
-            m.ProductNutrient, m.ProductNutrientWithRelations, m.ProductNutrientRelation
+            m.ProductNutrient, m.ProductNutrientRecord, m.ProductNutrientRelation
         ] = Resource(
-            client,
-            "ProductNutrients",
-            m.ProductNutrient,
-            m.ProductNutrientWithRelations,
+            client, "ProductNutrients", m.ProductNutrient, m.ProductNutrientRecord
         )
         """Class ProductNutrient"""
         self.product_statuses: Resource[
-            m.ProductStatus, m.ProductStatusWithRelations, m.ProductStatusRelation
-        ] = Resource(
-            client, "ProductStatuses", m.ProductStatus, m.ProductStatusWithRelations
-        )
+            m.ProductStatus, m.ProductStatusRecord, m.ProductStatusRelation
+        ] = Resource(client, "ProductStatuses", m.ProductStatus, m.ProductStatusRecord)
         """Status of product"""
         self.product_suppliers: Resource[
-            m.ProductSupplier, m.ProductSupplierWithRelations, m.ProductSupplierRelation
+            m.ProductSupplier, m.ProductSupplierRecord, m.ProductSupplierRelation
         ] = Resource(
-            client,
-            "ProductSuppliers",
-            m.ProductSupplier,
-            m.ProductSupplierWithRelations,
+            client, "ProductSuppliers", m.ProductSupplier, m.ProductSupplierRecord
         )
         """Model representing a supplier (Contact) of a the product"""
         self.product_supply_chains: Resource[
             m.ProductSupplyChain,
-            m.ProductSupplyChainWithRelations,
+            m.ProductSupplyChainRecord,
             m.ProductSupplyChainRelation,
         ] = Resource(
             client,
             "ProductSupplyChains",
             m.ProductSupplyChain,
-            m.ProductSupplyChainWithRelations,
+            m.ProductSupplyChainRecord,
         )
         """Class ProductSupplyChain"""
         self.product_tag_reference10s: Resource[
             m.ProductTagReference10,
-            m.ProductTagReference10WithRelations,
+            m.ProductTagReference10Record,
             m.ProductTagReference10Relation,
         ] = Resource(
             client,
             "ProductTagReference10s",
             m.ProductTagReference10,
-            m.ProductTagReference10WithRelations,
+            m.ProductTagReference10Record,
         )
         """Class ProductTagReference10"""
         self.product_tag_reference1s: Resource[
             m.ProductTagReference1,
-            m.ProductTagReference1WithRelations,
+            m.ProductTagReference1Record,
             m.ProductTagReference1Relation,
         ] = Resource(
             client,
             "ProductTagReference1s",
             m.ProductTagReference1,
-            m.ProductTagReference1WithRelations,
+            m.ProductTagReference1Record,
         )
         """Class ProductTagReference1"""
         self.product_tag_reference2s: Resource[
             m.ProductTagReference2,
-            m.ProductTagReference2WithRelations,
+            m.ProductTagReference2Record,
             m.ProductTagReference2Relation,
         ] = Resource(
             client,
             "ProductTagReference2s",
             m.ProductTagReference2,
-            m.ProductTagReference2WithRelations,
+            m.ProductTagReference2Record,
         )
         """Class ProductTagReference2"""
         self.product_tag_reference3s: Resource[
             m.ProductTagReference3,
-            m.ProductTagReference3WithRelations,
+            m.ProductTagReference3Record,
             m.ProductTagReference3Relation,
         ] = Resource(
             client,
             "ProductTagReference3s",
             m.ProductTagReference3,
-            m.ProductTagReference3WithRelations,
+            m.ProductTagReference3Record,
         )
         """Class ProductTagReference3"""
         self.product_tag_reference4s: Resource[
             m.ProductTagReference4,
-            m.ProductTagReference4WithRelations,
+            m.ProductTagReference4Record,
             m.ProductTagReference4Relation,
         ] = Resource(
             client,
             "ProductTagReference4s",
             m.ProductTagReference4,
-            m.ProductTagReference4WithRelations,
+            m.ProductTagReference4Record,
         )
         """Class ProductTagReference4"""
         self.product_tag_reference5s: Resource[
             m.ProductTagReference5,
-            m.ProductTagReference5WithRelations,
+            m.ProductTagReference5Record,
             m.ProductTagReference5Relation,
         ] = Resource(
             client,
             "ProductTagReference5s",
             m.ProductTagReference5,
-            m.ProductTagReference5WithRelations,
+            m.ProductTagReference5Record,
         )
         """Class ProductTagReference5"""
         self.product_tag_reference6s: Resource[
             m.ProductTagReference6,
-            m.ProductTagReference6WithRelations,
+            m.ProductTagReference6Record,
             m.ProductTagReference6Relation,
         ] = Resource(
             client,
             "ProductTagReference6s",
             m.ProductTagReference6,
-            m.ProductTagReference6WithRelations,
+            m.ProductTagReference6Record,
         )
         """Class ProductTagReference6"""
         self.product_tag_reference7s: Resource[
             m.ProductTagReference7,
-            m.ProductTagReference7WithRelations,
+            m.ProductTagReference7Record,
             m.ProductTagReference7Relation,
         ] = Resource(
             client,
             "ProductTagReference7s",
             m.ProductTagReference7,
-            m.ProductTagReference7WithRelations,
+            m.ProductTagReference7Record,
         )
         """Class ProductTagReference7"""
         self.product_tag_reference8s: Resource[
             m.ProductTagReference8,
-            m.ProductTagReference8WithRelations,
+            m.ProductTagReference8Record,
             m.ProductTagReference8Relation,
         ] = Resource(
             client,
             "ProductTagReference8s",
             m.ProductTagReference8,
-            m.ProductTagReference8WithRelations,
+            m.ProductTagReference8Record,
         )
         """Class ProductTagReference8"""
         self.product_tag_reference9s: Resource[
             m.ProductTagReference9,
-            m.ProductTagReference9WithRelations,
+            m.ProductTagReference9Record,
             m.ProductTagReference9Relation,
         ] = Resource(
             client,
             "ProductTagReference9s",
             m.ProductTagReference9,
-            m.ProductTagReference9WithRelations,
+            m.ProductTagReference9Record,
         )
         """Class ProductTagReference9"""
         self.product_types: Resource[
-            m.ProductType, m.ProductTypeWithRelations, m.ProductTypeRelation
-        ] = Resource(client, "ProductTypes", m.ProductType, m.ProductTypeWithRelations)
+            m.ProductType, m.ProductTypeRecord, m.ProductTypeRelation
+        ] = Resource(client, "ProductTypes", m.ProductType, m.ProductTypeRecord)
         """Class ProductType"""
         self.products: LinkedDocumentsResource[
-            m.Product, m.ProductWithRelations, m.ProductRelation
-        ] = LinkedDocumentsResource(
-            client, "Products", m.Product, m.ProductWithRelations
-        )
+            m.Product, m.ProductRecord, m.ProductRelation
+        ] = LinkedDocumentsResource(client, "Products", m.Product, m.ProductRecord)
         """This model represents a product this company is producing."""
         self.project_categories: Resource[
-            m.ProjectCategory, m.ProjectCategoryWithRelations, m.ProjectCategoryRelation
+            m.ProjectCategory, m.ProjectCategoryRecord, m.ProjectCategoryRelation
         ] = Resource(
-            client,
-            "ProjectCategories",
-            m.ProjectCategory,
-            m.ProjectCategoryWithRelations,
+            client, "ProjectCategories", m.ProjectCategory, m.ProjectCategoryRecord
         )
         self.project_dependencies: Resource[
-            m.ProjectDependency,
-            m.ProjectDependencyWithRelations,
-            m.ProjectDependencyRelation,
+            m.ProjectDependency, m.ProjectDependencyRecord, m.ProjectDependencyRelation
         ] = Resource(
             client,
             "ProjectDependencies",
             m.ProjectDependency,
-            m.ProjectDependencyWithRelations,
+            m.ProjectDependencyRecord,
         )
         """Class ProjectDependency"""
         self.project_statuses: Resource[
-            m.ProjectStatus, m.ProjectStatusWithRelations, m.ProjectStatusRelation
-        ] = Resource(
-            client, "ProjectStatuses", m.ProjectStatus, m.ProjectStatusWithRelations
-        )
+            m.ProjectStatus, m.ProjectStatusRecord, m.ProjectStatusRelation
+        ] = Resource(client, "ProjectStatuses", m.ProjectStatus, m.ProjectStatusRecord)
         """Model representing a project status"""
         self.project_tag_reference10s: Resource[
             m.ProjectTagReference10,
-            m.ProjectTagReference10WithRelations,
+            m.ProjectTagReference10Record,
             m.ProjectTagReference10Relation,
         ] = Resource(
             client,
             "ProjectTagReference10s",
             m.ProjectTagReference10,
-            m.ProjectTagReference10WithRelations,
+            m.ProjectTagReference10Record,
         )
         """Tag references is custom for the instance."""
         self.project_tag_reference11s: Resource[
             m.ProjectTagReference11,
-            m.ProjectTagReference11WithRelations,
+            m.ProjectTagReference11Record,
             m.ProjectTagReference11Relation,
         ] = Resource(
             client,
             "ProjectTagReference11s",
             m.ProjectTagReference11,
-            m.ProjectTagReference11WithRelations,
+            m.ProjectTagReference11Record,
         )
         """Tag references is custom for the instance."""
         self.project_tag_reference12s: Resource[
             m.ProjectTagReference12,
-            m.ProjectTagReference12WithRelations,
+            m.ProjectTagReference12Record,
             m.ProjectTagReference12Relation,
         ] = Resource(
             client,
             "ProjectTagReference12s",
             m.ProjectTagReference12,
-            m.ProjectTagReference12WithRelations,
+            m.ProjectTagReference12Record,
         )
         """Tag references is custom for the instance."""
         self.project_tag_reference13s: Resource[
             m.ProjectTagReference13,
-            m.ProjectTagReference13WithRelations,
+            m.ProjectTagReference13Record,
             m.ProjectTagReference13Relation,
         ] = Resource(
             client,
             "ProjectTagReference13s",
             m.ProjectTagReference13,
-            m.ProjectTagReference13WithRelations,
+            m.ProjectTagReference13Record,
         )
         """Tag references is custom for the instance."""
         self.project_tag_reference14s: Resource[
             m.ProjectTagReference14,
-            m.ProjectTagReference14WithRelations,
+            m.ProjectTagReference14Record,
             m.ProjectTagReference14Relation,
         ] = Resource(
             client,
             "ProjectTagReference14s",
             m.ProjectTagReference14,
-            m.ProjectTagReference14WithRelations,
+            m.ProjectTagReference14Record,
         )
         """Tag references is custom for the instance."""
         self.project_tag_reference15s: Resource[
             m.ProjectTagReference15,
-            m.ProjectTagReference15WithRelations,
+            m.ProjectTagReference15Record,
             m.ProjectTagReference15Relation,
         ] = Resource(
             client,
             "ProjectTagReference15s",
             m.ProjectTagReference15,
-            m.ProjectTagReference15WithRelations,
+            m.ProjectTagReference15Record,
         )
         """Tag references is custom for the instance."""
         self.project_tag_reference1s: Resource[
             m.ProjectTagReference1,
-            m.ProjectTagReference1WithRelations,
+            m.ProjectTagReference1Record,
             m.ProjectTagReference1Relation,
         ] = Resource(
             client,
             "ProjectTagReference1s",
             m.ProjectTagReference1,
-            m.ProjectTagReference1WithRelations,
+            m.ProjectTagReference1Record,
         )
         """Class ProjectTagReference1"""
         self.project_tag_reference2s: Resource[
             m.ProjectTagReference2,
-            m.ProjectTagReference2WithRelations,
+            m.ProjectTagReference2Record,
             m.ProjectTagReference2Relation,
         ] = Resource(
             client,
             "ProjectTagReference2s",
             m.ProjectTagReference2,
-            m.ProjectTagReference2WithRelations,
+            m.ProjectTagReference2Record,
         )
         """Class ProjectTagReference2"""
         self.project_tag_reference3s: Resource[
             m.ProjectTagReference3,
-            m.ProjectTagReference3WithRelations,
+            m.ProjectTagReference3Record,
             m.ProjectTagReference3Relation,
         ] = Resource(
             client,
             "ProjectTagReference3s",
             m.ProjectTagReference3,
-            m.ProjectTagReference3WithRelations,
+            m.ProjectTagReference3Record,
         )
         """Class ProjectTagReference3"""
         self.project_tag_reference4s: Resource[
             m.ProjectTagReference4,
-            m.ProjectTagReference4WithRelations,
+            m.ProjectTagReference4Record,
             m.ProjectTagReference4Relation,
         ] = Resource(
             client,
             "ProjectTagReference4s",
             m.ProjectTagReference4,
-            m.ProjectTagReference4WithRelations,
+            m.ProjectTagReference4Record,
         )
         """Class ProjectTagReference4"""
         self.project_tag_reference5s: Resource[
             m.ProjectTagReference5,
-            m.ProjectTagReference5WithRelations,
+            m.ProjectTagReference5Record,
             m.ProjectTagReference5Relation,
         ] = Resource(
             client,
             "ProjectTagReference5s",
             m.ProjectTagReference5,
-            m.ProjectTagReference5WithRelations,
+            m.ProjectTagReference5Record,
         )
         """Class ProjectTagReference5"""
         self.project_tag_reference6s: Resource[
             m.ProjectTagReference6,
-            m.ProjectTagReference6WithRelations,
+            m.ProjectTagReference6Record,
             m.ProjectTagReference6Relation,
         ] = Resource(
             client,
             "ProjectTagReference6s",
             m.ProjectTagReference6,
-            m.ProjectTagReference6WithRelations,
+            m.ProjectTagReference6Record,
         )
         """Tag references is custom for the instance."""
         self.project_tag_reference7s: Resource[
             m.ProjectTagReference7,
-            m.ProjectTagReference7WithRelations,
+            m.ProjectTagReference7Record,
             m.ProjectTagReference7Relation,
         ] = Resource(
             client,
             "ProjectTagReference7s",
             m.ProjectTagReference7,
-            m.ProjectTagReference7WithRelations,
+            m.ProjectTagReference7Record,
         )
         """Tag references is custom for the instance."""
         self.project_tag_reference8s: Resource[
             m.ProjectTagReference8,
-            m.ProjectTagReference8WithRelations,
+            m.ProjectTagReference8Record,
             m.ProjectTagReference8Relation,
         ] = Resource(
             client,
             "ProjectTagReference8s",
             m.ProjectTagReference8,
-            m.ProjectTagReference8WithRelations,
+            m.ProjectTagReference8Record,
         )
         """Tag references is custom for the instance."""
         self.project_tag_reference9s: Resource[
             m.ProjectTagReference9,
-            m.ProjectTagReference9WithRelations,
+            m.ProjectTagReference9Record,
             m.ProjectTagReference9Relation,
         ] = Resource(
             client,
             "ProjectTagReference9s",
             m.ProjectTagReference9,
-            m.ProjectTagReference9WithRelations,
+            m.ProjectTagReference9Record,
         )
         """Tag references is custom for the instance."""
         self.project_types: Resource[
-            m.ProjectType, m.ProjectTypeWithRelations, m.ProjectTypeRelation
-        ] = Resource(client, "ProjectTypes", m.ProjectType, m.ProjectTypeWithRelations)
+            m.ProjectType, m.ProjectTypeRecord, m.ProjectTypeRelation
+        ] = Resource(client, "ProjectTypes", m.ProjectType, m.ProjectTypeRecord)
         self.projects: LinkedDocumentsResource[
-            m.Project, m.ProjectWithRelations, m.ProjectRelation
-        ] = LinkedDocumentsResource(
-            client, "Projects", m.Project, m.ProjectWithRelations
-        )
-        self.regions: Resource[m.Region, m.RegionWithRelations, m.RegionRelation] = (
-            Resource(client, "Regions", m.Region, m.RegionWithRelations)
+            m.Project, m.ProjectRecord, m.ProjectRelation
+        ] = LinkedDocumentsResource(client, "Projects", m.Project, m.ProjectRecord)
+        self.regions: Resource[m.Region, m.RegionRecord, m.RegionRelation] = Resource(
+            client, "Regions", m.Region, m.RegionRecord
         )
         """Model for Region"""
         self.relation_types: Resource[
-            m.RelationType, m.RelationTypeWithRelations, m.RelationTypeRelation
-        ] = Resource(
-            client, "RelationTypes", m.RelationType, m.RelationTypeWithRelations
+            m.RelationType, m.RelationTypeRecord, m.RelationTypeRelation
+        ] = Resource(client, "RelationTypes", m.RelationType, m.RelationTypeRecord)
+        self.relations: Resource[m.Relation, m.RelationRecord, m.RelationRelation] = (
+            Resource(client, "Relations", m.Relation, m.RelationRecord)
         )
-        self.relations: Resource[
-            m.Relation, m.RelationWithRelations, m.RelationRelation
-        ] = Resource(client, "Relations", m.Relation, m.RelationWithRelations)
         self.report_instances: Resource[
-            m.ReportInstance, m.ReportInstanceWithRelations, m.ReportInstanceRelation
+            m.ReportInstance, m.ReportInstanceRecord, m.ReportInstanceRelation
         ] = Resource(
-            client, "ReportInstances", m.ReportInstance, m.ReportInstanceWithRelations
+            client, "ReportInstances", m.ReportInstance, m.ReportInstanceRecord
         )
         """Class ReportInstance"""
         self.report_views: Resource[
-            m.ReportView, m.ReportViewWithRelations, m.ReportViewRelation
-        ] = Resource(client, "ReportViews", m.ReportView, m.ReportViewWithRelations)
+            m.ReportView, m.ReportViewRecord, m.ReportViewRelation
+        ] = Resource(client, "ReportViews", m.ReportView, m.ReportViewRecord)
         """Report view configuration"""
-        self.reports: Resource[m.Report, m.ReportWithRelations, m.ReportRelation] = (
-            Resource(client, "Reports", m.Report, m.ReportWithRelations)
+        self.reports: Resource[m.Report, m.ReportRecord, m.ReportRelation] = Resource(
+            client, "Reports", m.Report, m.ReportRecord
         )
         """Model for a report setup"""
         self.risk_assessments: Resource[
-            m.RiskAssessment, m.RiskAssessmentWithRelations, m.RiskAssessmentRelation
+            m.RiskAssessment, m.RiskAssessmentRecord, m.RiskAssessmentRelation
         ] = Resource(
-            client, "RiskAssessments", m.RiskAssessment, m.RiskAssessmentWithRelations
+            client, "RiskAssessments", m.RiskAssessment, m.RiskAssessmentRecord
         )
         self.risk_consequence_links: Resource[
             m.RiskConsequenceLink,
-            m.RiskConsequenceLinkWithRelations,
+            m.RiskConsequenceLinkRecord,
             m.RiskConsequenceLinkRelation,
         ] = Resource(
             client,
             "RiskConsequenceLinks",
             m.RiskConsequenceLink,
-            m.RiskConsequenceLinkWithRelations,
+            m.RiskConsequenceLinkRecord,
         )
         """A model for consequences links between a model and a risk consequence"""
         self.risk_consequence_sets: Resource[
             m.RiskConsequenceSet,
-            m.RiskConsequenceSetWithRelations,
+            m.RiskConsequenceSetRecord,
             m.RiskConsequenceSetRelation,
         ] = Resource(
             client,
             "RiskConsequenceSets",
             m.RiskConsequenceSet,
-            m.RiskConsequenceSetWithRelations,
+            m.RiskConsequenceSetRecord,
         )
         self.risk_consequences: Resource[
-            m.RiskConsequence, m.RiskConsequenceWithRelations, m.RiskConsequenceRelation
+            m.RiskConsequence, m.RiskConsequenceRecord, m.RiskConsequenceRelation
         ] = Resource(
-            client,
-            "RiskConsequences",
-            m.RiskConsequence,
-            m.RiskConsequenceWithRelations,
+            client, "RiskConsequences", m.RiskConsequence, m.RiskConsequenceRecord
         )
         """A model for consequences on a Risk. This is not the definition of the consequence, but the consequence value on the Risk."""
-        self.risk_links: Resource[
-            m.RiskLink, m.RiskLinkWithRelations, m.RiskLinkRelation
-        ] = Resource(client, "RiskLinks", m.RiskLink, m.RiskLinkWithRelations)
+        self.risk_links: Resource[m.RiskLink, m.RiskLinkRecord, m.RiskLinkRelation] = (
+            Resource(client, "RiskLinks", m.RiskLink, m.RiskLinkRecord)
+        )
         """Class RiskLink"""
         self.risk_multiplication_ranges: Resource[
             m.RiskMultiplicationRange,
-            m.RiskMultiplicationRangeWithRelations,
+            m.RiskMultiplicationRangeRecord,
             m.RiskMultiplicationRangeRelation,
         ] = Resource(
             client,
             "RiskMultiplicationRanges",
             m.RiskMultiplicationRange,
-            m.RiskMultiplicationRangeWithRelations,
+            m.RiskMultiplicationRangeRecord,
         )
         """The Range of Multiplication values for Risk Type which er an FMEA or Environmental Aspect Consequences type"""
         self.risk_places: Resource[
-            m.RiskPlace, m.RiskPlaceWithRelations, m.RiskPlaceRelation
-        ] = Resource(client, "RiskPlaces", m.RiskPlace, m.RiskPlaceWithRelations)
+            m.RiskPlace, m.RiskPlaceRecord, m.RiskPlaceRelation
+        ] = Resource(client, "RiskPlaces", m.RiskPlace, m.RiskPlaceRecord)
         self.risk_probability_sets: Resource[
             m.RiskProbabilitySet,
-            m.RiskProbabilitySetWithRelations,
+            m.RiskProbabilitySetRecord,
             m.RiskProbabilitySetRelation,
         ] = Resource(
             client,
             "RiskProbabilitySets",
             m.RiskProbabilitySet,
-            m.RiskProbabilitySetWithRelations,
+            m.RiskProbabilitySetRecord,
         )
         self.risk_responses: Resource[
-            m.RiskResponse, m.RiskResponseWithRelations, m.RiskResponseRelation
-        ] = Resource(
-            client, "RiskResponses", m.RiskResponse, m.RiskResponseWithRelations
-        )
+            m.RiskResponse, m.RiskResponseRecord, m.RiskResponseRelation
+        ] = Resource(client, "RiskResponses", m.RiskResponse, m.RiskResponseRecord)
         """Class RiskResponse"""
         self.risk_tag_reference10s: Resource[
             m.RiskTagReference10,
-            m.RiskTagReference10WithRelations,
+            m.RiskTagReference10Record,
             m.RiskTagReference10Relation,
         ] = Resource(
             client,
             "RiskTagReference10s",
             m.RiskTagReference10,
-            m.RiskTagReference10WithRelations,
+            m.RiskTagReference10Record,
         )
         """Tag references is custom for the instance."""
         self.risk_tag_reference1s: Resource[
-            m.RiskTagReference1,
-            m.RiskTagReference1WithRelations,
-            m.RiskTagReference1Relation,
+            m.RiskTagReference1, m.RiskTagReference1Record, m.RiskTagReference1Relation
         ] = Resource(
-            client,
-            "RiskTagReference1s",
-            m.RiskTagReference1,
-            m.RiskTagReference1WithRelations,
+            client, "RiskTagReference1s", m.RiskTagReference1, m.RiskTagReference1Record
         )
         """Tag references is custom for the instance."""
         self.risk_tag_reference2s: Resource[
-            m.RiskTagReference2,
-            m.RiskTagReference2WithRelations,
-            m.RiskTagReference2Relation,
+            m.RiskTagReference2, m.RiskTagReference2Record, m.RiskTagReference2Relation
         ] = Resource(
-            client,
-            "RiskTagReference2s",
-            m.RiskTagReference2,
-            m.RiskTagReference2WithRelations,
+            client, "RiskTagReference2s", m.RiskTagReference2, m.RiskTagReference2Record
         )
         """Tag references is custom for the instance."""
         self.risk_tag_reference3s: Resource[
-            m.RiskTagReference3,
-            m.RiskTagReference3WithRelations,
-            m.RiskTagReference3Relation,
+            m.RiskTagReference3, m.RiskTagReference3Record, m.RiskTagReference3Relation
         ] = Resource(
-            client,
-            "RiskTagReference3s",
-            m.RiskTagReference3,
-            m.RiskTagReference3WithRelations,
+            client, "RiskTagReference3s", m.RiskTagReference3, m.RiskTagReference3Record
         )
         """Tag references is custom for the instance."""
         self.risk_tag_reference4s: Resource[
-            m.RiskTagReference4,
-            m.RiskTagReference4WithRelations,
-            m.RiskTagReference4Relation,
+            m.RiskTagReference4, m.RiskTagReference4Record, m.RiskTagReference4Relation
         ] = Resource(
-            client,
-            "RiskTagReference4s",
-            m.RiskTagReference4,
-            m.RiskTagReference4WithRelations,
+            client, "RiskTagReference4s", m.RiskTagReference4, m.RiskTagReference4Record
         )
         """Tag references is custom for the instance."""
         self.risk_tag_reference5s: Resource[
-            m.RiskTagReference5,
-            m.RiskTagReference5WithRelations,
-            m.RiskTagReference5Relation,
+            m.RiskTagReference5, m.RiskTagReference5Record, m.RiskTagReference5Relation
         ] = Resource(
-            client,
-            "RiskTagReference5s",
-            m.RiskTagReference5,
-            m.RiskTagReference5WithRelations,
+            client, "RiskTagReference5s", m.RiskTagReference5, m.RiskTagReference5Record
         )
         """Tag references is custom for the instance."""
         self.risk_tag_reference6s: Resource[
-            m.RiskTagReference6,
-            m.RiskTagReference6WithRelations,
-            m.RiskTagReference6Relation,
+            m.RiskTagReference6, m.RiskTagReference6Record, m.RiskTagReference6Relation
         ] = Resource(
-            client,
-            "RiskTagReference6s",
-            m.RiskTagReference6,
-            m.RiskTagReference6WithRelations,
+            client, "RiskTagReference6s", m.RiskTagReference6, m.RiskTagReference6Record
         )
         """Tag references is custom for the instance."""
         self.risk_tag_reference7s: Resource[
-            m.RiskTagReference7,
-            m.RiskTagReference7WithRelations,
-            m.RiskTagReference7Relation,
+            m.RiskTagReference7, m.RiskTagReference7Record, m.RiskTagReference7Relation
         ] = Resource(
-            client,
-            "RiskTagReference7s",
-            m.RiskTagReference7,
-            m.RiskTagReference7WithRelations,
+            client, "RiskTagReference7s", m.RiskTagReference7, m.RiskTagReference7Record
         )
         """Tag references is custom for the instance."""
         self.risk_tag_reference8s: Resource[
-            m.RiskTagReference8,
-            m.RiskTagReference8WithRelations,
-            m.RiskTagReference8Relation,
+            m.RiskTagReference8, m.RiskTagReference8Record, m.RiskTagReference8Relation
         ] = Resource(
-            client,
-            "RiskTagReference8s",
-            m.RiskTagReference8,
-            m.RiskTagReference8WithRelations,
+            client, "RiskTagReference8s", m.RiskTagReference8, m.RiskTagReference8Record
         )
         """Tag references is custom for the instance."""
         self.risk_tag_reference9s: Resource[
-            m.RiskTagReference9,
-            m.RiskTagReference9WithRelations,
-            m.RiskTagReference9Relation,
+            m.RiskTagReference9, m.RiskTagReference9Record, m.RiskTagReference9Relation
         ] = Resource(
-            client,
-            "RiskTagReference9s",
-            m.RiskTagReference9,
-            m.RiskTagReference9WithRelations,
+            client, "RiskTagReference9s", m.RiskTagReference9, m.RiskTagReference9Record
         )
         """Tag references is custom for the instance."""
         self.risk_threats: Resource[
-            m.RiskThreat, m.RiskThreatWithRelations, m.RiskThreatRelation
-        ] = Resource(client, "RiskThreats", m.RiskThreat, m.RiskThreatWithRelations)
-        self.risk_types: Resource[
-            m.RiskType, m.RiskTypeWithRelations, m.RiskTypeRelation
-        ] = Resource(client, "RiskTypes", m.RiskType, m.RiskTypeWithRelations)
+            m.RiskThreat, m.RiskThreatRecord, m.RiskThreatRelation
+        ] = Resource(client, "RiskThreats", m.RiskThreat, m.RiskThreatRecord)
+        self.risk_types: Resource[m.RiskType, m.RiskTypeRecord, m.RiskTypeRelation] = (
+            Resource(client, "RiskTypes", m.RiskType, m.RiskTypeRecord)
+        )
         """The type of a RiskCategory. A RiskType defines how the risk form will look like."""
         self.risk_value_sets: Resource[
-            m.RiskValueSet, m.RiskValueSetWithRelations, m.RiskValueSetRelation
-        ] = Resource(
-            client, "RiskValueSets", m.RiskValueSet, m.RiskValueSetWithRelations
-        )
+            m.RiskValueSet, m.RiskValueSetRecord, m.RiskValueSetRelation
+        ] = Resource(client, "RiskValueSets", m.RiskValueSet, m.RiskValueSetRecord)
         self.risk_values: Resource[
-            m.RiskValue, m.RiskValueWithRelations, m.RiskValueRelation
-        ] = Resource(client, "RiskValues", m.RiskValue, m.RiskValueWithRelations)
+            m.RiskValue, m.RiskValueRecord, m.RiskValueRelation
+        ] = Resource(client, "RiskValues", m.RiskValue, m.RiskValueRecord)
         """Describe a specific risk value for a specific probability and consequence set."""
-        self.risks: LinkedDocumentsResource[
-            m.Risk, m.RiskWithRelations, m.RiskRelation
-        ] = LinkedDocumentsResource(client, "Risks", m.Risk, m.RiskWithRelations)
+        self.risks: LinkedDocumentsResource[m.Risk, m.RiskRecord, m.RiskRelation] = (
+            LinkedDocumentsResource(client, "Risks", m.Risk, m.RiskRecord)
+        )
         """A model representing a single Risk incident in a RiskCategory."""
         self.signing_requests: Resource[
-            m.SigningRequest, m.SigningRequestWithRelations, m.SigningRequestRelation
+            m.SigningRequest, m.SigningRequestRecord, m.SigningRequestRelation
         ] = Resource(
-            client, "SigningRequests", m.SigningRequest, m.SigningRequestWithRelations
+            client, "SigningRequests", m.SigningRequest, m.SigningRequestRecord
         )
         """Model representing a request for signing"""
         self.signing_rows: Resource[
-            m.SigningRow, m.SigningRowWithRelations, m.SigningRowRelation
-        ] = Resource(client, "SigningRows", m.SigningRow, m.SigningRowWithRelations)
+            m.SigningRow, m.SigningRowRecord, m.SigningRowRelation
+        ] = Resource(client, "SigningRows", m.SigningRow, m.SigningRowRecord)
         """Model representing a response for signing request"""
         self.specification_types: Resource[
-            m.SpecificationType,
-            m.SpecificationTypeWithRelations,
-            m.SpecificationTypeRelation,
+            m.SpecificationType, m.SpecificationTypeRecord, m.SpecificationTypeRelation
         ] = Resource(
-            client,
-            "SpecificationTypes",
-            m.SpecificationType,
-            m.SpecificationTypeWithRelations,
+            client, "SpecificationTypes", m.SpecificationType, m.SpecificationTypeRecord
         )
         """Class SpecificationType"""
         self.specifications: Resource[
-            m.Specification, m.SpecificationWithRelations, m.SpecificationRelation
-        ] = Resource(
-            client, "Specifications", m.Specification, m.SpecificationWithRelations
-        )
+            m.Specification, m.SpecificationRecord, m.SpecificationRelation
+        ] = Resource(client, "Specifications", m.Specification, m.SpecificationRecord)
         """Class Specification"""
         self.supplier_categories: Resource[
-            m.SupplierCategory,
-            m.SupplierCategoryWithRelations,
-            m.SupplierCategoryRelation,
+            m.SupplierCategory, m.SupplierCategoryRecord, m.SupplierCategoryRelation
         ] = Resource(
-            client,
-            "SupplierCategories",
-            m.SupplierCategory,
-            m.SupplierCategoryWithRelations,
+            client, "SupplierCategories", m.SupplierCategory, m.SupplierCategoryRecord
         )
         """Model for supplier categories"""
         self.suppliers: LinkedDocumentsResource[
-            m.Supplier, m.SupplierWithRelations, m.SupplierRelation
-        ] = LinkedDocumentsResource(
-            client, "Suppliers", m.Supplier, m.SupplierWithRelations
-        )
+            m.Supplier, m.SupplierRecord, m.SupplierRelation
+        ] = LinkedDocumentsResource(client, "Suppliers", m.Supplier, m.SupplierRecord)
         """A contact, often a company which our company is a customer of."""
         self.survey_alternatives: Resource[
-            m.SurveyAlternative,
-            m.SurveyAlternativeWithRelations,
-            m.SurveyAlternativeRelation,
+            m.SurveyAlternative, m.SurveyAlternativeRecord, m.SurveyAlternativeRelation
         ] = Resource(
-            client,
-            "SurveyAlternatives",
-            m.SurveyAlternative,
-            m.SurveyAlternativeWithRelations,
+            client, "SurveyAlternatives", m.SurveyAlternative, m.SurveyAlternativeRecord
         )
         """Class SurveyAlternative"""
         self.survey_answer_alternatives: Resource[
             m.SurveyAnswerAlternative,
-            m.SurveyAnswerAlternativeWithRelations,
+            m.SurveyAnswerAlternativeRecord,
             m.SurveyAnswerAlternativeRelation,
         ] = Resource(
             client,
             "SurveyAnswerAlternatives",
             m.SurveyAnswerAlternative,
-            m.SurveyAnswerAlternativeWithRelations,
+            m.SurveyAnswerAlternativeRecord,
         )
         """Class SurveyAnswerAlternative"""
         self.survey_answers: LinkedDocumentsResource[
-            m.SurveyAnswer, m.SurveyAnswerWithRelations, m.SurveyAnswerRelation
+            m.SurveyAnswer, m.SurveyAnswerRecord, m.SurveyAnswerRelation
         ] = LinkedDocumentsResource(
-            client, "SurveyAnswers", m.SurveyAnswer, m.SurveyAnswerWithRelations
+            client, "SurveyAnswers", m.SurveyAnswer, m.SurveyAnswerRecord
         )
         """Class SurveyAnswer"""
         self.survey_categories: Resource[
-            m.SurveyCategory, m.SurveyCategoryWithRelations, m.SurveyCategoryRelation
+            m.SurveyCategory, m.SurveyCategoryRecord, m.SurveyCategoryRelation
         ] = Resource(
-            client, "SurveyCategories", m.SurveyCategory, m.SurveyCategoryWithRelations
+            client, "SurveyCategories", m.SurveyCategory, m.SurveyCategoryRecord
         )
         """Category for surveys"""
         self.survey_definitions: Resource[
-            m.SurveyDefinition,
-            m.SurveyDefinitionWithRelations,
-            m.SurveyDefinitionRelation,
+            m.SurveyDefinition, m.SurveyDefinitionRecord, m.SurveyDefinitionRelation
         ] = Resource(
-            client,
-            "SurveyDefinitions",
-            m.SurveyDefinition,
-            m.SurveyDefinitionWithRelations,
+            client, "SurveyDefinitions", m.SurveyDefinition, m.SurveyDefinitionRecord
         )
         """Model for an actual survey definition, a version of a Survey"""
         self.survey_links: Resource[
-            m.SurveyLink, m.SurveyLinkWithRelations, m.SurveyLinkRelation
-        ] = Resource(client, "SurveyLinks", m.SurveyLink, m.SurveyLinkWithRelations)
+            m.SurveyLink, m.SurveyLinkRecord, m.SurveyLinkRelation
+        ] = Resource(client, "SurveyLinks", m.SurveyLink, m.SurveyLinkRecord)
         """Class SurveyLink"""
         self.survey_questions: Resource[
-            m.SurveyQuestion, m.SurveyQuestionWithRelations, m.SurveyQuestionRelation
+            m.SurveyQuestion, m.SurveyQuestionRecord, m.SurveyQuestionRelation
         ] = Resource(
-            client, "SurveyQuestions", m.SurveyQuestion, m.SurveyQuestionWithRelations
+            client, "SurveyQuestions", m.SurveyQuestion, m.SurveyQuestionRecord
         )
         """This model represents a question, or a form field, in a survey definition. When a definition is filled in with a SurveyResult, the result will one SurveyAnswer for each SurveyQuestion in the definition."""
         self.survey_result_groups: Resource[
-            m.SurveyResultGroup,
-            m.SurveyResultGroupWithRelations,
-            m.SurveyResultGroupRelation,
+            m.SurveyResultGroup, m.SurveyResultGroupRecord, m.SurveyResultGroupRelation
         ] = Resource(
-            client,
-            "SurveyResultGroups",
-            m.SurveyResultGroup,
-            m.SurveyResultGroupWithRelations,
+            client, "SurveyResultGroups", m.SurveyResultGroup, m.SurveyResultGroupRecord
         )
         """Class SurveyResultGroup"""
         self.survey_results: LinkedDocumentsResource[
-            m.SurveyResult, m.SurveyResultWithRelations, m.SurveyResultRelation
+            m.SurveyResult, m.SurveyResultRecord, m.SurveyResultRelation
         ] = LinkedDocumentsResource(
-            client, "SurveyResults", m.SurveyResult, m.SurveyResultWithRelations
+            client, "SurveyResults", m.SurveyResult, m.SurveyResultRecord
         )
         """Model representing a filled in survey definition. The survey definition contains several survey questions. The survey result contains equal count of survey answers, an answer to each question."""
-        self.surveys: Resource[m.Survey, m.SurveyWithRelations, m.SurveyRelation] = (
-            Resource(client, "Surveys", m.Survey, m.SurveyWithRelations)
+        self.surveys: Resource[m.Survey, m.SurveyRecord, m.SurveyRelation] = Resource(
+            client, "Surveys", m.Survey, m.SurveyRecord
         )
         """Model respresenting a survey, which is a colleciton of versions defined by SurveyDefinition."""
         self.tag_type_groups: Resource[
-            m.TagTypeGroup, m.TagTypeGroupWithRelations, m.TagTypeGroupRelation
-        ] = Resource(
-            client, "TagTypeGroups", m.TagTypeGroup, m.TagTypeGroupWithRelations
-        )
+            m.TagTypeGroup, m.TagTypeGroupRecord, m.TagTypeGroupRelation
+        ] = Resource(client, "TagTypeGroups", m.TagTypeGroup, m.TagTypeGroupRecord)
         """Class TagTypeGroup"""
-        self.tag_types: Resource[
-            m.TagType, m.TagTypeWithRelations, m.TagTypeRelation
-        ] = Resource(client, "TagTypes", m.TagType, m.TagTypeWithRelations)
+        self.tag_types: Resource[m.TagType, m.TagTypeRecord, m.TagTypeRelation] = (
+            Resource(client, "TagTypes", m.TagType, m.TagTypeRecord)
+        )
         """Class TagType"""
-        self.tags: Resource[m.Tag, m.TagWithRelations, m.TagRelation] = Resource(
-            client, "Tags", m.Tag, m.TagWithRelations
+        self.tags: Resource[m.Tag, m.TagRecord, m.TagRelation] = Resource(
+            client, "Tags", m.Tag, m.TagRecord
         )
         """Class Tag"""
         self.task_categories: Resource[
-            m.TaskCategory, m.TaskCategoryWithRelations, m.TaskCategoryRelation
-        ] = Resource(
-            client, "TaskCategories", m.TaskCategory, m.TaskCategoryWithRelations
-        )
+            m.TaskCategory, m.TaskCategoryRecord, m.TaskCategoryRelation
+        ] = Resource(client, "TaskCategories", m.TaskCategory, m.TaskCategoryRecord)
         """Model representing a task category"""
         self.task_priorities: Resource[
-            m.TaskPriority, m.TaskPriorityWithRelations, m.TaskPriorityRelation
-        ] = Resource(
-            client, "TaskPriorities", m.TaskPriority, m.TaskPriorityWithRelations
-        )
+            m.TaskPriority, m.TaskPriorityRecord, m.TaskPriorityRelation
+        ] = Resource(client, "TaskPriorities", m.TaskPriority, m.TaskPriorityRecord)
         self.task_statuses: Resource[
-            m.TaskStatus, m.TaskStatusWithRelations, m.TaskStatusRelation
-        ] = Resource(client, "TaskStatuses", m.TaskStatus, m.TaskStatusWithRelations)
+            m.TaskStatus, m.TaskStatusRecord, m.TaskStatusRelation
+        ] = Resource(client, "TaskStatuses", m.TaskStatus, m.TaskStatusRecord)
         """Model representing task status"""
         self.task_tag_reference10s: Resource[
             m.TaskTagReference10,
-            m.TaskTagReference10WithRelations,
+            m.TaskTagReference10Record,
             m.TaskTagReference10Relation,
         ] = Resource(
             client,
             "TaskTagReference10s",
             m.TaskTagReference10,
-            m.TaskTagReference10WithRelations,
+            m.TaskTagReference10Record,
         )
         """Class TaskTagReference10"""
         self.task_tag_reference1s: Resource[
-            m.TaskTagReference1,
-            m.TaskTagReference1WithRelations,
-            m.TaskTagReference1Relation,
+            m.TaskTagReference1, m.TaskTagReference1Record, m.TaskTagReference1Relation
         ] = Resource(
-            client,
-            "TaskTagReference1s",
-            m.TaskTagReference1,
-            m.TaskTagReference1WithRelations,
+            client, "TaskTagReference1s", m.TaskTagReference1, m.TaskTagReference1Record
         )
         """Class TaskTagReference1"""
         self.task_tag_reference2s: Resource[
-            m.TaskTagReference2,
-            m.TaskTagReference2WithRelations,
-            m.TaskTagReference2Relation,
+            m.TaskTagReference2, m.TaskTagReference2Record, m.TaskTagReference2Relation
         ] = Resource(
-            client,
-            "TaskTagReference2s",
-            m.TaskTagReference2,
-            m.TaskTagReference2WithRelations,
+            client, "TaskTagReference2s", m.TaskTagReference2, m.TaskTagReference2Record
         )
         """Class TaskTagReference2"""
         self.task_tag_reference3s: Resource[
-            m.TaskTagReference3,
-            m.TaskTagReference3WithRelations,
-            m.TaskTagReference3Relation,
+            m.TaskTagReference3, m.TaskTagReference3Record, m.TaskTagReference3Relation
         ] = Resource(
-            client,
-            "TaskTagReference3s",
-            m.TaskTagReference3,
-            m.TaskTagReference3WithRelations,
+            client, "TaskTagReference3s", m.TaskTagReference3, m.TaskTagReference3Record
         )
         """Class TaskTagReference3"""
         self.task_tag_reference4s: Resource[
-            m.TaskTagReference4,
-            m.TaskTagReference4WithRelations,
-            m.TaskTagReference4Relation,
+            m.TaskTagReference4, m.TaskTagReference4Record, m.TaskTagReference4Relation
         ] = Resource(
-            client,
-            "TaskTagReference4s",
-            m.TaskTagReference4,
-            m.TaskTagReference4WithRelations,
+            client, "TaskTagReference4s", m.TaskTagReference4, m.TaskTagReference4Record
         )
         """Class TaskTagReference4"""
         self.task_tag_reference5s: Resource[
-            m.TaskTagReference5,
-            m.TaskTagReference5WithRelations,
-            m.TaskTagReference5Relation,
+            m.TaskTagReference5, m.TaskTagReference5Record, m.TaskTagReference5Relation
         ] = Resource(
-            client,
-            "TaskTagReference5s",
-            m.TaskTagReference5,
-            m.TaskTagReference5WithRelations,
+            client, "TaskTagReference5s", m.TaskTagReference5, m.TaskTagReference5Record
         )
         """Class TaskTagReference5"""
         self.task_tag_reference6s: Resource[
-            m.TaskTagReference6,
-            m.TaskTagReference6WithRelations,
-            m.TaskTagReference6Relation,
+            m.TaskTagReference6, m.TaskTagReference6Record, m.TaskTagReference6Relation
         ] = Resource(
-            client,
-            "TaskTagReference6s",
-            m.TaskTagReference6,
-            m.TaskTagReference6WithRelations,
+            client, "TaskTagReference6s", m.TaskTagReference6, m.TaskTagReference6Record
         )
         """Class TaskTagReference6"""
         self.task_tag_reference7s: Resource[
-            m.TaskTagReference7,
-            m.TaskTagReference7WithRelations,
-            m.TaskTagReference7Relation,
+            m.TaskTagReference7, m.TaskTagReference7Record, m.TaskTagReference7Relation
         ] = Resource(
-            client,
-            "TaskTagReference7s",
-            m.TaskTagReference7,
-            m.TaskTagReference7WithRelations,
+            client, "TaskTagReference7s", m.TaskTagReference7, m.TaskTagReference7Record
         )
         """Class TaskTagReference7"""
         self.task_tag_reference8s: Resource[
-            m.TaskTagReference8,
-            m.TaskTagReference8WithRelations,
-            m.TaskTagReference8Relation,
+            m.TaskTagReference8, m.TaskTagReference8Record, m.TaskTagReference8Relation
         ] = Resource(
-            client,
-            "TaskTagReference8s",
-            m.TaskTagReference8,
-            m.TaskTagReference8WithRelations,
+            client, "TaskTagReference8s", m.TaskTagReference8, m.TaskTagReference8Record
         )
         """Class TaskTagReference8"""
         self.task_tag_reference9s: Resource[
-            m.TaskTagReference9,
-            m.TaskTagReference9WithRelations,
-            m.TaskTagReference9Relation,
+            m.TaskTagReference9, m.TaskTagReference9Record, m.TaskTagReference9Relation
         ] = Resource(
-            client,
-            "TaskTagReference9s",
-            m.TaskTagReference9,
-            m.TaskTagReference9WithRelations,
+            client, "TaskTagReference9s", m.TaskTagReference9, m.TaskTagReference9Record
         )
         """Class TaskTagReference9"""
-        self.task_types: Resource[
-            m.TaskType, m.TaskTypeWithRelations, m.TaskTypeRelation
-        ] = Resource(client, "TaskTypes", m.TaskType, m.TaskTypeWithRelations)
+        self.task_types: Resource[m.TaskType, m.TaskTypeRecord, m.TaskTypeRelation] = (
+            Resource(client, "TaskTypes", m.TaskType, m.TaskTypeRecord)
+        )
         """TaskType, determine the type of a task"""
-        self.tasks: LinkedDocumentsResource[
-            m.Task, m.TaskWithRelations, m.TaskRelation
-        ] = LinkedDocumentsResource(client, "Tasks", m.Task, m.TaskWithRelations)
+        self.tasks: LinkedDocumentsResource[m.Task, m.TaskRecord, m.TaskRelation] = (
+            LinkedDocumentsResource(client, "Tasks", m.Task, m.TaskRecord)
+        )
         """Model representing a task of one or another kind."""
-        self.templates: Resource[
-            m.Template, m.TemplateWithRelations, m.TemplateRelation
-        ] = Resource(client, "Templates", m.Template, m.TemplateWithRelations)
+        self.templates: Resource[m.Template, m.TemplateRecord, m.TemplateRelation] = (
+            Resource(client, "Templates", m.Template, m.TemplateRecord)
+        )
         """Model representing a print or e-mail template for a model."""
-        self.trades: Resource[m.Trade, m.TradeWithRelations, m.TradeRelation] = (
-            Resource(client, "Trades", m.Trade, m.TradeWithRelations)
+        self.trades: Resource[m.Trade, m.TradeRecord, m.TradeRelation] = Resource(
+            client, "Trades", m.Trade, m.TradeRecord
         )
         """A contact or customer trade."""
         self.vacation_person_datas: Resource[
             m.VacationPersonData,
-            m.VacationPersonDataWithRelations,
+            m.VacationPersonDataRecord,
             m.VacationPersonDataRelation,
         ] = Resource(
             client,
             "VacationPersonDatas",
             m.VacationPersonData,
-            m.VacationPersonDataWithRelations,
+            m.VacationPersonDataRecord,
         )
         """Model for Vacation Data for a person per year."""
-        self.vacations: Resource[
-            m.Vacation, m.VacationWithRelations, m.VacationRelation
-        ] = Resource(client, "Vacations", m.Vacation, m.VacationWithRelations)
+        self.vacations: Resource[m.Vacation, m.VacationRecord, m.VacationRelation] = (
+            Resource(client, "Vacations", m.Vacation, m.VacationRecord)
+        )
         """Model for Vacation."""
         self.visual_map_objects: Resource[
-            m.VisualMapObject, m.VisualMapObjectWithRelations, m.VisualMapObjectRelation
+            m.VisualMapObject, m.VisualMapObjectRecord, m.VisualMapObjectRelation
         ] = Resource(
-            client,
-            "VisualMapObjects",
-            m.VisualMapObject,
-            m.VisualMapObjectWithRelations,
+            client, "VisualMapObjects", m.VisualMapObject, m.VisualMapObjectRecord
         )
         """The model for a Visual Map Object"""
         self.visual_maps: Resource[
-            m.VisualMap, m.VisualMapWithRelations, m.VisualMapRelation
-        ] = Resource(client, "VisualMaps", m.VisualMap, m.VisualMapWithRelations)
+            m.VisualMap, m.VisualMapRecord, m.VisualMapRelation
+        ] = Resource(client, "VisualMaps", m.VisualMap, m.VisualMapRecord)
         """The model for a Visual Map"""
         self.work_activities: Resource[
-            m.WorkActivity, m.WorkActivityWithRelations, m.WorkActivityRelation
-        ] = Resource(
-            client, "WorkActivities", m.WorkActivity, m.WorkActivityWithRelations
-        )
+            m.WorkActivity, m.WorkActivityRecord, m.WorkActivityRelation
+        ] = Resource(client, "WorkActivities", m.WorkActivity, m.WorkActivityRecord)
         self.work_positions: Resource[
-            m.WorkPosition, m.WorkPositionWithRelations, m.WorkPositionRelation
-        ] = Resource(
-            client, "WorkPositions", m.WorkPosition, m.WorkPositionWithRelations
-        )
+            m.WorkPosition, m.WorkPositionRecord, m.WorkPositionRelation
+        ] = Resource(client, "WorkPositions", m.WorkPosition, m.WorkPositionRecord)
         """This model represents a work position of a coworker. It could be "permanent employee" or "apprentice" for example."""

@@ -4,12 +4,13 @@ from urllib.parse import parse_qs, urlparse
 import pytest
 import requests
 import responses
+from pydantic import ValidationError
 
 import pylandax
 from datetime import datetime
 
 from pylandax import Projection
-from pylandax.models import Incident, IncidentStatus, IncidentWithRelations
+from pylandax.models import Incident, IncidentRecord, IncidentStatus
 
 BASE = "https://test.landax.no"
 API = f"{BASE}/api/v32"
@@ -80,7 +81,7 @@ def test_errors_carry_landax_code_and_request_id(mocked, client):
     }
     mocked.get(f"{API}/Incidents", status=400, json=error)
     with pytest.raises(pylandax.LandaxError) as info:
-        client.incidents.list(where="Subject eqq 'x'")
+        client.incidents.list(where=t"Subject eqq 'x'")
     assert (info.value.status_code, info.value.code, info.value.request_id) == (
         400,
         "PARSE_ERR",
@@ -117,10 +118,10 @@ def test_list_reads_every_page(mocked, client):
 
 def test_count_and_first(mocked, client):
     mocked.get(f"{API}/Incidents", json={"count": 42, "value": [{"Id": 1}]})
-    assert client.incidents.count(where="IsClosed eq false") == 42
+    assert client.incidents.count(where=t"IsClosed eq false") == 42
     assert params(mocked.calls[1])["inlineCount"] == "allpages"
     mocked.get(f"{API}/Incidents", json={"value": []})
-    assert client.incidents.first(where="Id eq 0") is None
+    assert client.incidents.first(where=t"Id eq 0") is None
 
 
 def test_create_sends_only_set_fields(mocked, client):
@@ -151,7 +152,7 @@ def test_related_records_are_typed_from_data_model(mocked, client):
         json={"dataModel": "ContactPerson", "value": [{"Id": 5}]},
     )
     (person,) = client.customers.related(1, "ContactPersons")
-    assert type(person).__name__ == "ContactPersonWithRelations"
+    assert type(person).__name__ == "ContactPersonRecord"
 
 
 def test_linked_documents_page_by_offset(mocked, client):
@@ -181,7 +182,7 @@ def test_upload_linked_sends_multipart_document(mocked, client):
         json={"value": {"DocumentId": 9, "DocumentLinkId": 10}},
     )
     result = client.documents.upload_linked(
-        b"img", "a.jpg", model=IncidentWithRelations, record_id=42
+        b"img", "a.jpg", model=IncidentRecord, record_id=42
     )
     body = mocked.calls[1].request.body
     assert (
@@ -354,7 +355,7 @@ def test_retries_dropped_connections_on_reads(mocked, client, no_sleep):
 
 def test_dropped_connection_on_create_is_raised(mocked, client, no_sleep):
     mocked.post(f"{API}/Incidents", body=requests.ConnectionError("reset"))
-    with pytest.raises(requests.ConnectionError):
+    with pytest.raises(pylandax.LandaxConnectionError):
         client.incidents.create({"Subject": "x"})
     assert no_sleep == []
 
@@ -372,12 +373,12 @@ class OpenIncident(Projection):
 
 def test_list_without_select_returns_full_records(mocked, client):
     mocked.get(f"{API}/Incidents", json={"value": [{"Id": 1, "Subject": "x"}]})
-    (row,) = client.incidents.list(where="IsClosed eq false", order_by="Id desc")
+    (row,) = client.incidents.list(where=t"IsClosed eq false", order_by="Id desc")
     assert params(mocked.calls[1]) == {
         "filter": "IsClosed eq false",
         "orderBy": "Id desc",
     }
-    assert isinstance(row, IncidentWithRelations)
+    assert isinstance(row, IncidentRecord)
 
 
 def test_projection_selects_its_fields_and_expands_its_relations(mocked, client):
@@ -447,3 +448,151 @@ def test_related_rejects_unknown_relations_with_projection(client):
 def test_bare_host_gets_https():
     client = pylandax.Client("test.landax.no", "u", "p", "i", "s")
     assert client.http.api_url == "https://test.landax.no/api/v32/"
+
+
+def test_update_of_a_read_record_sends_only_changed_fields(mocked, client):
+    mocked.get(
+        f"{API}/Incidents(1)",
+        json={
+            "Id": 1,
+            "Subject": "x",
+            "Cause": "c",
+            "Permission": {"CanEdit": True},
+            "Unknown": 5,
+        },
+    )
+    mocked.put(f"{API}/Incidents(1)", status=204)
+    row = client.incidents.get(1)
+    assert row is not None
+    row.Subject = "y"
+    client.incidents.update(row.Id, row)
+    assert json.loads(mocked.calls[-1].request.body) == {"Subject": "y"}
+
+
+def test_update_without_changes_sends_nothing(mocked, client):
+    mocked.get(f"{API}/Incidents(1)", json={"Id": 1, "Subject": "x"})
+    row = client.incidents.get(1)
+    assert row is not None
+    client.incidents.update(row.Id, row)
+    assert [c.request.method for c in mocked.calls] == ["POST", "GET"]
+
+
+def test_update_rejects_unknown_fields_and_naive_datetimes(client):
+    with pytest.raises(ValidationError, match="no field 'Subjct'"):
+        client.incidents.update(1, {"Subjct": "x"})
+    with pytest.raises(ValueError, match="naive datetime"):
+        client.incidents.update(1, Incident(IncidentDateTime=datetime(2026, 1, 1)))
+
+
+def test_a_non_landax_404_is_an_error_not_missing(mocked, client):
+    mocked.get(f"{API}/Incidents(1)", status=404, body="<html>IIS</html>")
+    with pytest.raises(pylandax.LandaxError) as info:
+        client.incidents.get(1)
+    assert not isinstance(info.value, pylandax.LandaxNotFoundError)
+
+
+def test_login_retries_server_errors(client, no_sleep):
+    with responses.RequestsMock() as rsps:
+        rsps.post(TOKEN_URL, status=503)
+        rsps.post(TOKEN_URL, json={"access_token": "t", "expires_in": 86400})
+        rsps.get(f"{API}/Incidents(1)", json={"Id": 1})
+        assert client.incidents.get(1).Id == 1
+
+
+def test_login_server_errors_are_not_auth_errors(client, no_sleep):
+    client.http.max_retries = 0
+    with responses.RequestsMock() as rsps:
+        rsps.post(TOKEN_URL, status=503)
+        with pytest.raises(pylandax.LandaxError) as info:
+            client.incidents.get(1)
+    assert not isinstance(info.value, pylandax.LandaxAuthError)
+
+
+def test_html_instead_of_json_is_a_landax_error(mocked, client):
+    mocked.get(f"{API}/Incidents(1)", body="<html>maintenance</html>")
+    with pytest.raises(pylandax.LandaxError, match="without JSON"):
+        client.incidents.get(1)
+
+
+def test_connection_failures_after_retries_are_landax_errors(mocked, client, no_sleep):
+    client.http.max_retries = 1
+    for _ in range(2):
+        mocked.get(f"{API}/Incidents(1)", body=requests.ConnectionError("reset"))
+    with pytest.raises(pylandax.LandaxConnectionError):
+        client.incidents.get(1)
+
+
+def test_retry_after_dates_are_parsed_and_waits_capped(mocked, client, no_sleep):
+    mocked.get(
+        f"{API}/Incidents(1)",
+        status=429,
+        headers={"Retry-After": "Wed, 21 Oct 2015 07:28:00 GMT"},
+    )
+    mocked.get(f"{API}/Incidents(1)", status=429, headers={"Retry-After": "3600"})
+    mocked.get(f"{API}/Incidents(1)", json={"Id": 1})
+    client.incidents.get(1)
+    assert no_sleep == [0.0, 60.0]
+
+
+def test_credentials_never_go_to_another_host(mocked, client):
+    mocked.get(
+        f"{API}/Incidents",
+        json={"value": [{"Id": 1}], "nextLink": "https://evil.example/x"},
+    )
+    with pytest.raises(pylandax.LandaxError, match="evil.example"):
+        client.incidents.list()
+
+
+def test_iter_checks_projections_when_called(client):
+    class Typo(Projection):
+        Subjet: str
+
+    with pytest.raises(ValueError, match="Subjet"):
+        client.incidents.iter(select=Typo)
+
+
+def test_top_equal_to_page_size_needs_one_request(mocked, client):
+    mocked.get(
+        f"{API}/Incidents",
+        json={"value": [{"Id": 1}, {"Id": 2}], "nextLink": f"{API}/Incidents?$skip=2"},
+    )
+    assert len(client.incidents.list(top=2)) == 2
+    assert len(mocked.calls) == 2
+
+
+def test_count_skips_id_for_models_without_it(mocked, client):
+    mocked.get(f"{API}/Surveys", json={"count": 3, "value": []})
+    assert client.surveys.count() == 3
+    assert "select" not in params(mocked.calls[1])
+
+
+def test_bad_rows_raise_a_landax_validation_error_naming_the_record(mocked, client):
+    mocked.get(
+        f"{API}/Incidents",
+        json={
+            "value": [
+                {"Id": 7, "Subject": None, "IncidentDateTime": "2026-01-01T00:00:00Z"}
+            ]
+        },
+    )
+    with pytest.raises(pylandax.LandaxValidationError, match="OpenIncident 7"):
+        client.incidents.list(select=OpenIncident)
+
+
+def test_error_messages_leave_out_the_query(mocked, client):
+    mocked.get(
+        f"{API}/Incidents",
+        status=400,
+        json={"error": {"code": "PARSE_ERR", "message": "bad"}},
+    )
+    secret = "O'Brien"
+    with pytest.raises(pylandax.LandaxError) as info:
+        client.incidents.list(where=t"Subject eq {secret}")
+    assert "Brien" not in str(info.value)
+
+
+def test_client_is_a_context_manager(monkeypatch):
+    closed = []
+    with pylandax.Client(BASE, "u", "p", "i", "s") as client:
+        monkeypatch.setattr(client.http.session, "close", lambda: closed.append(True))
+    assert closed == [True]

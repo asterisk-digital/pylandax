@@ -39,6 +39,15 @@ class Client(Resources):
         )
         self._init_resources()
 
+    def __enter__(self) -> Client:
+        return self
+
+    def __exit__(self, *exc: object) -> None:
+        self.close()
+
+    def close(self) -> None:
+        self.http.close()
+
     @classmethod
     def from_env(cls, prefix: str = "LANDAX_", **kwargs: Any) -> Client:
         """Build a client from LANDAX_URL, LANDAX_USERNAME, LANDAX_PASSWORD, LANDAX_CLIENT_ID and LANDAX_CLIENT_SECRET."""

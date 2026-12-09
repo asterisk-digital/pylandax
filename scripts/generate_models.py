@@ -65,14 +65,6 @@ class Generator:
     def relation_type(read_model: str) -> str:
         return read_model.removesuffix("WithRelations") + "Relation"
 
-    def guarantees_id(self, name: str) -> bool:
-        base = name.removesuffix("WithRelations")
-        return (
-            base != name
-            and base in self.schemas
-            and "Id" in self.own_props(self.schemas[base])
-        )
-
     def ref(self, name: str) -> str:
         # A field named like its type would shadow the class inside the model body.
         return f"_{name}" if name in self.field_names else name
@@ -160,11 +152,6 @@ class Generator:
             out.append(f"\n\nclass {name}({parent}):\n")
             out.append(doc(schema.get("description") or schema.get("title"), "    "))
             props = self.own_props(schema)
-            if self.guarantees_id(name):
-                # Full records read from Landax always include Id.
-                out.append(
-                    "    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]\n"
-                )
             for field, d in props.items():
                 ann = TYPE_OVERRIDES.get((name, field)) or self.annotation(d)
                 out.append(f"    {field}: {ann} | None = None\n")
@@ -173,6 +160,19 @@ class Generator:
                 out.append(f"    {field}: {ann} | None = None\n")
             if not props and not extra.get(name):
                 out.append("    pass\n")
+
+        for name in ordered:
+            if not name.endswith("WithRelations"):
+                continue
+            base = name.removesuffix("WithRelations")
+            out.append(
+                f'\n\nclass {base}Record({base}):\n    """{base} as read from Landax, without relations."""\n'
+            )
+            if "Id" in self.own_props(self.schemas[base]):
+                # Records read from Landax always include Id.
+                out.append(
+                    "\n    Id: int  # pyright: ignore[reportIncompatibleVariableOverride, reportGeneralTypeIssues]\n"
+                )
 
         for friendly, (schema_name, docstring) in FRIENDLY_NAMES.items():
             out.append(f'\n\nclass {friendly}({schema_name}):\n    """{docstring}"""\n')
@@ -229,13 +229,14 @@ class Generator:
             cls = CUSTOM_RESOURCES.get(root) or (
                 "LinkedDocumentsResource" if root in linked else "Resource"
             )
+            record = f"{read.removesuffix('WithRelations')}Record"
             annotation = (
                 cls
                 if root in CUSTOM_RESOURCES
-                else f"{cls}[m.{model}, m.{read}, m.{self.relation_type(read)}]"
+                else f"{cls}[m.{model}, m.{record}, m.{self.relation_type(read)}]"
             )
             out.append(
-                f'        self.{attr}: {annotation} = {cls}(client, "{root}", m.{model}, m.{read})\n'
+                f'        self.{attr}: {annotation} = {cls}(client, "{root}", m.{model}, m.{record})\n'
             )
             out.append(doc(self.schemas[model].get("description"), "        "))
         return "".join(out)

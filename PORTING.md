@@ -54,19 +54,19 @@ class SyncedIncident(Projection):
 rows = client.incidents.list(where=t"contains(TagTypeIds,{tag}) and Tag11 in {event_ids}", select=SyncedIncident)
 ```
 
-- Filter syntax is unchanged. Pass a t-string and interpolated values are quoted (`'O''Brien'`, `('a','b')`, ISO dates); timezone-naive datetimes are rejected.
-- `$select`/`$expand` become a `Projection`: declare the fields you need, relations included, and get exactly those back, typed. Field-name typos raise before the request. Without `select=` you get the full record.
+- Filter syntax is unchanged, but `where=` takes only t-strings: `where=t"IsClosed eq false"`. Interpolated values are quoted (`'O''Brien'`, `('a','b')`, ISO dates); timezone-naive datetimes are rejected. An f-string raises, which is the point: it would splice values in unquoted.
+- `$select`/`$expand` become a `Projection`: declare the fields you need, relations included, and get exactly those back, typed. Field-name typos raise before the request. Without `select=` you get an `XRecord` (every field, no relations); relations come only through projections.
 - `$top`/`$skip` become `top=`/`skip=`; paging is automatic and stops at `top`.
 
 ## Errors
 
-v0 returned `requests.Response` and callers checked `status_code`. v1 returns models and raises `LandaxError` (with `status_code`, `code`, `request_id`), `LandaxAuthError` or `LandaxNotFoundError`; `get` returns `None` for a missing record. Rate limits, and server errors on reads, updates and deletes, are retried. Delete the status-code checks.
+v0 returned `requests.Response` and callers checked `status_code`. v1 returns models, and every failure is a `LandaxError` (with `status_code`, `code`, `request_id`): `LandaxAuthError`, `LandaxNotFoundError`, `LandaxConnectionError` when Landax can't be reached, `LandaxValidationError` when a record doesn't fit its projection. `get` returns `None` only when Landax says the record doesn't exist. Rate limits, and server errors and dropped connections on reads, updates and deletes, are retried. Delete the status-code checks.
 
 ## Writes
 
-- `update` sends only the fields you pass and Landax keeps the rest, like v0's PATCH. It returns `None`.
+- `update` sends only the fields you pass (or, for a record you read and modified, the fields you changed) and Landax keeps the rest, like v0's PATCH. It returns `None`.
 - `create` returns the stored record with `Id`.
-- Payloads accept a model or a dict.
+- Payloads accept a model or a dict, checked against the model: unknown fields and wrong types raise before sending.
 
 ## v20 names that changed in v32
 

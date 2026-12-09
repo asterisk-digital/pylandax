@@ -22,17 +22,19 @@ class ReadOnlySession(requests.Session):
 def check(resource: pylandax.Resource, top: int) -> tuple[str, int, list[str]]:
     try:
         rows = resource.list(top=top)
-    except pylandax.LandaxError as e:
-        return resource.path, 0, [f"request: {e.code or e.status_code}"]
-    except ValidationError as e:
+    except pylandax.LandaxValidationError as e:
+        cause = e.__cause__
+        assert isinstance(cause, ValidationError)
         return (
             resource.path,
             0,
             [
                 f"{'.'.join(map(str, err['loc']))}: {err['type']} {str(err.get('input'))[:60]!r}"
-                for err in e.errors()
+                for err in cause.errors()
             ],
         )
+    except pylandax.LandaxError as e:
+        return resource.path, 0, [f"request: {e.code or e.status_code}"]
     return resource.path, len(rows), []
 
 

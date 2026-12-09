@@ -32,8 +32,8 @@ client = pylandax.Client.from_env()  # LANDAX_URL, _USERNAME, _PASSWORD, _CLIENT
 
 since = datetime.now(UTC) - timedelta(days=7)
 rows = client.incidents.list(where=t"IsClosed eq false and IncidentDateTime gt {since}", select=OpenIncident)
-incident = client.incidents.get(42)  # full IncidentWithRelations, or None
-total = client.incidents.count(where="IsClosed eq false")
+incident = client.incidents.get(42)  # IncidentRecord (every field, no relations), or None
+total = client.incidents.count(where=t"IsClosed eq false")
 
 created = client.incidents.create(Incident(Subject="Equipment failure"))
 client.incidents.update(created.Id, {"IsClosed": True})  # only sent fields change
@@ -42,7 +42,7 @@ client.documents.upload_linked(Path("photo.jpg"), model=Incident, record_id=crea
 pdf = client.documents.content(10, as_pdf=True)  # None while Landax renders it
 ```
 
-Every resource is an attribute (`client.coworkers`, `client.projects`, ...). A `Projection` passed as `select=` fetches exactly its fields, expands its relations and is checked against the model before any request. Values interpolated into a `where=` t-string are quoted for you. Failed requests raise `LandaxError` (or `LandaxAuthError`, `LandaxNotFoundError`); tokens refresh, and rate limits and server errors on safe requests retry automatically.
+Every resource is an attribute (`client.coworkers`, `client.projects`, ...). A `Projection` passed as `select=` fetches exactly its fields, expands its relations and is checked against the model before any request. `where=` takes t-strings only, and interpolated values are quoted for you. `update` sends only the fields you set, or for a record you read, the fields you changed. Every failure raises a `LandaxError` (`LandaxAuthError`, `LandaxNotFoundError`, `LandaxConnectionError`, `LandaxValidationError`); tokens refresh, and rate limits and server errors on safe requests retry automatically.
 
 [`examples/`](examples) has fuller scripts based on how Asterisk projects use Landax. Porting from v0: [PORTING.md](PORTING.md).
 

@@ -7,7 +7,7 @@ from typing import IO, Any
 
 from . import models
 from ._base import LandaxModel
-from .resource import Resource
+from .resource import Resource, _validate
 
 type FileData = bytes | IO[bytes] | Path
 
@@ -20,18 +20,20 @@ def _read(file: FileData) -> bytes:
     return file.read()
 
 
-def _fields(item: LandaxModel | Mapping[str, Any] | None, **overrides: Any) -> str:
-    data = (
-        item.model_dump(mode="json", exclude_unset=True)
-        if isinstance(item, LandaxModel)
-        else dict(item or {})
-    )
+def _fields(
+    dto: type[LandaxModel],
+    item: LandaxModel | Mapping[str, Any] | None,
+    **overrides: Any,
+) -> str:
+    if not isinstance(item, LandaxModel):
+        item = dto(**(item or {}))
+    data = item.model_dump(mode="json", exclude_unset=True)
     data.update({k: v for k, v in overrides.items() if v is not None})
     return json.dumps(data)
 
 
 class DocumentsResource(
-    Resource[models.Document, models.DocumentWithRelations, models.DocumentRelation]
+    Resource[models.Document, models.DocumentRecord, models.DocumentRelation]
 ):
     def content(self, document_id: int, *, as_pdf: bool = False) -> bytes | None:
         """File content of a document. Returns None while Landax is still rendering the PDF (HTTP 202)."""
@@ -64,11 +66,16 @@ class DocumentsResource(
             "POST",
             "Documents/CreateDocument",
             files={
-                "document": (None, _fields(document, FolderId=folder_id)),
+                "document": (
+                    None,
+                    _fields(models.CreateDocumentDto, document, FolderId=folder_id),
+                ),
                 "fileData": (filename or _name(file), _read(file)),
             },
         )
-        return models.CreatedDocumentDto.model_validate(response.json()["value"])
+        return _validate(
+            models.CreatedDocumentDto, self.client.http.json(response)["value"]
+        )
 
     def upload_linked(
         self,
@@ -88,6 +95,7 @@ class DocumentsResource(
                 "document": (
                     None,
                     _fields(
+                        models.CreateDocumentWithLinkDto,
                         document,
                         ModelName=_model_name(model),
                         RecordId=record_id,
@@ -97,8 +105,8 @@ class DocumentsResource(
                 "fileData": (filename or _name(file), _read(file)),
             },
         )
-        return models.CreatedDocumentWithLinkDto.model_validate(
-            response.json()["value"]
+        return _validate(
+            models.CreatedDocumentWithLinkDto, self.client.http.json(response)["value"]
         )
 
 
@@ -114,4 +122,4 @@ def _name(file: FileData) -> str:
 def _model_name(model: str | type[LandaxModel]) -> str:
     if isinstance(model, str):
         return model
-    return model.__name__.removesuffix("WithRelations")
+    return model.__name__.removesuffix("WithRelations").removesuffix("Record")
