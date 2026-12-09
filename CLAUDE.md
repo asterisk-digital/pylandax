@@ -38,17 +38,14 @@ src/pylandax/
 Landax exposes two different APIs. Files for each are prefixed `odata_` or `rest_`; `docs/` is gitignored.
 
 - **OData** (`https://euroskilt.landax.no/odata/vNN`): OData v4 service. Schema at `odata/vNN/$metadata`.
-- **REST** (`https://euroskilt.landax.no/api/vNN`): Landax's own API with non-`$` query params (`select`, `filter`, `nextLink`). OpenAPI at `api/vNN/openapi.json` (v32+ only, v20 returns 404).
+- **REST** (`https://euroskilt.landax.no/api/vNN`): Landax's own API with non-`$` query params (`select`, `filter`, `nextLink`). Swagger UI at `api/vNN/swagger`, which loads `api/vNN/openapi.json` (v32+ only, v20 returns 404).
+
+The structure page `odata/vNN` (requires login) documents the **REST** API despite its URL: every endpoint on it is under `/api/vNN`.
+
+Fetch all of it with the euroskilt `LANDAX_*` credentials (from the environment or `.env-dev`), then convert the structure page to markdown:
 
 ```
-curl -o docs/odata_metadata_v32.xml 'https://euroskilt.landax.no/odata/v32/$metadata'
-curl -o docs/rest_metadata_v32.xml 'https://euroskilt.landax.no/api/v32/$metadata'
-curl -o docs/rest_openapi_v32.json https://euroskilt.landax.no/api/v32/openapi.json
-```
-
-The structure page `odata/vNN` (requires login) documents the **REST** API despite its URL: every endpoint on it is under `/api/vNN`. Open `view-source:https://euroskilt.landax.no/odata/vNN`, save it as `docs/rest_structure_vNN.html` (a normal "Save page" stores the browser's DOM, which mangles generics like `list<int>`, so the script rejects it), then convert:
-
-```
+uv run scripts/fetch_api_docs.py v32 v20
 uv run scripts/rest_structure_to_markdown.py docs/rest_structure_v*.html --openapi docs/rest_openapi_v32.json
 ```
 
