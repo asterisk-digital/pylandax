@@ -6,7 +6,7 @@ pylandax is a Python client library for the Landax API. Multiple internal projec
 
 ## Project direction
 
-The current codebase targets API v20 with untyped dict-based responses. The goal is a full rewrite targeting the **v32 spec** with Pydantic models for strong typing. The v32 work lives under `src/pylandax/v32/`. During the transition, the existing v20 interface must remain the default and stay backwards-compatible — nothing that imports pylandax today should break.
+The current codebase targets API v20 with untyped dict-based responses. The goal is a full rewrite targeting the **v32 spec** with Pydantic models for strong typing. The v32 work lives under `src/pylandax/v32/`. During the transition, the existing v20 interface must remain the default and stay backwards-compatible: nothing that imports pylandax today should break.
 
 ## Package layout
 
@@ -19,7 +19,7 @@ src/pylandax/
     models.py       # Pydantic models (Incident, Document, DTOs, enums)
     incidents.py    # Typed IncidentsAPI
     documents.py    # Typed DocumentsAPI (CRUD + content + linked uploads)
-    client.py       # ClientV32 — aggregates typed endpoint classes
+    client.py       # ClientV32, aggregates typed endpoint classes
   _deprecated/
     client_v20.py   # Old v20 client with untyped document helpers (not importable)
     modules.json    # Legacy module name -> ID mapping
@@ -27,26 +27,37 @@ src/pylandax/
 
 ## Commands
 
-- `uv sync --group dev` — install/sync dependencies including dev tools
-- `uv run tox` — run tests (across py313, py314)
-- `uv run ruff check .` — lint
-- `uv run ruff format .` — format
-- `uv run python <script>` — run any script
+- `uv sync --group dev`: install/sync dependencies including dev tools
+- `uv run tox`: run tests (across py313, py314)
+- `uv run ruff check .`: lint
+- `uv run ruff format .`: format
+- `uv run python <script>`: run any script
 
-## OpenAPI spec
+## API documentation
 
-The files in `docs/` are **not committed to Git** (gitignored). If missing, download them:
+Landax exposes two different APIs. Files for each are prefixed `odata_` or `rest_`; `docs/` is gitignored.
+
+- **OData** (`https://euroskilt.landax.no/odata/vNN`): OData v4 service. Schema at `odata/vNN/$metadata`.
+- **REST** (`https://euroskilt.landax.no/api/vNN`): Landax's own API with non-`$` query params (`select`, `filter`, `nextLink`). OpenAPI at `api/vNN/openapi.json` (v32+ only, v20 returns 404).
 
 ```
-curl -o docs/openapi_v32.json https://euroskilt.landax.no/api/v32/openapi.json
-curl -o docs/openapi_v20.json https://euroskilt.landax.no/api/v20/openapi.json
+curl -o docs/odata_metadata_v32.xml 'https://euroskilt.landax.no/odata/v32/$metadata'
+curl -o docs/rest_metadata_v32.xml 'https://euroskilt.landax.no/api/v32/$metadata'
+curl -o docs/rest_openapi_v32.json https://euroskilt.landax.no/api/v32/openapi.json
 ```
+
+The structure page `odata/vNN` (requires login) documents the **REST** API despite its URL: every endpoint on it is under `/api/vNN`. Open `view-source:https://euroskilt.landax.no/odata/vNN`, save it as `docs/rest_structure_vNN.html` (a normal "Save page" stores the browser's DOM, which mangles generics like `list<int>`, so the script rejects it), then convert:
+
+```
+uv run scripts/rest_structure_to_markdown.py docs/rest_structure_v*.html --openapi docs/rest_openapi_v32.json
+```
+
+This writes `docs/rest_vNN/`; start from `index.md`. About 40 return types per version are already truncated in Landax's own page; they're marked "truncated by Landax", with the OpenAPI type alongside when it adds information.
 
 ## Key conventions
 
 - Uses **uv** for package management. Never use pip.
 - Python >=3.13.
-- The OpenAPI spec for v32 is at `docs/openapi_v32.json`.
 
 ## Naming conventions
 
