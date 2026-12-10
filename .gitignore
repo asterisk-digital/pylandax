@@ -1,5 +1,6 @@
 # Python stuff
 *.pyc
+__pycache__/
 /venv/
 
 # Jetbrains stuff
@@ -23,5 +24,4 @@ uv.lock
 
 /cache/
 .tox/
-
 .claude/
