@@ -22710,6 +22710,71 @@ type WorkPositionRelation = _Literal["Permission"]
 type iCalDataRelation = _Literal["Permission"]
 
 
+# Models whose records can have documents linked to them.
+type LinkableModel = (
+    Audit
+    | AuditObject
+    | Competency
+    | ComplianceEvaluation
+    | ComplianceRequirementPoint
+    | ComplianceResponse
+    | ContactPerson
+    | Contract
+    | Coworker
+    | Customer
+    | Department
+    | EconomyLine
+    | Equipment
+    | EquipmentBorrow
+    | Incident
+    | Jsa
+    | Location
+    | NewsArticle
+    | Note
+    | PersonGroup
+    | Process
+    | Product
+    | Project
+    | Risk
+    | Supplier
+    | SurveyAnswer
+    | SurveyResult
+    | Task
+)
+LINKABLE_MODELS = frozenset(
+    [
+        "Audit",
+        "AuditObject",
+        "Competency",
+        "ComplianceEvaluation",
+        "ComplianceRequirementPoint",
+        "ComplianceResponse",
+        "ContactPerson",
+        "Contract",
+        "Coworker",
+        "Customer",
+        "Department",
+        "EconomyLine",
+        "Equipment",
+        "EquipmentBorrow",
+        "Incident",
+        "Jsa",
+        "Location",
+        "NewsArticle",
+        "Note",
+        "PersonGroup",
+        "Process",
+        "Product",
+        "Project",
+        "Risk",
+        "Supplier",
+        "SurveyAnswer",
+        "SurveyResult",
+        "Task",
+    ]
+)
+
+
 _Absense = Absense
 _Audit = Audit
 _AuditObject = AuditObject

@@ -10,7 +10,7 @@ import pylandax
 from datetime import datetime
 
 from pylandax import Projection
-from pylandax.models import Incident, IncidentRecord, IncidentStatus
+from pylandax.models import Allergen, Incident, IncidentRecord, IncidentStatus
 
 BASE = "https://test.landax.no"
 API = f"{BASE}/api/v32"
@@ -191,6 +191,11 @@ def test_upload_linked_sends_multipart_document(mocked, client):
         and b'filename="a.jpg"' in body
     )
     assert result.DocumentLinkId == 10
+
+
+def test_upload_linked_rejects_models_without_documents(client):
+    with pytest.raises(ValueError, match="Allergen"):
+        client.documents.upload_linked(b"x", "a.txt", model=Allergen, record_id=1)  # pyright: ignore[reportArgumentType]
 
 
 def test_upload_requires_filename_for_raw_bytes(client):

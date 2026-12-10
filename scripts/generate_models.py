@@ -186,19 +186,31 @@ class Generator:
                 )
                 out.append(f"type {self.relation_type(name)} = {literal}\n")
 
+        linked = self.linked_roots()
+        linkable = sorted(
+            {model for _, root, model, _ in self.resource_rows() if root in linked}
+        )
+        out.append(
+            "\n\n# Models whose records can have documents linked to them.\n"
+            f"type LinkableModel = {' | '.join(linkable)}\n"
+            f"LINKABLE_MODELS = frozenset({linkable!r})\n"
+        )
+
         aliases = sorted(n for n in self.schemas if n in self.field_names)
         out.append("\n\n")
         out.extend(f"_{n} = {n}\n" for n in aliases)
         return "".join(out)
 
-    def resources(self) -> str:
-        paths = self.spec["paths"]
-        linked = {
+    def linked_roots(self) -> set[str]:
+        return {
             m.group(1)
-            for path, item in paths.items()
+            for path, item in self.spec["paths"].items()
             if (m := re.fullmatch(r"/(\w+)\(\{\w+\}\)/Documents", path))
             and "get" in item
         }
+
+    def resource_rows(self) -> list[tuple[str, str, str, str]]:
+        paths = self.spec["paths"]
         rows = []
         for path, item in paths.items():
             root = path.strip("/")
@@ -211,7 +223,10 @@ class Generator:
             ]
             read = listing["properties"]["value"]["items"]["$ref"].rsplit("/", 1)[-1]
             rows.append((snake(root), root, model, read))
+        return sorted(rows)
 
+    def resources(self) -> str:
+        linked = self.linked_roots()
         out = [
             HEADER.format(version=f"v{self.spec['info']['version']}"),
             "from __future__ import annotations\n\n",
@@ -225,7 +240,7 @@ class Generator:
             "    def _init_resources(self) -> None:\n",
             '        client = cast("Client", self)\n',
         ]
-        for attr, root, model, read in sorted(rows):
+        for attr, root, model, read in self.resource_rows():
             cls = CUSTOM_RESOURCES.get(root) or (
                 "LinkedDocumentsResource" if root in linked else "Resource"
             )

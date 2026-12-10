@@ -82,7 +82,7 @@ class DocumentsResource(
         file: FileData,
         filename: str | None = None,
         *,
-        model: str | type[LandaxModel],
+        model: type[models.LinkableModel],
         record_id: int,
         folder_id: int | None = None,
         document: models.CreateDocumentWithLinkDto | Mapping[str, Any] | None = None,
@@ -119,7 +119,8 @@ def _name(file: FileData) -> str:
     raise ValueError("filename is required when uploading raw bytes")
 
 
-def _model_name(model: str | type[LandaxModel]) -> str:
-    if isinstance(model, str):
-        return model
-    return model.__name__.removesuffix("WithRelations").removesuffix("Record")
+def _model_name(model: type[models.LinkableModel]) -> str:
+    name = model.__name__.removesuffix("WithRelations").removesuffix("Record")
+    if name not in models.LINKABLE_MODELS:
+        raise ValueError(f"Landax can't link documents to {name} records")
+    return name
