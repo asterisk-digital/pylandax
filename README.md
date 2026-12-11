@@ -46,6 +46,14 @@ Every resource is an attribute (`client.coworkers`, `client.projects`, ...). A `
 
 [`examples/`](examples) has fuller scripts based on how Asterisk projects use Landax. Porting from v0: [PORTING.md](PORTING.md).
 
+## MCP server
+
+`pylandax-mcp` is a read-only [MCP](https://modelcontextprotocol.io) server over the same API: agents can list resources, read their fields and relations, and query, count, get and follow relations. It reads the same `LANDAX_*` variables as `Client.from_env()`.
+
+```
+claude mcp add landax -- uvx --from "pylandax[mcp] @ git+ssh://git@github.com/asterisk-digital/pylandax.git@main" pylandax-mcp
+```
+
 ## Development
 
 ```

@@ -13,6 +13,14 @@ dependencies = [
     "pydantic>=2.12.5",
 ]
 
+[project.optional-dependencies]
+mcp = [
+    "mcp>=2.3.0",
+]
+
+[project.scripts]
+pylandax-mcp = "pylandax.mcp_server:main"
+
 [dependency-groups]
 dev = [
     "ruff==0.15.7",
@@ -39,6 +47,7 @@ env_list = ["py314"]
 description = "Run tests with pytest"
 package = "editable"
 dependency_groups = ["dev"]
+extras = ["mcp"]
 commands = [["pytest"]]
 
 [tool.setuptools]
